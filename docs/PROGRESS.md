@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-11-14 bởi Claude Code. Rename + host mới đã commit/push; wiki đã sync.
+Cập nhật: 2026-12-01 bởi Copilot. PR Dependabot Vitest đã merge `main` và giải quyết xung đột lockfile.
 
 ## Đang làm
 
@@ -12,6 +12,7 @@ Wait for user feedback. Future commits/pushes require a new user request.
 
 ## Nhật ký
 
+- 2026-12-01 · Copilot · Đã merge `main` vào PR bump Vitest và tái tạo `pnpm-lock.yaml`; frozen install và 2573/2573 tests (45 files) đạt. Commit: `3381a38`.
 - 2026-12-01 · Antigravity · **Bổ sung CI/CD & quy chuẩn repo sản phẩm (`.github/`):** chưa commit/push.
   - Nâng cấp `.github/workflows/ci.yml` thành 3 job song song (`quality`: secret/`.env` guard, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` + `pnpm exec opennextjs-cloudflare build`; `audit`: `pnpm audit --prod --audit-level=high`).
   - Thêm `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{bug_report,theme_request}.yml` và gắn badge CI/MIT lên `README.md`.

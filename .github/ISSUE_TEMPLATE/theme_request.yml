@@ -1,0 +1,19 @@
+name: Theme or Feature Request
+description: Suggest a new card theme, style option, or customization for Discord-PULSE
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Have an idea for a new Discord-PULSE theme, badge, or customization option?
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+      description: Share visual inspiration or layout details.
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Why would this help your README or website?

@@ -12,6 +12,9 @@ Wait for user feedback. Future commits/pushes require a new user request.
 
 ## Nhật ký
 
+- 2026-12-01 · Antigravity · **Bổ sung CI/CD & quy chuẩn repo sản phẩm (`.github/`):** chưa commit/push.
+  - Nâng cấp `.github/workflows/ci.yml` thành 3 job song song (`quality`: secret/`.env` guard, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` + `pnpm exec opennextjs-cloudflare build`; `audit`: `pnpm audit --prod --audit-level=high`).
+  - Thêm `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{bug_report,theme_request}.yml` và gắn badge CI/MIT lên `README.md`.
 - 2026-11-14 · Claude · Renamed product to Discord-PULSE (PULSE = Profile User Live Status Engine), moved production host to `discord-pulse-lian.vercel.app`, origin now `LienThuan04/Discord-PULSE.git`. Repo commit `dc3ad23` (Co-authored-by DanGuangLT) on `main`, profile README `a91b36b` on `LienThuan04/main`, wiki `3e7fbb8`. Verified: lint/typecheck 0, 2573/2573 tests, build OK, link check 0 errors, production live with PULSE metadata and full frame+effect.
 - Phase 9 đang triển khai (đã gộp trong `dc3ad23`): theme `wave`, màu theo ứng dụng, URL cũ và Studio. Git sạch tại `e5c9c07`; không commit/push. Kế hoạch: `docs/superpowers/plans/2026-11-13-wave.md`. Parser/mặc định/legacy đã triển khai test-first (22 test đỏ ban đầu), bộ lọc ID và Studio switch đã qua 38/38 test phạm vi. Hai test wave còn chờ đăng ký theme. Đang thêm gallery/tài liệu và chờ layout; tiếp theo chạy toàn bộ QA theo `phase9.md`. Graph cũ có node `presence-kit.tsx` không còn tồn tại; đã đọc các part thực tế, sẽ update graph cuối phiên.
 

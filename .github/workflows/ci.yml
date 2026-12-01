@@ -4,13 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  quality:
+    name: Lint, Typecheck, Tests & Docs
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -21,8 +28,19 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Install
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Secret & env file guard
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::Tracked .env file detected!"
+            exit 1
+          fi
+          if git grep -nE "(KV_REST_API_TOKEN|UPSTASH_REDIS_REST_TOKEN|DISCORD_BOT_TOKEN)=[A-Za-z0-9._-]{10,}" -- ':!.github/workflows/ci.yml'; then
+            echo "::error::Possible secret token committed in repository!"
+            exit 1
+          fi
 
       - name: Lint
         run: pnpm lint
@@ -33,5 +51,45 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Build
+      - name: Documentation link & anchor check
+        run: python3 scripts/check-doc-links.py
+
+  build:
+    name: Vercel & Cloudflare Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Next.js production build (Vercel)
         run: pnpm build
+
+      - name: OpenNext worker build (Cloudflare Workers)
+        run: pnpm exec opennextjs-cloudflare build
+
+  audit:
+    name: Dependency Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
+        continue-on-error: true

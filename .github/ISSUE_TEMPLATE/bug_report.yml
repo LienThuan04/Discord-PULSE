@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a rendering issue, Lanyard/KV bug, or Card Studio problem in Discord-PULSE
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue with Discord-PULSE!
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly.
+    validations:
+      required: true
+  - type: input
+    id: card_url
+    attributes:
+      label: Card query or parameters (optional)
+      placeholder: "?theme=profile&mode=dark"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - SVG Snapshot (/api/[id])
+        - Live Card (/live/[id])
+        - Card Studio (/)
+        - Profile Cosmetics / Frames / Effects
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See error ...

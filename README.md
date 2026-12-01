@@ -2,6 +2,9 @@
 
 # Discord-PULSE
 
+[![CI](https://github.com/LienThuan04/Discord-PULSE/actions/workflows/ci.yml/badge.svg)](https://github.com/LienThuan04/Discord-PULSE/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-5865f2.svg)](LICENSE)
+
 **PULSE** is the Profile User Live Status Engine: Discord presence cards for GitHub profile READMEs and a live card for websites, maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04). Sixteen themes for GitHub profile READMEs and a live card for websites.
 
 <p align="center">

@@ -56,7 +56,7 @@ function countInfo(data: CardData, options: CardOptions): number {
 
 export const terminalTheme: ThemeDefinition = {
   usesProfile: true, name: "terminal", label: "Terminal",
-  supportedParams: ["banner_source", "hide_effect", "hide_badges", "theme", "mode", "accent", "bg", "radius", "width", "animated", "hide_status", "hide_tag", "hide_badges", "hide_platforms", "hide_custom_status", "hide_activity", "hide_spotify", "hide_timestamps", "hide_kv", "max_activities", "idle_text", "pattern", "effect", "border", "eq_style"],
+  supportedParams: ["banner_source", "hide_effect", "hide_badges", "theme", "mode", "accent", "bg", "radius", "width", "animated", "hide_status", "hide_tag", "hide_platforms", "hide_custom_status", "hide_activity", "hide_spotify", "hide_timestamps", "hide_kv", "max_activities", "idle_text", "pattern", "effect", "border", "eq_style"],
   measure: (data, options, error) => ({ width: options.width, height: terminalLayout(data, options, error).height }),
   Component: Terminal,
 };
@@ -76,7 +76,7 @@ function Output({ item, animated, options }: { item: PresenceItem; animated: boo
 function Terminal(raw: CardProps) {
   const { props, className, css } = cardStyle(raw, terminalTheme.supportedParams);
   const { data, options, assets, error } = props;
-  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(["banner_source"])), data) : null;
+  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(options.banner_source === "nameplate" ? ["banner_source", "hide_nameplate"] : ["banner_source"])), data) : null;
   const layout = terminalLayout(data, options, error);
   const user = data.user.username;
   return <div className={`dgp-terminal ${options.mode}${options.animated ? " motion" : ""} ${className}`} style={cardVars(data, { ...options, ...(tint ? { accent: tint } : {}) }, { width: options.width, height: layout.height }, { dark: "#0b0c24", light: "#fbfbff" })}>

@@ -124,3 +124,8 @@ Verified with real requests for `src/lib/discord/profile.ts`. The sanitized dstn
 - Upstream rejects extra Discord REST calls: PR #283 (fetch banner/banner_color per user) was closed in April 2026 by Dustin Rouillard because subscribing to every user made Discord return 429 for the instance's IP for about an hour. Issue #50 (bio and banner) was closed for the same reason (no bot access).
 - `dstn.to` belongs to Dustin Rouillard, Lanyard's second-largest contributor; the Lanyard logo is served from `r2cdn.dstn.to`. The dstn profile mirror is therefore run by the Lanyard team, though it is still unofficial with respect to Discord.
 - Upstream welcomes one-line additions to README "Community Projects" ("PR to add a project!"; e.g. #273 merged 2025-11-18).
+
+## Preview reverse proxy and Next.js 16 `allowedDevOrigins` (2026-12-04)
+
+- When `next dev` (Next.js 16) runs behind a reverse proxy that rewrites `Host: localhost:3000` while the browser accesses the preview from an external origin or cross-site iframe (such as `*.asia-southeast1.run.app` inside AI Studio), `blockCrossSiteDEV` rejects `/_next/static/chunks/*.js` and HMR requests with `HTTP 403 Forbidden (Unauthorized)`. The SSR HTML and CSS still render, leaving the page visually intact but completely unhydrated and non-interactive.
+- Fix: configure `allowedDevOrigins` in `next.config.ts` using recursive wildcard patterns (`**.run.app`, `**.google.com`, `**.usercontent.goog`, plus `process.env.NG_ALLOWED_HOSTS` when present). Note that Next's `matchWildcardDomain` requires `**` (not `*`) to match multi-segment subdomains like `<service>.<region>.run.app`.

@@ -21,6 +21,7 @@ describe("wave panel color", () => {
   it("prioritizes custom fill, Spotify, exact app brand, then activity art", () => {
     expect(resolveWaveColor(spotify(), options()).color).toBe("#1db954");
     expect(resolveWaveColor(spotify(), options({ wave_color: "#ffffff" })).color).toBe("#ffffff");
+    expect(resolveWaveColor(spotify(), options({ accent: "#f40b0b" })).color).toBe("#f40b0b");
     const d = { ...game(), spotify: null };
     d.activities[0] = { ...d.activities[0]!, name: "Discord" };
     expect(resolveWaveColor(d, options()).color).toBe("#5865f2");
@@ -113,7 +114,14 @@ describe("wave theme composition", () => {
     expect(renderToStaticMarkup(<waveTheme.Component data={idle()} options={options()} assets={() => PLACEHOLDER} error={error} />)).toContain(`height:${size.height}px`);
     expect(render(spotify())).toContain("prefers-reduced-motion: no-preference");
     expect(render(spotify())).toContain("@keyframes dgp-wave-drift");
+    expect(render(spotify())).toContain("@keyframes dgp-wave-drift-rev");
+    expect(render(spotify())).toContain("wave-edge-front");
+    expect(render(spotify())).toContain("wave-edge-back");
+    expect(render(spotify())).toContain("--wave-back:#075572");
+    expect(render(spotify())).toContain("--wave-status:#43b581");
     expect(render(spotify(), { ...options(), animated: false })).not.toContain("@keyframes dgp-wave-drift");
+    expect(render(spotify(), { ...options(), animated: false })).not.toContain("@keyframes dgp-wave-drift-rev");
+    expect(render(spotify(), options({ hide_status: "true" }))).toContain("--wave-status:var(--bg)");
   });
 
   it("resolves all visible artwork including small activity art and blurred panel art", () => {

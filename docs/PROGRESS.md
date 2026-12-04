@@ -1,10 +1,10 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-01 bởi Copilot. PR Dependabot Vitest đã merge `main` và giải quyết xung đột lockfile.
+Cập nhật: 2026-12-04 bởi Gemini. Kiểm tra toàn diện 16 theme × từng tùy chỉnh (options & style controls), sửa các lỗi không ăn tùy chỉnh (`idle_text`, `banner_source=nameplate`, `accent`, `bg`), tái tạo `public/examples/` và xác minh 2575/2575 tests.
 
 ## Đang làm
 
-(empty)
+(trống)
 
 ## Bước tiếp theo
 
@@ -12,6 +12,19 @@ Wait for user feedback. Future commits/pushes require a new user request.
 
 ## Nhật ký
 
+- 2026-12-04 · Gemini · Kiểm tra toàn diện 16 theme × từng option tùy chỉnh và sửa lỗi (`src/card/parts/theme-kit.tsx`, `src/card/themes/{member,compact,activity,glass,badge,nitro,terminal,retro}.tsx`, `tests/themes.test.tsx`, `public/examples/`):
+  - `currentPresence()` (`src/card/parts/theme-kit.tsx`): cho phép `idle_text` tùy chỉnh của người dùng hiển thị trên `member`, `compact` và `badge` ngay cả khi `hide_status=false` (trước đó chỉ hiện `Online`/`Idle`/`Do not disturb` trừ khi bật `hide_status`).
+  - `banner_source="nameplate"` trên `compact`, `activity`, `badge`, `terminal`, `retro`: mở phạm vi `accentScope` khi chọn `Nameplate` để lấy màu palette từ nameplate nhuộm vào `--accent` (trước đó luôn trả về `ACCENT` mặc định).
+  - Thay các mã màu `#5865f2` / `#0a0d3a` / `#111338` cứng trong CSS của `member`, `glass`, `compact`, `activity`, `nitro`, `badge` bằng `color-mix(in srgb, var(--accent) ...)` và `color-mix(in srgb, var(--bg) ...)` để tùy chỉnh `Accent color` và `Background` phản hồi trực quan trên mọi trạng thái; xóa tham số trùng trong `supportedParams` của `member` và `terminal`.
+  - Tái tạo 144 SVG trong `public/examples/` và thêm unit tests; kiểm tra 2575/2575 tests (45 files) đạt · (chưa commit).
+- 2026-12-04 · Gemini · Để trống ô nhập `YOUR DISCORD USER ID` mặc định và đồng bộ màu `Accent color` trên theme `wave` (`src/components/studio/CardStudio.tsx`, `src/card/parts/wave-color.ts`, `src/card/themes/wave-css.ts`, `tests/wave.test.tsx`, `tests/studio-style.test.tsx`):
+  - Để trống ô nhập `YOUR DISCORD USER ID` (`value=""`, kèm placeholder hướng dẫn) khi đang dùng `DEMO_ID` mặc định hoặc khi bấm `Reset`, giúp người dùng nhập trực tiếp ID của mình mà không cần xóa ID mẫu (card xem trước vẫn dùng `DEMO_ID` làm dữ liệu demo).
+  - Cho phép `Accent color` đổi trực tiếp màu sóng trên theme `wave` khi `Liquid panel color` đang để `Auto`, đồng thời cô lập stacking context của `.wave-panel` (`z-index: 1; isolation: isolate`) và cố định chiều cao sóng sau `21px` để đỉnh sóng trước và thân panel luôn đồng nhất 100% một màu · (chưa commit).
+- 2026-12-04 · Gemini · Cập nhật theme `wave` (`src/card/themes/wave.tsx`, `src/card/themes/wave-css.ts`, `tests/wave.test.tsx`) khớp với mẫu card chuẩn và sửa lỗi 3 màu lệch nhau ở dải sóng:
+  - Phân tầng `z-index` rõ ràng giữa nền header (`.wave-art-zone`, `z-index: -4`), lớp phủ hiệu ứng (`.pf-effect.pf-underlay`, `z-index: -3`), sóng sau tối hơn (`.wave-edge-back`, `z-index: -2`, `fill: var(--wave-back)`) và sóng trước + thân panel dưới (`.wave-edge-front` và `.wave-panel-surface`, cùng `z-index: -1` và cùng màu `var(--wave-fill)`), giúp phần sóng uốn lượn phía trước và khối nền phía dưới liền một màu duy nhất, không còn bị gradient xanh của `.wave-art-zone` đè lên vùng giao 21px (`y = 79..100px`).
+  - Giữ ảnh nameplate/banner liền mạch trong `.wave-art-zone`, bố cục badge nằm dưới dòng tên + guild tag, viền trạng thái 3px quanh avatar (`--wave-status`), 2 lớp sóng `1440×21` chuyển động ngược chiều (`dgp-wave-drift` & `dgp-wave-drift-rev`).
+  - Sinh lại toàn bộ 144 SVG trong `public/examples/`; kiểm tra 2573/2573 tests (45 files) đạt · (chưa commit).
+- 2026-12-04 · Gemini · Thêm `allowedDevOrigins` (`**.run.app`, `**.google.com`, `**.usercontent.goog`, `NG_ALLOWED_HOSTS`) vào `next.config.ts` để sửa lỗi Next.js 16 chặn `403 Forbidden (Unauthorized)` các gói JS `/_next/static/chunks/*` khi chạy qua reverse proxy trên preview, khôi phục hoàn toàn tương tác đổi theme và controls trong Card Studio · (chưa commit).
 - 2026-12-01 · Copilot · Đã merge `main` vào PR bump Vitest và tái tạo `pnpm-lock.yaml`; frozen install và 2573/2573 tests (45 files) đạt. Commit: `3381a38`.
 - 2026-12-01 · Antigravity · **Bổ sung CI/CD & quy chuẩn repo sản phẩm (`.github/`):** chưa commit/push.
   - Nâng cấp `.github/workflows/ci.yml` thành 3 job song song (`quality`: secret/`.env` guard, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` + `pnpm exec opennextjs-cloudflare build`; `audit`: `pnpm audit --prod --audit-level=high`).

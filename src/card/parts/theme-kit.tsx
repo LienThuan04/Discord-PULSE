@@ -42,7 +42,8 @@ export function currentPresence(data: CardData, options: CardOptions) {
   const a = !options.hide_activity ? data.activities[0] : null;
   if (a) return { kind: "activity", label: a.title, text: `${a.verb} ${a.name}`, name: a.name, detail: a.details, state: a.state, image: a.largeImage?.url ?? a.appIcon, smallImage: a.smallImage?.url ?? null, timestamps: a.timestamps, buttons: a.buttons };
   const custom = !options.hide_custom_status ? data.customStatus : null;
-  return { kind: "idle", label: "Taking a breather", text: custom?.text || custom?.emoji?.name || (options.hide_status ? options.idle_text : statusLabel(data)), name: custom?.text || options.idle_text, detail: null, state: null, image: null, smallImage: null, timestamps: null, buttons: [] as string[] };
+  const customIdle = options.idle_text !== "Enjoying a quiet moment" ? options.idle_text : null;
+  return { kind: "idle", label: "Taking a breather", text: custom?.text || custom?.emoji?.name || customIdle || (options.hide_status ? options.idle_text : statusLabel(data)), name: custom?.text || options.idle_text, detail: null, state: null, image: null, smallImage: null, timestamps: null, buttons: [] as string[] };
 }
 
 export function Summary({ data, options, assets }: CardProps) {

@@ -60,7 +60,7 @@ export interface WaveColor {
 /** Only visible presence contributes color. The registry has already removed ignored application IDs. */
 export function resolveWaveColor(data: CardData, options: CardOptions): WaveColor {
   const solid = (color: string, kind: WaveColor["kind"]): WaveColor => ({ kind, color, ink: waveTextColor(color), image: null });
-  const custom = options.wave_color !== "auto" ? normalizeHex(options.wave_color ?? "") : null;
+  const custom = options.wave_color !== "auto" ? normalizeHex(options.wave_color ?? "") : options.accent !== "#5865f2" ? normalizeHex(options.accent) : null;
   if (custom) return solid(custom, "custom");
   if (!options.hide_spotify && data.spotify) return solid("#1db954", "spotify");
   const activity = !options.hide_activity ? data.activities[0] : null;

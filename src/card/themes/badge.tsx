@@ -31,7 +31,7 @@ export const badgeTheme: ThemeDefinition = {
 function Badge(raw: CardProps) {
   const { props, className, css } = cardStyle(raw, badgeTheme.supportedParams);
   const { data, options, assets, error } = props;
-  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(["banner_source"])), data) : null;
+  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(options.banner_source === "nameplate" ? ["banner_source", "hide_nameplate"] : ["banner_source"])), data) : null;
   const layout = badgeLayout(data, options, error);
   return <div className={`dgp-badge ${options.mode} ${className}`} style={themeStyle(data, { ...options, ...(tint ? { accent: tint } : {}) }, layout)} title={error?.message}>
     <style>{badgeCss + profileLookCss + css}</style><StyleLayers {...props} />{layout.avatar && <img className="badge-avatar sx-float" width="20" height="20" src={assets(smallAsset(data.user.avatar.static, 32))} alt="" />}
@@ -42,7 +42,7 @@ function Badge(raw: CardProps) {
 
 const badgeCss = `
 .dgp-badge{border-color:var(--accent)!important}
-.dgp-badge{position:relative;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;overflow:hidden;padding:0 11px;border:1px solid #747cf14a;border-radius:min(var(--radius),16px);background:linear-gradient(110deg,#5865f226,#ec48bd15),var(--bg);color:#eeedff;font:12px/1 "Courier New",monospace;white-space:nowrap;vertical-align:middle}.dgp-badge.light{color:#252454;border-color:#5865f250}.dgp-badge .badge-avatar{flex:none;border-radius:50%;object-fit:cover;width:20px;height:20px;margin-left:-5px;margin-right:-3px}.dgp-badge .badge-dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #5865f21a}.dgp-badge .online{background:#23a55a}.dgp-badge .idle{background:#f0b232}.dgp-badge .dnd{background:#f23f43}.dgp-badge .offline{background:#80848e}.dgp-badge .badge-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dgp-badge{position:relative;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;overflow:hidden;padding:0 11px;border:1px solid #747cf14a;border-radius:min(var(--radius),16px);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 15%,transparent),#ec48bd15),var(--bg);color:#eeedff;font:12px/1 "Courier New",monospace;white-space:nowrap;vertical-align:middle}.dgp-badge.light{color:#252454;border-color:#5865f250}.dgp-badge .badge-avatar{flex:none;border-radius:50%;object-fit:cover;width:20px;height:20px;margin-left:-5px;margin-right:-3px}.dgp-badge .badge-dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #5865f21a}.dgp-badge .online{background:#23a55a}.dgp-badge .idle{background:#f0b232}.dgp-badge .dnd{background:#f23f43}.dgp-badge .offline{background:#80848e}.dgp-badge .badge-text{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dgp-badge .badges{display:flex;gap:4px;max-width:60px;overflow:hidden;flex:none}.dgp-badge .badges img{width:16px;height:16px;object-fit:contain}
-.dgp-badge .badge-text{background:#111338;border-radius:2px;box-shadow:0 0 0 2px #111338}.dgp-badge.light .badge-text{background:#f6f5ff;box-shadow:0 0 0 2px #f6f5ff}
+.dgp-badge .badge-text{background:color-mix(in srgb,var(--bg) 85%,#111338);border-radius:2px;box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 85%,#111338)}.dgp-badge.light .badge-text{background:color-mix(in srgb,var(--bg) 85%,#f6f5ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 85%,#f6f5ff)}
 `;

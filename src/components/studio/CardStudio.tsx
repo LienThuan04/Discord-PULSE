@@ -49,7 +49,7 @@ interface StudioProps { initialId: string; initialOptions: CardOptions; initial:
 
 export function CardStudio({ initialId, initialOptions, initial, initialProfile = null, initialError, initialNow, configuredSiteUrl, feedbackUrl = OWNER_PROFILE_URL }: StudioProps) {
   const [id, setId] = useState(initialId);
-  const [draftId, setDraftId] = useState(initialId);
+  const [draftId, setDraftId] = useState(initialId === DEMO_ID ? "" : initialId);
   const [idTouched, setIdTouched] = useState(false);
   const [options, setOptions] = useState(initialOptions);
   const [preferredZone, setPreferredZone] = useState(initialOptions.tz);
@@ -90,8 +90,12 @@ export function CardStudio({ initialId, initialOptions, initial, initialProfile 
     }, 0);
     const restore = () => {
       const query = new URLSearchParams(window.location.search);
-      const nextId = query.get("id") ?? DEMO_ID;
-      if (isDiscordId(nextId)) { setId(nextId); setDraftId(nextId); }
+      const explicitId = query.get("id");
+      const nextId = explicitId ?? DEMO_ID;
+      if (isDiscordId(nextId)) {
+        setId(nextId);
+        setDraftId(explicitId && explicitId !== DEMO_ID ? explicitId : "");
+      }
       const restored = parseCardOptions(query);
       const tz = query.has("tz") ? restored.tz : parseTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone) ?? "UTC";
       setOptions({ ...restored, tz });
@@ -114,7 +118,11 @@ export function CardStudio({ initialId, initialOptions, initial, initialProfile 
   function updateOption(name: OptionName, value: string) {
     if (name === "tz") setPreferredZone(parseTimeZone(value) ?? "UTC");
     setOptions((previous) => {
-      const next = withOption(previous, name, value);
+      let base = previous;
+      if (name === "wave_color" && value === "auto" && previous.accent !== DEFAULT_OPTIONS.accent) {
+        base = withOption(previous, "accent", DEFAULT_OPTIONS.accent);
+      }
+      const next = withOption(base, name, value);
       return name === "tz" ? next : { ...next, tz: preferredZone };
     });
     setCopyStatus("");
@@ -124,7 +132,7 @@ export function CardStudio({ initialId, initialOptions, initial, initialProfile 
     if (isDiscordId(draftId.trim())) { setId(draftId.trim()); setDraftId(draftId.trim()); }
   }
   function reset() {
-    setOptions({ ...DEFAULT_OPTIONS, tz: preferredZone }); setId(DEMO_ID); setDraftId(DEMO_ID); setIdTouched(false); setCopyStatus(""); setResetKey((key) => key + 1);
+    setOptions({ ...DEFAULT_OPTIONS, tz: preferredZone }); setId(DEMO_ID); setDraftId(""); setIdTouched(false); setCopyStatus(""); setResetKey((key) => key + 1);
   }
   function tabKey(event: KeyboardEvent, index: number) {
     const next = event.key === "ArrowRight" ? (index + 1) % formats.length : event.key === "ArrowLeft" ? (index + formats.length - 1) % formats.length : event.key === "Home" ? 0 : event.key === "End" ? formats.length - 1 : null;
@@ -148,7 +156,7 @@ export function CardStudio({ initialId, initialOptions, initial, initialProfile 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.mesh} aria-hidden="true" /><span className={styles.heroSpark} aria-hidden="true">✳</span>
         <div className={styles.heroCopy}><div className={styles.eyebrow}><span /> YOUR PRESENCE. YOUR PERSONALITY.</div><h1 id="hero-title">A LITTLE STATUS.<br /><span>A LOT OF YOU.</span></h1><p>Bring your Discord world to your GitHub profile.<br className={styles.desktopBreak} /> Pick a look. Make it yours. Show up in style.</p>
-          <form className={styles.idForm} onSubmit={loadPresence} noValidate><label htmlFor="discord-id">YOUR DISCORD USER ID</label><div className={styles.idInput}><span aria-hidden="true">#</span><input id="discord-id" name="discord-id" inputMode="numeric" autoComplete="off" spellCheck={false} maxLength={24} value={draftId} aria-invalid={Boolean(idError)} aria-describedby={idError ? "id-error" : "id-hint"} onChange={(event) => { setDraftId(event.target.value); setIdTouched(true); }} /><button type="submit">Load presence <span aria-hidden="true">↗</span></button></div>{idError ? <p id="id-error" className={styles.inputError} role="alert">{idError}</p> : <p id="id-hint" className={styles.inputHint}>Discord → Settings → Advanced → Developer Mode → Copy User ID</p>}</form>
+          <form className={styles.idForm} onSubmit={loadPresence} noValidate><label htmlFor="discord-id">YOUR DISCORD USER ID</label><div className={styles.idInput}><span aria-hidden="true">#</span><input id="discord-id" name="discord-id" inputMode="numeric" autoComplete="off" spellCheck={false} maxLength={24} placeholder="Enter your 17–20 digit User ID" value={draftId} aria-invalid={Boolean(idError)} aria-describedby={idError ? "id-error" : "id-hint"} onChange={(event) => { setDraftId(event.target.value); setIdTouched(event.target.value.trim().length > 0); }} /><button type="submit">Load presence <span aria-hidden="true">↗</span></button></div>{idError ? <p id="id-error" className={styles.inputError} role="alert">{idError}</p> : <p id="id-hint" className={styles.inputHint}>Discord → Settings → Advanced → Developer Mode → Copy User ID</p>}</form>
         </div>
         <div className={styles.heroArt} aria-hidden="true"><div className={styles.orbit} /><div className={styles.bubbleOne}>a little more you <span>✦</span></div><div className={styles.artWindow}><div className={styles.artToolbar}><i /><i /><i /><span>your corner of the internet</span></div><div className={styles.artBanner}><span>HELLO,<br />WORLD.</span><b>✳</b></div><div className={styles.artIdentity}><div className={styles.artAvatar}><Mark /></div><div><strong>Made for your vibe.</strong><span>Online, offline & everything between.</span></div></div><div className={styles.artActivity}><span>♫</span><div><b>Currently being yourself</b><span>No two profiles alike.</span></div><i>✦</i></div></div><div className={styles.bubbleTwo}>100% your vibe. <span>↗</span></div><span className={styles.artStar}>✦</span></div>
       </section>
@@ -160,7 +168,7 @@ export function CardStudio({ initialId, initialOptions, initial, initialProfile 
             <section className={styles.panel} aria-labelledby="options-title"><div className={styles.panelHeading}><h3 id="options-title"><span>02</span> Add your personality</h3><button className={styles.reset} type="button" onClick={reset}>↺ Reset</button></div><div className={styles.optionGrid}>
               {supported.has("mode") && <fieldset className={styles.modeField}><legend>Appearance</legend><div className={styles.segmented}>{(["dark", "light"] as const).map((mode) => <button type="button" key={mode} aria-pressed={options.mode === mode} onClick={() => updateOption("mode", mode)}>{mode === "dark" ? "☾ Dark" : "☀ Light"}</button>)}</div></fieldset>}
               {supported.has("accent") && <label className={styles.field} htmlFor="option-accent"><span>Accent color</span><span className={styles.colorField}><input id="option-accent" type="color" value={options.accent} onChange={(event) => updateOption("accent", event.target.value)} /><span>{options.accent.toUpperCase()}</span></span></label>}
-              {supported.has("wave_color") && <label className={styles.field} htmlFor="option-wave-color-mode"><span>Liquid panel color</span><select id="option-wave-color-mode" value={options.wave_color === "auto" ? "auto" : "custom"} onChange={(event) => updateOption("wave_color", event.target.value === "auto" ? "auto" : "ff5f9e")}><option value="auto">Auto: match the running app</option><option value="custom">Custom color</option></select></label>}
+              {supported.has("wave_color") && <label className={styles.field} htmlFor="option-wave-color-mode"><span>Liquid panel color</span><select id="option-wave-color-mode" value={options.wave_color === "auto" ? "auto" : "custom"} onChange={(event) => updateOption("wave_color", event.target.value === "auto" ? "auto" : options.accent !== DEFAULT_OPTIONS.accent ? options.accent : "ff5f9e")}><option value="auto">Auto: match the running app</option><option value="custom">Custom color</option></select></label>}
               {supported.has("wave_color") && options.wave_color !== "auto" && <><label className={styles.field} htmlFor="option-wave-color-picker"><span>Panel color picker</span><input id="option-wave-color-picker" type="color" value={options.wave_color} onChange={(event) => updateOption("wave_color", event.target.value)} /></label>{textOption("wave_color", "Panel hex color", "ff5f9e")}</>}
               {supported.has("radius") && <label className={styles.field} htmlFor="option-radius"><span>Corner radius <output>{options.radius}px</output></span><input id="option-radius" type="range" min="0" max="48" value={options.radius} onChange={(event) => updateOption("radius", event.target.value)} /></label>}
               {supported.has("width") && <label className={styles.field} htmlFor="option-width"><span>Card width <output>{options.width}px</output></span><input id="option-width" type="range" min={widthRange.min} max={widthRange.max} step="10" value={options.width} onChange={(event) => updateOption("width", event.target.value)} /></label>}

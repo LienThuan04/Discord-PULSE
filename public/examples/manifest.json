@@ -49,7 +49,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591380
+      "bytes": 591425
     },
     {
       "file": "nitro-extras-dark.svg",
@@ -58,7 +58,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 670684
+      "bytes": 670729
     },
     {
       "file": "nitro-light.svg",
@@ -67,7 +67,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591390
+      "bytes": 591435
     },
     {
       "file": "nitro-extras-light.svg",
@@ -76,7 +76,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 670694
+      "bytes": 670739
     },
     {
       "file": "member-dark.svg",
@@ -85,7 +85,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 96,
-      "bytes": 52527
+      "bytes": 52780
     },
     {
       "file": "member-extras-dark.svg",
@@ -94,7 +94,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 203,
-      "bytes": 149383
+      "bytes": 149636
     },
     {
       "file": "member-light.svg",
@@ -103,7 +103,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 96,
-      "bytes": 52537
+      "bytes": 52790
     },
     {
       "file": "member-extras-light.svg",
@@ -112,7 +112,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 203,
-      "bytes": 149393
+      "bytes": 149646
     },
     {
       "file": "compact-dark.svg",
@@ -121,7 +121,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 68,
-      "bytes": 13004
+      "bytes": 13043
     },
     {
       "file": "compact-extras-dark.svg",
@@ -130,7 +130,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 175,
-      "bytes": 109860
+      "bytes": 109899
     },
     {
       "file": "compact-light.svg",
@@ -139,7 +139,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 68,
-      "bytes": 13014
+      "bytes": 13053
     },
     {
       "file": "compact-extras-light.svg",
@@ -148,7 +148,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 175,
-      "bytes": 109870
+      "bytes": 109909
     },
     {
       "file": "activity-dark.svg",
@@ -157,7 +157,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 280,
-      "bytes": 15135
+      "bytes": 15180
     },
     {
       "file": "activity-extras-dark.svg",
@@ -166,7 +166,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 387,
-      "bytes": 111978
+      "bytes": 112023
     },
     {
       "file": "activity-light.svg",
@@ -175,7 +175,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 280,
-      "bytes": 15145
+      "bytes": 15190
     },
     {
       "file": "activity-extras-light.svg",
@@ -184,7 +184,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 387,
-      "bytes": 111988
+      "bytes": 112033
     },
     {
       "file": "glass-dark.svg",
@@ -193,7 +193,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 339,
-      "bytes": 590285
+      "bytes": 590452
     },
     {
       "file": "glass-extras-dark.svg",
@@ -202,7 +202,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 554,
-      "bytes": 669589
+      "bytes": 669756
     },
     {
       "file": "glass-light.svg",
@@ -211,7 +211,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 339,
-      "bytes": 590295
+      "bytes": 590462
     },
     {
       "file": "glass-extras-light.svg",
@@ -220,7 +220,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 554,
-      "bytes": 669599
+      "bytes": 669766
     },
     {
       "file": "badge-dark.svg",
@@ -229,7 +229,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 4512
+      "bytes": 4683
     },
     {
       "file": "badge-extras-dark.svg",
@@ -238,7 +238,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 69876
+      "bytes": 70047
     },
     {
       "file": "badge-light.svg",
@@ -247,7 +247,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 4522
+      "bytes": 4693
     },
     {
       "file": "badge-extras-light.svg",
@@ -256,7 +256,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 69886
+      "bytes": 70057
     },
     {
       "file": "chat-dark.svg",
@@ -553,7 +553,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 214,
-      "bytes": 619775
+      "bytes": 622529
     },
     {
       "file": "wave-extras-dark.svg",
@@ -561,8 +561,8 @@
       "mode": "dark",
       "fixture": "gallery",
       "width": 460,
-      "height": 435,
-      "bytes": 716874
+      "height": 438,
+      "bytes": 719628
     },
     {
       "file": "wave-light.svg",
@@ -571,7 +571,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 214,
-      "bytes": 619785
+      "bytes": 622539
     },
     {
       "file": "wave-extras-light.svg",
@@ -579,8 +579,8 @@
       "mode": "light",
       "fixture": "gallery",
       "width": 460,
-      "height": 435,
-      "bytes": 716884
+      "height": 438,
+      "bytes": 719638
     },
     {
       "file": "nitro-game-dark.svg",
@@ -589,7 +589,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 611720
+      "bytes": 611765
     },
     {
       "file": "nitro-game-light.svg",
@@ -598,7 +598,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 611730
+      "bytes": 611775
     },
     {
       "file": "activity-spotify-dark.svg",
@@ -607,7 +607,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 474,
-      "bytes": 63148
+      "bytes": 63193
     },
     {
       "file": "activity-spotify-light.svg",
@@ -616,7 +616,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 474,
-      "bytes": 63158
+      "bytes": 63203
     },
     {
       "file": "activity-streaming-dark.svg",
@@ -625,7 +625,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 474,
-      "bytes": 48009
+      "bytes": 48054
     },
     {
       "file": "activity-streaming-light.svg",
@@ -634,7 +634,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 474,
-      "bytes": 48019
+      "bytes": 48064
     },
     {
       "file": "glass-spotify-dark.svg",
@@ -643,7 +643,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 403,
-      "bytes": 615953
+      "bytes": 616120
     },
     {
       "file": "glass-spotify-light.svg",
@@ -652,7 +652,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 403,
-      "bytes": 615963
+      "bytes": 616130
     },
     {
       "file": "profile-streaming-dark.svg",
@@ -1669,8 +1669,8 @@
         "hide_frame": "true"
       },
       "width": 420,
-      "height": 328,
-      "bytes": 625122
+      "height": 331,
+      "bytes": 627876
     },
     {
       "file": "styles/wave_color-ff5f9e.svg",
@@ -1683,8 +1683,8 @@
         "hide_frame": "true"
       },
       "width": 420,
-      "height": 328,
-      "bytes": 625121
+      "height": 331,
+      "bytes": 627915
     },
     {
       "file": "styles/wave_color-ffffff.svg",
@@ -1697,8 +1697,8 @@
         "hide_frame": "true"
       },
       "width": 420,
-      "height": 328,
-      "bytes": 625106
+      "height": 331,
+      "bytes": 627900
     },
     {
       "file": "styles/wave_color-f5e663.svg",
@@ -1711,8 +1711,8 @@
         "hide_frame": "true"
       },
       "width": 420,
-      "height": 328,
-      "bytes": 625106
+      "height": 331,
+      "bytes": 627900
     }
   ]
 }

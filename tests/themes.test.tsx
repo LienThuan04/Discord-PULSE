@@ -169,4 +169,31 @@ describe("theme size and selection decisions", () => {
     try { for (const [name, theme] of Object.entries(themes)) expect(theme.measure(data, exampleOptions(name, "dark")).height).toBeGreaterThan(0); }
     finally { now.mockRestore(); }
   });
+  it("displays an explicit custom idle_text in member, compact and badge even when hide_status is false", () => {
+    for (const theme of ["member", "compact", "badge"]) {
+      const svg = renderSvg(plain, exampleOptions(theme, "dark", { idle_text: "Custom coding break" }), () => PLACEHOLDER);
+      expect(svg).toContain("Custom coding break");
+    }
+  });
+  it("tints --accent from the nameplate palette when banner_source is nameplate on compact, activity, badge, terminal and retro", () => {
+    const withNameplate = {
+      ...normalize(gamePresence, { now: FIXED_NOW }),
+      user: {
+        ...normalize(gamePresence, { now: FIXED_NOW }).user,
+        nameplate: {
+          label: "Twilight",
+          palette: { name: "twilight", label: "Twilight", dark: "#5c2e91", light: "#d6b8ff" },
+          static: "https://cdn.discordapp.com/assets/collectibles/nameplates/twilight/static.png",
+          video: "https://cdn.discordapp.com/assets/collectibles/nameplates/twilight/asset.webm",
+        },
+      },
+    };
+    for (const theme of ["compact", "activity", "badge", "terminal", "retro"]) {
+      const autoSvg = renderSvg(withNameplate, exampleOptions(theme, "dark", { banner_source: "auto" }), () => PLACEHOLDER);
+      const nameplateSvg = renderSvg(withNameplate, exampleOptions(theme, "dark", { banner_source: "nameplate" }), () => PLACEHOLDER);
+      expect(nameplateSvg).not.toBe(autoSvg);
+      expect(nameplateSvg).toContain("#5c2e91");
+    }
+  });
 });
+

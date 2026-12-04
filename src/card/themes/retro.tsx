@@ -63,7 +63,7 @@ function Stage({ item, ...props }: CardProps & { item: PresenceItem }) {
 function Retro(raw: CardProps) {
   const { props, className, css } = cardStyle(raw, retroTheme.supportedParams);
   const { data, options, assets, error } = props;
-  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(["banner_source"])), data) : null;
+  const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(options.banner_source === "nameplate" ? ["banner_source", "hide_nameplate"] : ["banner_source"])), data) : null;
   const layout = retroLayout(data, options, error);
   const status = customStatus(data, options);
   const emoji = staticEmojiUrl(status?.emoji);

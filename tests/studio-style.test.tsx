@@ -19,6 +19,7 @@ describe("Studio style group", () => {
     expect(custom).toContain('for="option-wave_color"');
     expect(custom).toContain('id="option-wave_color"');
     expect(render({ theme: "profile" })).not.toContain('id="option-wave-color-mode"');
+    expect(automatic).toMatch(/<input id="discord-id"[^>]*placeholder="Enter your 17–20 digit User ID"[^>]*value=""/);
   });
   it("shows every supported axis as a labelled control with a hint where useful", () => {
     const markup = render({});

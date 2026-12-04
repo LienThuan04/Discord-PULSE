@@ -15,10 +15,20 @@ import { waveCss, waveLiveCss, waveMotionCss } from "./wave-css";
  * Section heights shared by measure() and the component. The liquid panel's wavy top edge (EDGE) overlaps the
  * section above it, so the water appears to rise over the nameplate like the owner's original card.
  */
-export const WAVE = { header: 100, platforms: 20, edge: 18, padTop: 10, padBottom: 14, row: 62, kicker: 20, title: 24, detail: 20, state: 18, timer: 24, idle: 64 } as const;
+export const WAVE = { header: 100, platforms: 20, edge: 21, padTop: 10, padBottom: 14, row: 62, kicker: 20, title: 24, detail: 20, state: 18, timer: 24, idle: 64 } as const;
 
-/** Art scales gently with the card: 72px at 300, 88px at the default 420, 108px at 600. */
-export const waveArtSize = (width: number) => Math.min(108, Math.max(72, Math.round(width * 0.21)));
+/** Four 360px wave periods (1440×21) matching the reference crest geometry for seamless 360px counter-scrolling. */
+export const WAVE_CREST_PATH = "M0 21V7.6C0 7.6 47.5 -1.5 106.7 1.2C169.3 2.4 191.7 13.7 272 14.5C325.8 14.5 360 7.6 360 7.6C360 7.6 407.5 -1.5 466.7 1.2C529.3 2.4 551.7 13.7 632 14.5C685.8 14.5 720 7.6 720 7.6C720 7.6 767.5 -1.5 826.7 1.2C889.3 2.4 911.7 13.7 992 14.5C1045.8 14.5 1080 7.6 1080 7.6C1080 7.6 1127.5 -1.5 1186.7 1.2C1249.3 2.4 1271.7 13.7 1352 14.5C1405.8 14.5 1440 7.6 1440 7.6V21H0Z";
+
+const WAVE_STATUS_RING: Record<CardData["status"], string> = {
+  online: "#43b581",
+  idle: "#f0b232",
+  dnd: "#f23f43",
+  offline: "#80848e",
+};
+
+/** Art scales gently with the card: 72px at 300, 84px at the default 420, 104px at 600. */
+export const waveArtSize = (width: number) => Math.min(104, Math.max(72, Math.round(width * 0.2)));
 
 /** The same constants determine every explicit section box in both targets. Width includes the 1px border. */
 export function waveLayout(data: CardData, options: CardOptions, error?: CardProps["error"]) {
@@ -51,7 +61,7 @@ export const waveTheme: ThemeDefinition = {
 };
 
 function SpotifyGlyph() {
-  return <svg xmlns="http://www.w3.org/2000/svg" className="wave-spotify-glyph" width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" /><path d="M5 7.5Q10 5.7 15 8M5.8 10.4Q10 9 14.2 11M6.7 13.1Q10 12.1 13.3 13.6" fill="none" stroke="var(--wave-fill)" strokeWidth="1.6" strokeLinecap="round" /></svg>;
+  return <svg xmlns="http://www.w3.org/2000/svg" className="wave-spotify-glyph" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" /></svg>;
 }
 
 function Wave(raw: CardProps) {
@@ -60,6 +70,7 @@ function Wave(raw: CardProps) {
   const layout = waveLayout(data, options, error);
   const p = layout.presence;
   const fill = resolveWaveColor(data, options);
+  const waveBack = fill.color.toLowerCase() === "#1db954" ? "#075572" : "color-mix(in srgb,var(--wave-fill) 55%,#07111f)";
   const scope = bannerScope(waveTheme.supportedParams, { nameplateFirst: true });
   const art = resolveBanner(data, options, scope);
   const featureArt = !error && p.image ? assets(p.image) : null;
@@ -68,31 +79,38 @@ function Wave(raw: CardProps) {
   const backdrop = !error && fill.image ? assets(fill.image) : null;
   const visibleArt = featureArt && !isMissingImage(featureArt);
   const base = themeStyle(data, options, layout) as Record<string, unknown>;
-  const style = { ...base, "--bg": options.bg ?? (options.mode === "light" ? "#f2f3f5" : "#111214"), "--wave-fill": fill.color, "--wave-ink": fill.ink, "--wave-art-size": `${layout.artSize}px`, "--wave-w": `${layout.width}px` } as CSSProperties;
+  const statusRing = options.hide_status ? "var(--bg)" : WAVE_STATUS_RING[data.status];
+  const style = { ...base, "--bg": options.bg ?? (options.mode === "light" ? "#f2f3f5" : "#101320"), "--wave-fill": fill.color, "--wave-back": waveBack, "--wave-ink": fill.ink, "--wave-status": statusRing, "--wave-art-size": `${layout.artSize}px`, "--wave-w": `${layout.width}px` } as CSSProperties;
   const listening = p.kind === "spotify" || (p.kind === "activity" && layout.rows.length < data.activities.length && data.activities[0] && isListeningActivity(data.activities[0]));
   const hasArt = art.kind !== "accent" && art.kind !== "none";
+  const hasCustomStatus = !options.hide_custom_status && Boolean(data.customStatus && (data.customStatus.text || data.customStatus.emoji));
   return <div className={`dgp-wave ${options.mode} ${className}${target === "live" ? " wave-live" : ""}${hasArt ? " wave-has-art" : ""}${fill.ink === "#ffffff" ? " wave-light-ink" : ""}`} style={style}>
     <style>{waveCss + profileLookCss + css + (options.animated ? waveMotionCss : "") + (target === "live" ? waveLiveCss : "")}</style>
     <StyleLayers {...props} />
     {error ? <ThemeError {...props} /> : <>
-      <div className="wave-art-zone" style={{ height: layout.headerHeight + layout.aboutBlock }} aria-hidden="true"><BannerFill {...props} art={art} className="wave-header-art" /><div className="wave-header-wash" /></div>
+      <div className="wave-art-zone" style={{ height: layout.headerHeight + layout.aboutBlock }} aria-hidden="true">
+        <BannerFill {...props} art={art} className="wave-header-art" />
+        <div className="wave-header-wash" />
+      </div>
       <header className="wave-header" style={{ height: layout.headerHeight }}>
         <Avatar {...props} />
         <div className="wave-identity">
-          <div className="wave-name-row"><DisplayName {...props} /><GuildTag {...props} /><Badges {...props} /></div>
-          <div className="wave-summary-line">{!options.hide_custom_status && data.customStatus && (data.customStatus.text || data.customStatus.emoji) ? <CustomStatus {...props} /> : <div className="wave-username truncate">{data.user.legacyTag ?? `@${data.user.username}`}</div>}<StatusText {...props} /></div>
+          <div className="wave-name-row"><DisplayName {...props} /><GuildTag {...props} /></div>
+          <Badges {...props} />
+          <div className="wave-summary-line">{hasCustomStatus ? <CustomStatus {...props} /> : <div className="wave-username truncate">{data.user.legacyTag ?? `@${data.user.username}`}</div>}<StatusText {...props} /></div>
           <Platforms {...props} />
         </div>
       </header>
       {layout.aboutSize > 0 && <div className="wave-about" style={{ height: layout.aboutBlock }}><AboutSection about={layout.about} height={layout.aboutSize} /></div>}
       <section className={`wave-panel wave-fill-${fill.kind}`} style={{ height: layout.panelHeight }}>
-        <svg xmlns="http://www.w3.org/2000/svg" className="wave-edge" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12C100 0 200 0 300 12S500 24 600 12S800 0 900 12S1100 24 1200 12V24H0Z" /></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" className="wave-edge wave-edge-back" viewBox="0 0 1440 21" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE_CREST_PATH} /></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" className="wave-edge wave-edge-front" viewBox="0 0 1440 21" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE_CREST_PATH} /></svg>
         <div className="wave-panel-surface" />
         {backdrop && !isMissingImage(backdrop) && <div className="wave-art-clip"><img className="wave-art-backdrop" src={backdrop} alt="" /><div className="wave-art-scrim" /></div>}
         <div className="wave-panel-content">
           {p.kind === "idle" ? <div className="wave-idle" style={{ height: layout.featureHeight }}><span aria-hidden="true">☾</span><strong>{options.idle_text}</strong></div> : <div className="wave-feature" style={{ height: layout.featureHeight }}>
             {visibleArt && <div className="wave-feature-art"><img src={featureArt} width={layout.artSize} height={layout.artSize} alt={p.kind === "spotify" ? data.spotify?.album || p.name : p.name} />{smallArt && !isMissingImage(smallArt) && <img className="wave-small-art" src={smallArt} width="28" height="28" alt="" />}</div>}
-            <div className="wave-feature-copy"><div className="wave-kicker">{p.kind === "spotify" && <SpotifyGlyph />}<span className="truncate">{p.label}</span>{listening && <Equalizer options={options} />}</div><strong className="wave-title truncate">{p.name}</strong>{p.detail && <div className="wave-detail truncate">{p.detail}</div>}{layout.state && <div className="wave-state truncate">{layout.state}</div>}<PresenceTimer {...props} timestamps={p.timestamps} /></div>
+            <div className="wave-feature-copy"><div className="wave-kicker" aria-label={p.label}>{p.kind === "spotify" ? <><span className="wave-kicker-verb">Listening to </span><SpotifyGlyph /><strong className="wave-kicker-brand">Spotify</strong></> : <span className="truncate">{p.label}</span>}{listening && <Equalizer options={options} />}</div><strong className="wave-title truncate">{p.name}</strong>{p.detail && <div className="wave-detail truncate">{p.detail}</div>}{layout.state && <div className="wave-state truncate">{layout.state}</div>}<PresenceTimer {...props} timestamps={p.timestamps} /></div>
           </div>}
           {layout.rows.map((activity) => <CompactActivity key={activity.key} {...props} activity={activity} />)}
         </div>

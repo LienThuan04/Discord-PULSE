@@ -84,7 +84,7 @@ function legacyOptions(input: QueryInput, record: Record<string, unknown>) {
   if (shape === "circle" || shape === "square") set("avatar_shape", shape);
   const banner = queryValue(input, "showBanner");
   if (banner === "false") set("banner_source", "none");
-  else if (banner === "true" || banner === "animated") {
+  else if (banner === "true" || banner === "static" || banner === "animated") {
     set("banner_source", THEME_DEFAULTS[record.theme as ThemeName]?.banner_source ?? "auto");
     if (banner === "animated") set("animated", "true");
   }

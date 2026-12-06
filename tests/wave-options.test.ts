@@ -41,6 +41,8 @@ describe("legacy query migration", () => {
   it("maps all aliases without changing a modern theme or unrelated query", () => {
     expect(parseOptions({ theme: "profile", imgStyle: "square", animatedDecoration: "false", hideDecoration: "true", hideStatus: "true", hideActivity: "true", hideSpotify: "true", hideBadges: "true", forceGradient: "true", showBanner: "false" })).toMatchObject({ theme: "profile", avatar_shape: "square", animated: false, hide_decoration: true, hide_status: true, hide_activity: true, hide_spotify: true, hide_badges: true, force_gradient: true, banner_source: "none" });
     expect(parseOptions({ theme: "profile", showBanner: "true" }).banner_source).toBe("auto");
+    expect(parseOptions({ theme: "profile", showBanner: "static" })).toMatchObject({ banner_source: "auto", animated: true });
+    expect(parseOptions({ theme: "dark", showBanner: "static", animatedDecoration: "false" })).toMatchObject({ theme: "wave", mode: "dark", banner_source: "nameplate", animated: false });
     expect(parseOptions({ showDisplayName: "false" })).toEqual(parseOptions());
     expect(parseOptions({ theme: "unknown" }).theme).toBe("profile");
   });

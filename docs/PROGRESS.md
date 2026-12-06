@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, chẩn đoán và sửa lỗi CI do phiên AI Studio trước gây ra (`package.json` mất `packageManager` làm `pnpm/action-setup@v6` fail cả 3 job, và khôi phục `.env.example`), xác minh toàn bộ CI local pass (`lint`, `typecheck`, **2575/2575** Vitest, `check-doc-links.py`, `next build`), cập nhật `README.md`, `wiki/Home.md` và `PROGRESS.md`.
+Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, sửa lỗi CI (`packageManager` + `.env.example`), hỗ trợ `showBanner=static` trong `legacyOptions()`, làm rõ `animatedDecoration=false` tắt chuyển động sóng trên `README.md`/`wiki/Home.md`, nâng cấp embed `LienThuan04/README.md` sang URL `theme=wave` mới có chuyển động, và xác minh toàn bộ CI local + live endpoint pass.
 
 ## Đang làm
 
@@ -8,9 +8,14 @@ Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, chẩn đoán v
 
 ## Bước tiếp theo
 
-Chờ người dùng quyết định commit/push bản sửa CI + docs (và xem xét xóa `public/assets/aistudio/` nếu không dùng tới).
+Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
 
 ## Nhật ký
+
+- 2026-12-06 · Antigravity · **Sửa `showBanner=static`, làm rõ tài liệu legacy URL & cập nhật embed sóng động trên `LienThuan04/README.md`:**
+  - **Chẩn đoán wave đứng yên:** [LienThuan04/README.md](../../LienThuan04/README.md) vẫn nhúng URL cũ `?animatedDecoration=false&showDisplayName=true&showBanner=static&theme=dark&bg=161b22` (`&` chưa escape). Trong [src/lib/options.ts](../src/lib/options.ts), `legacyOptions()` ánh xạ `animatedDecoration` → `animated`, nên `animatedDecoration=false` tắt luôn `waveMotionCss` (`@keyframes dgp-wave-drift` / `dgp-wave-drift-rev`). Ngoài ra `legacyOptions()` trước đó chỉ nhận `showBanner=true|animated|false` mà bỏ sót `showBanner=static`.
+  - **Đã sửa & cập nhật:** Thêm `"static"` vào nhánh `showBanner` của `legacyOptions()` trong [src/lib/options.ts](../src/lib/options.ts) và bổ sung kiểm tra trong [tests/wave-options.test.ts](../tests/wave-options.test.ts) (vẫn giữ nguyên hợp đồng `animated=false` tắt motion). Cập nhật bảng `Old card URLs` trong [README.md](../README.md) và [wiki/Home.md](../wiki/Home.md). Thay 3 dòng embed Discord trong `LienThuan04/README.md` sang `?theme=wave&amp;mode=dark&amp;bg=161b22` và `?theme=wave&amp;mode=light&amp;bg=f6f8fa`.
+  - **Kiểm tra:** `eslint` exit `0`, `tsc --noEmit` exit `0`, `vitest run --maxWorkers=1` (**45/45 files, 2575/2575 tests pass**), `python scripts/check-doc-links.py` (**0 errors**, 100 local paths/anchors), `next build` exit `0`, và probe trực tiếp 2 URL live trên `discord-pulse-lian.vercel.app` (HTTP 200, ~714.3 KB < 1 MB, có đủ `dgp-wave-drift`, `dgp-wave-drift-rev`, `wave-edge-back`, `wave-edge-front`). · (chưa commit/push).
 
 - 2026-12-06 · Antigravity · **Sửa lỗi CI sau commit `34056fb` (Google AI Studio) & đồng bộ tài liệu:**
   - **Nguyên nhân CI fail (GitHub Actions Run #32):** Commit `34056fb` đã minify `package.json` về 1 dòng (thoát chuỗi `\u0026\u0026`) và xóa mất trường `"packageManager": "pnpm@11.22.0"`, khiến bước `pnpm/action-setup@v6` bị lỗi ngay đầu cả 3 job (`quality`, `build`, `audit`). Ngoài ra commit `34056fb` cũng xóa toàn bộ chú thích và giá trị mặc định trong `.env.example`, và để lại 2 file nháp không được tham chiếu trong `public/assets/aistudio/` (`Paste_December_04__2026_-_7_18PM_3517a505`, `image_5a62a3e4.png`).

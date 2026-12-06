@@ -172,8 +172,8 @@ Queries from the owner's previous card keep working when only the domain changes
 |---|---|
 | `theme=dark` / `theme=light` | `theme=wave` with that `mode` |
 | `imgStyle=circle\|square` | `avatar_shape` |
-| `animatedDecoration` | `animated` |
-| `showBanner=true\|animated\|false` | Header art on (animated) or `banner_source=none` |
+| `animatedDecoration` | `animated` (`false` disables all motion, including `wave` drift; migrate to `?theme=wave&mode=dark` for animated waves) |
+| `showBanner=true\|static\|animated\|false` | Header art on (`animated` also sets `animated=true`) or `banner_source=none` |
 | `hideDecoration`, `hideStatus`, `hideActivity`, `hideSpotify`, `hideBadges` | The matching `hide_*` option |
 | `forceGradient` | `force_gradient` |
 | `ignoreAppId` | `ignore_app_id` |

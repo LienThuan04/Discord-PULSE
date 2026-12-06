@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/[id]/route";
+import { gamePresence } from "./fixtures";
 
 afterEach(() => vi.unstubAllGlobals());
 describe("SVG API boundary", () => {
@@ -27,5 +28,19 @@ describe("SVG API boundary", () => {
       expect(result.status).toBe(200);
       expect(await result.text()).toContain("Presence unavailable");
     }
+  });
+  it("filters ignore_app_id before slicing max_activities so SVG matches Web/Live", async () => {
+    const first = gamePresence.activities[1]!;
+    const presence = { ...gamePresence, activities: [first, { ...first, id: "game-2", application_id: "983724520789655613", name: "Kept Activity", details: "Visible after ignore" }] };
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("api.lanyard.rest")) return new Response(JSON.stringify({ success: true, data: presence }), { status: 200 });
+      return new Response("{}", { status: 404 });
+    }));
+    const result = await GET(new Request("https://card.example/api/983724520789655613?theme=profile&max_activities=1&ignore_app_id=383226320970055681&banner_source=accent"), { params: Promise.resolve({ id: "983724520789655613" }) });
+    expect(result.status).toBe(200);
+    const body = await result.text();
+    expect(body).not.toContain("Visual Studio Code");
+    expect(body).toContain("Kept Activity");
   });
 });

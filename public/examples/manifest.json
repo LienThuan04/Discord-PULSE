@@ -49,7 +49,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591434
+      "bytes": 591454
     },
     {
       "file": "nitro-extras-dark.svg",
@@ -58,7 +58,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 670738
+      "bytes": 670758
     },
     {
       "file": "nitro-light.svg",
@@ -67,7 +67,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591444
+      "bytes": 591464
     },
     {
       "file": "nitro-extras-light.svg",
@@ -76,7 +76,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 670748
+      "bytes": 670768
     },
     {
       "file": "member-dark.svg",
@@ -229,7 +229,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 4692
+      "bytes": 4721
     },
     {
       "file": "badge-extras-dark.svg",
@@ -238,7 +238,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 70056
+      "bytes": 70085
     },
     {
       "file": "badge-light.svg",
@@ -247,7 +247,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 4702
+      "bytes": 4731
     },
     {
       "file": "badge-extras-light.svg",
@@ -256,7 +256,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 70066
+      "bytes": 70095
     },
     {
       "file": "chat-dark.svg",
@@ -589,7 +589,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 611774
+      "bytes": 611794
     },
     {
       "file": "nitro-game-light.svg",
@@ -598,7 +598,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 611784
+      "bytes": 611804
     },
     {
       "file": "activity-spotify-dark.svg",
@@ -1684,7 +1684,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 627879
+      "bytes": 627839
     },
     {
       "file": "styles/wave_color-ffffff.svg",
@@ -1698,7 +1698,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 627864
+      "bytes": 627824
     },
     {
       "file": "styles/wave_color-f5e663.svg",
@@ -1712,7 +1712,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 627864
+      "bytes": 627824
     }
   ]
 }

@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị bio trên cả 13 theme đủ nội dung (`banner`, `chat`, `neon`, `mobile`, `voice`, `polaroid`, `activity`, `retro` + 5 theme sẵn có), sửa cơ chế phát Profile Effect động trên SVG (`svgLayers` loop) & Live (`pf-ready` giữ still frame đến khi APNG load), đưa `wave` và `chat` về đúng lớp phủ overlay trên cùng (`z-index: 4`), tái tạo 144 SVG mẫu, cập nhật docs (`README.md`, `wiki/Home.md`, `docs/THEME-CONTRACT.md`) và xác minh toàn bộ CI local pass (**45/45** files, **2591/2591** tests).
+Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị bio trên 13 theme, sửa cơ chế phát Profile Effect động (SVG/Live) & phân lớp overlay (`wave`, `chat`), sửa đồng bộ Web vs SVG cho cả 16 theme × 35 options (`waveBackColor` cùng tông, `wave` avatar ring parity, SVG route `ignore_app_id` trước `slice`, `nitro` font theo chiều rộng thẻ, `badge` bỏ `!important`), tái tạo 144 SVG mẫu, cập nhật docs và xác minh toàn bộ CI local pass (**45/45** files, **2593/2593** tests).
 
 ## Đang làm
 
@@ -11,6 +11,14 @@ Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị
 Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
 
 ## Nhật ký
+
+- 2026-12-06 · Antigravity · **Kiểm tra & sửa đồng bộ toàn bộ 16 theme × 35 option giữa Web (`/live` & Studio) và SVG (`/api/[id]`):**
+  - **Sóng sau trên `wave` (`waveBackColor`):** [wave.tsx](../src/card/themes/wave.tsx) trước đó gán cứng `#075572` (xanh dương-lục) cho Spotify `#1db954` và trộn navy `#07111f` cho màu khác, gây 2 màu lệch tông. Đã thay bằng `waveBackColor()` trong [wave-color.ts](../src/card/parts/wave-color.ts) tính mã hex `#rrggbb` tối hơn theo đúng tông màu chính (`#1db954` → `#127334`, `#8b6dd8` → `#564486`), và nâng sáng nhẹ cho nền quá tối (`#111827` → `#3c424e`), đồng bộ 100% giữa Web/Live, SVG và GitHub Camo. *(Lưu ý: `discord-pulse-lian.vercel.app` hiện vẫn chạy bản `6419156` cho tới khi push.)*
+  - **`wave` avatar ring parity:** khi chọn `ring` khác `"status"` (và `status_style !== "ring"`), `--wave-status` lùi về `var(--bg)` để tránh vẽ viền trạng thái kép quanh avatar.
+  - **SVG route `ignore_app_id` ([route.ts](../src/app/api/[id]/route.ts)):** gọi `filterApplications()` trước khi `slice(0, maxVisible)` cho `withAppIcons`, đồng thời bổ sung `"banner"`, `"retro"`, `"polaroid"`, `"voice"` vào `singleActivity`.
+  - **`nitro` `8vw` Web-vs-SVG ([nitro.tsx](../src/card/themes/nitro.tsx)):** thay `clamp(24px,8vw,34px)` bằng `--nitro-name` tính theo `options.width` (`Math.min(34, Math.max(24, Math.round(options.width * 0.08)))`) để cỡ chữ SVG và Web/Studio khớp nhau.
+  - **`badge` border ([badge.tsx](../src/card/themes/badge.tsx)):** gỡ `.dgp-badge{border-color:var(--accent)!important}` để `border=subtle` phân biệt rõ với `border=accent`.
+  - **Kiểm tra & docs:** Thêm tests trong [tests/wave.test.tsx](../tests/wave.test.tsx) và [tests/route.test.ts](../tests/route.test.ts), cập nhật [THEME-CONTRACT.md](THEME-CONTRACT.md), tái tạo 144 SVG mẫu; `eslint`, `tsc --noEmit`, `check-doc-links.py`, `vitest run --maxWorkers=1` (**45/45 files, 2593/2593 tests pass**), `next build` exit `0`. · (chưa commit/push).
 
 - 2026-12-06 · Antigravity · **Mở rộng hiển thị bio sang 13 theme, sửa hiệu ứng Profile Effect động (SVG & Live) & sửa phân lớp `wave`/`chat`:**
   - **Hiển thị bio (`aboutFields` / `hide_kv`):** Bổ sung render bio tôn trọng `hide_kv` và khớp `measure()` vào 8 theme còn thiếu: [banner.tsx](../src/card/themes/banner.tsx), [chat.tsx](../src/card/themes/chat.tsx), [neon.tsx](../src/card/themes/neon.tsx), [mobile.tsx](../src/card/themes/mobile.tsx), [voice.tsx](../src/card/themes/voice.tsx), [polaroid.tsx](../src/card/themes/polaroid.tsx), [activity.tsx](../src/card/themes/activity.tsx), [retro.tsx](../src/card/themes/retro.tsx) (cộng với `profile`, `nitro`, `glass`, `wave`, `terminal` sẵn có → đủ 13 theme; chỉ 3 theme dải đơn `member`, `compact`, `badge` giữ thiết kế tối giản không bio).

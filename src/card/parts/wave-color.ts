@@ -50,6 +50,14 @@ export function waveTextColor(color: string): "#000000" | "#ffffff" {
   return contrastRatio(color, "#ffffff") >= WHITE_INK_MIN_CONTRAST ? "#ffffff" : "#000000";
 }
 
+/** Darken normal fills along the same hue; subtly lift very dark fills so both wave crests stay distinct. */
+export function waveBackColor(hex: string): string {
+  const color = normalizeHex(hex) ?? "#5865f2";
+  const channels = [1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16));
+  const dark = luminance(color) < 0.04;
+  return `#${channels.map((channel) => Math.round(dark ? channel * 0.82 + 255 * 0.18 : channel * 0.62).toString(16).padStart(2, "0")).join("")}`;
+}
+
 export interface WaveColor {
   kind: "custom" | "spotify" | "brand" | "art" | "idle";
   color: string;

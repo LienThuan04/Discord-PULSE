@@ -6,7 +6,7 @@ import { Avatar, Badges, CustomStatus, DisplayName, GuildTag, Platforms } from "
 import { isMissingImage } from "../parts/image-state";
 import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, resolveBanner } from "../parts/profile-look";
 import { aboutHeight, AboutSection, currentPresence, fullParams, PresenceTimer, ThemeError, themeStyle } from "../parts/theme-kit";
-import { resolveWaveColor } from "../parts/wave-color";
+import { resolveWaveColor, waveBackColor } from "../parts/wave-color";
 import { allStyleParams, cardStyle, Equalizer, isListeningActivity, StatusText, StyleLayers } from "../styles";
 import type { CardProps, ThemeDefinition } from "../types";
 import { waveCss, waveLiveCss, waveMotionCss } from "./wave-css";
@@ -70,7 +70,7 @@ function Wave(raw: CardProps) {
   const layout = waveLayout(data, options, error);
   const p = layout.presence;
   const fill = resolveWaveColor(data, options);
-  const waveBack = fill.color.toLowerCase() === "#1db954" ? "#075572" : "color-mix(in srgb,var(--wave-fill) 55%,#07111f)";
+  const waveBack = waveBackColor(fill.color);
   const scope = bannerScope(waveTheme.supportedParams, { nameplateFirst: true });
   const art = resolveBanner(data, options, scope);
   const featureArt = !error && p.image ? assets(p.image) : null;
@@ -79,7 +79,7 @@ function Wave(raw: CardProps) {
   const backdrop = !error && fill.image ? assets(fill.image) : null;
   const visibleArt = featureArt && !isMissingImage(featureArt);
   const base = themeStyle(data, options, layout) as Record<string, unknown>;
-  const statusRing = options.hide_status ? "var(--bg)" : WAVE_STATUS_RING[data.status];
+  const statusRing = options.hide_status || (options.ring !== "status" && options.status_style !== "ring") ? "var(--bg)" : WAVE_STATUS_RING[data.status];
   const style = { ...base, "--bg": options.bg ?? (options.mode === "light" ? "#f2f3f5" : "#101320"), "--wave-fill": fill.color, "--wave-back": waveBack, "--wave-ink": fill.ink, "--wave-status": statusRing, "--wave-art-size": `${layout.artSize}px`, "--wave-w": `${layout.width}px` } as CSSProperties;
   const listening = p.kind === "spotify" || (p.kind === "activity" && layout.rows.length < data.activities.length && data.activities[0] && isListeningActivity(data.activities[0]));
   const hasArt = art.kind !== "accent" && art.kind !== "none";

@@ -1,4 +1,5 @@
 import { emptyCardData, normalize } from "@/lib/lanyard/normalize";
+import { filterApplications } from "@/lib/lanyard/filter";
 import { fetchPresence, isSnowflake, withAppIcons } from "@/lib/lanyard/client";
 import { lookupProfileExtras, presenceCosmetics, type ProfileLookup } from "@/lib/discord/profile";
 import { parseOptions } from "@/lib/options";
@@ -30,13 +31,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     if (lookup && !lookup.complete) finishAfterResponse(lookup.settled);
     if (result.ok) {
       partial = usesProfile && !lookup?.complete;
-      data = { ...normalize(result.data, { now }), profile: lookup?.profile ?? null };
+      const filtered = filterApplications({ ...normalize(result.data, { now }), profile: lookup?.profile ?? null }, options);
       // Hidden and truncated activities need no RPC lookups.
-      const singleActivity = ["member", "compact", "activity"].includes(options.theme);
-      const maxVisible = options.hide_activity || options.theme === "badge" || (singleActivity && !options.hide_spotify && Boolean(data.spotify)) ? 0 : singleActivity ? 1 : options.max_activities;
-      const visible = data.activities.slice(0, maxVisible);
-      const enriched = await withAppIcons({ ...data, activities: visible });
-      data = { ...data, activities: enriched.activities };
+      const singleActivity = ["member", "compact", "activity", "banner", "retro", "polaroid", "voice"].includes(options.theme);
+      const maxVisible = options.hide_activity || options.theme === "badge" || (singleActivity && !options.hide_spotify && Boolean(filtered.spotify)) ? 0 : singleActivity ? 1 : options.max_activities;
+      const visible = filtered.activities.slice(0, maxVisible);
+      const enriched = await withAppIcons({ ...filtered, activities: visible });
+      data = { ...filtered, activities: enriched.activities };
     } else {
       error = result.kind === "not_monitored"
         ? { title: "Your presence starts here", message: "Join discord.gg/lanyard to show your presence" }

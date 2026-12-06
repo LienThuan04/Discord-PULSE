@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { ThemeDefinition, CardProps } from "../types";
 import { Avatar, DisplayName, GuildTag, Badges, Platforms } from "../parts/identity";
 import { Backdrop, ContentSections, fullParams, sectionsLayout, ThemeError, ThemeFooter, themeCss, themeStyle } from "../parts/theme-kit";
@@ -17,7 +18,7 @@ function Nitro(raw: CardProps) {
   const scope = bannerScope(nitroTheme.supportedParams);
   const art = resolveBanner(data, options, scope);
   const surface = error ? {} : profileSurface(data, options, scope);
-  return <div className={`dgp-nitro ${options.mode}${options.animated ? " motion" : ""}${"--pf-a" in surface ? " themed" : ""} ${className}`} style={{ ...themeStyle(data, options, size), ...surface }}>
+  return <div className={`dgp-nitro ${options.mode}${options.animated ? " motion" : ""}${"--pf-a" in surface ? " themed" : ""} ${className}`} style={{ ...themeStyle(data, options, size), "--nitro-name": `${Math.min(34, Math.max(24, Math.round(options.width * 0.08)))}px`, ...surface } as CSSProperties}>
     <style>{nitroCss + profileLookCss + css}</style><div className="nitro-mesh" /><div className="nitro-orbit" /><StyleLayers {...props} />
     {error ? <><div className="nitro-eyebrow">✦ &nbsp; DISCORD / NITRO</div><ThemeError {...props} /></> : <>
       <header className="nitro-hero"><Backdrop {...props} art={art} /><div className="nitro-eyebrow"><span>✦ &nbsp; MADE TO STAND OUT</span><span className="nitro-label">NITRO</span></div>
@@ -41,7 +42,7 @@ const nitroCss = themeCss("dgp-nitro") + `
 .dgp-nitro.themed .nitro-mesh{background:radial-gradient(ellipse at 20% 20%,color-mix(in srgb,var(--pf-a) 60%,transparent),transparent 48%),radial-gradient(ellipse at 85% 40%,color-mix(in srgb,var(--pf-b) 50%,transparent),transparent 44%),radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--pf-b) 70%,transparent),transparent 46%)}
 .dgp-nitro .nitro-eyebrow{height:22px;display:flex;align-items:center;justify-content:space-between;font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--muted)}.dgp-nitro>.nitro-eyebrow{padding:24px;height:42px}.dgp-nitro .nitro-label{color:#fff;border:1px solid #c3bcff60;border-radius:20px;padding:3px 8px;letter-spacing:1px;background:var(--accent)}
 .dgp-nitro .nitro-avatar{--avatar-size:80px;position:relative;width:80px;margin:14px 0 12px}.dgp-nitro .nitro-avatar:before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 26px #be6dff99,0 0 8px #b1a1ff66}.dgp-nitro .nitro-avatar .sx-ring{filter:drop-shadow(0 0 6px #be6dffaa)}.dgp-nitro .nitro-spark{position:absolute;left:102px;top:10px;font-size:48px;line-height:1;color:#ec48bd}
-.dgp-nitro .display-name{font-family:"Arial Black","Segoe UI",sans-serif!important;font-size:clamp(24px,8vw,34px);line-height:40px;text-transform:uppercase;letter-spacing:-1.2px}.dgp-nitro .nitro-username{color:var(--muted);font-size:11px;height:22px}.dgp-nitro .nitro-chips{display:flex;gap:8px;align-items:center;height:26px;overflow:hidden}.dgp-nitro .nitro-content{padding:0 24px 24px}.dgp-nitro .activity-block{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#7884ff,#a37cf1,#ec48bd88) border-box}.dgp-nitro .custom-status{background:var(--panel)}
+.dgp-nitro .display-name{font-family:"Arial Black","Segoe UI",sans-serif!important;font-size:var(--nitro-name,34px);line-height:40px;text-transform:uppercase;letter-spacing:-1.2px}.dgp-nitro .nitro-username{color:var(--muted);font-size:11px;height:22px}.dgp-nitro .nitro-chips{display:flex;gap:8px;align-items:center;height:26px;overflow:hidden}.dgp-nitro .nitro-content{padding:0 24px 24px}.dgp-nitro .activity-block{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,#7884ff,#a37cf1,#ec48bd88) border-box}.dgp-nitro .custom-status{background:var(--panel)}
 @keyframes dgp-nitro-mesh{to{transform:translate(7%,5%) rotate(14deg) scale(1.08)}}
 .dgp-nitro .nitro-hero:has(.pf-banner) .nitro-eyebrow{color:#fff;text-shadow:0 1px 3px #18102f}.dgp-nitro .nitro-hero .pf-banner{z-index:-1}.dgp-nitro .nitro-username,.dgp-nitro .nitro-chips{position:relative}.dgp-nitro .nitro-label{position:absolute;right:24px;top:153px}.dgp-nitro.light .nitro-hero .display-name,.dgp-nitro.light .nitro-username{color:#20204a;text-shadow:none}
 `;

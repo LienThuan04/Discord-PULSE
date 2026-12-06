@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server.edge";
 import { DOMParser } from "@xmldom/xmldom";
 import { waveLayout, waveTheme } from "@/card/themes/wave";
-import { contrastRatio, resolveWaveColor, waveTextColor } from "@/card/parts/wave-color";
+import { contrastRatio, resolveWaveColor, waveBackColor, waveTextColor } from "@/card/parts/wave-color";
 import { parseOptions, type CardOptions, type QueryInput } from "@/lib/options";
 import { normalize } from "@/lib/lanyard/normalize";
 import { PLACEHOLDER } from "@/lib/svg/assets";
@@ -66,6 +66,12 @@ describe("wave panel color", () => {
   it("falls back to the accent when an idle profile has no banner color", () => {
     expect(resolveWaveColor({ ...idle(), profile: null }, options()).color).toBe("#5865f2");
   });
+
+  it("derives a deterministic same-hue back wave shade instead of shifting hues", () => {
+    expect(waveBackColor("#1db954")).toBe("#127334");
+    expect(waveBackColor("#8b6dd8")).toBe("#564486");
+    expect(waveBackColor("#111827")).toBe("#3c424e");
+  });
 });
 
 describe("wave live color transition", () => {
@@ -117,11 +123,12 @@ describe("wave theme composition", () => {
     expect(render(spotify())).toContain("@keyframes dgp-wave-drift-rev");
     expect(render(spotify())).toContain("wave-edge-front");
     expect(render(spotify())).toContain("wave-edge-back");
-    expect(render(spotify())).toContain("--wave-back:#075572");
+    expect(render(spotify())).toContain("--wave-back:#127334");
     expect(render(spotify())).toContain("--wave-status:#43b581");
     expect(render(spotify(), { ...options(), animated: false })).not.toContain("@keyframes dgp-wave-drift");
     expect(render(spotify(), { ...options(), animated: false })).not.toContain("@keyframes dgp-wave-drift-rev");
     expect(render(spotify(), options({ hide_status: "true" }))).toContain("--wave-status:var(--bg)");
+    expect(render(spotify(), { ...options(), ring: "dashed" })).toContain("--wave-status:var(--bg)");
   });
 
   it("resolves all visible artwork including small activity art and blurred panel art", () => {

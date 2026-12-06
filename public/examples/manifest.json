@@ -2,8 +2,8 @@
   "now": 1794492000000,
   "assets": {
     "source": "bundled fixtures",
-    "loaded": 31,
-    "requested": 31
+    "loaded": 32,
+    "requested": 32
   },
   "examples": [
     {
@@ -13,7 +13,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 416,
-      "bytes": 589168
+      "bytes": 589272
     },
     {
       "file": "profile-extras-dark.svg",
@@ -22,7 +22,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 631,
-      "bytes": 668477
+      "bytes": 668572
     },
     {
       "file": "profile-light.svg",
@@ -31,7 +31,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 416,
-      "bytes": 589178
+      "bytes": 589282
     },
     {
       "file": "profile-extras-light.svg",
@@ -40,7 +40,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 631,
-      "bytes": 668487
+      "bytes": 668582
     },
     {
       "file": "nitro-dark.svg",
@@ -49,7 +49,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591898
+      "bytes": 592002
     },
     {
       "file": "nitro-extras-dark.svg",
@@ -58,7 +58,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 671211
+      "bytes": 671306
     },
     {
       "file": "nitro-light.svg",
@@ -67,7 +67,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 448,
-      "bytes": 591908
+      "bytes": 592012
     },
     {
       "file": "nitro-extras-light.svg",
@@ -76,7 +76,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 663,
-      "bytes": 671221
+      "bytes": 671316
     },
     {
       "file": "member-dark.svg",
@@ -85,7 +85,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 96,
-      "bytes": 53177
+      "bytes": 53281
     },
     {
       "file": "member-extras-dark.svg",
@@ -94,7 +94,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 203,
-      "bytes": 150042
+      "bytes": 150137
     },
     {
       "file": "member-light.svg",
@@ -103,7 +103,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 96,
-      "bytes": 53187
+      "bytes": 53291
     },
     {
       "file": "member-extras-light.svg",
@@ -112,7 +112,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 203,
-      "bytes": 150052
+      "bytes": 150147
     },
     {
       "file": "compact-dark.svg",
@@ -121,7 +121,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 68,
-      "bytes": 13349
+      "bytes": 13453
     },
     {
       "file": "compact-extras-dark.svg",
@@ -130,7 +130,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 175,
-      "bytes": 110214
+      "bytes": 110309
     },
     {
       "file": "compact-light.svg",
@@ -139,7 +139,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 68,
-      "bytes": 13359
+      "bytes": 13463
     },
     {
       "file": "compact-extras-light.svg",
@@ -148,7 +148,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 175,
-      "bytes": 110224
+      "bytes": 110319
     },
     {
       "file": "activity-dark.svg",
@@ -157,7 +157,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 280,
-      "bytes": 15870
+      "bytes": 15974
     },
     {
       "file": "activity-extras-dark.svg",
@@ -166,7 +166,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 415,
-      "bytes": 112837
+      "bytes": 112932
     },
     {
       "file": "activity-light.svg",
@@ -175,7 +175,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 280,
-      "bytes": 15880
+      "bytes": 15984
     },
     {
       "file": "activity-extras-light.svg",
@@ -184,7 +184,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 415,
-      "bytes": 112847
+      "bytes": 112942
     },
     {
       "file": "glass-dark.svg",
@@ -193,7 +193,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 339,
-      "bytes": 590768
+      "bytes": 590872
     },
     {
       "file": "glass-extras-dark.svg",
@@ -202,7 +202,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 554,
-      "bytes": 670081
+      "bytes": 670176
     },
     {
       "file": "glass-light.svg",
@@ -211,7 +211,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 339,
-      "bytes": 590778
+      "bytes": 590882
     },
     {
       "file": "glass-extras-light.svg",
@@ -220,7 +220,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 554,
-      "bytes": 670091
+      "bytes": 670186
     },
     {
       "file": "badge-dark.svg",
@@ -229,7 +229,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 5018
+      "bytes": 5122
     },
     {
       "file": "badge-extras-dark.svg",
@@ -238,7 +238,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 70391
+      "bytes": 70486
     },
     {
       "file": "badge-light.svg",
@@ -247,7 +247,7 @@
       "fixture": "demo",
       "width": 256,
       "height": 32,
-      "bytes": 5028
+      "bytes": 5132
     },
     {
       "file": "badge-extras-light.svg",
@@ -256,7 +256,7 @@
       "fixture": "extras",
       "width": 302,
       "height": 102,
-      "bytes": 70401
+      "bytes": 70496
     },
     {
       "file": "chat-dark.svg",
@@ -265,7 +265,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 150,
-      "bytes": 57769
+      "bytes": 57873
     },
     {
       "file": "chat-extras-dark.svg",
@@ -274,7 +274,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 279,
-      "bytes": 136999
+      "bytes": 137094
     },
     {
       "file": "chat-light.svg",
@@ -283,7 +283,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 150,
-      "bytes": 57779
+      "bytes": 57883
     },
     {
       "file": "chat-extras-light.svg",
@@ -292,7 +292,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 279,
-      "bytes": 137009
+      "bytes": 137104
     },
     {
       "file": "banner-dark.svg",
@@ -301,7 +301,7 @@
       "fixture": "demo",
       "width": 800,
       "height": 200,
-      "bytes": 594027
+      "bytes": 594131
     },
     {
       "file": "banner-extras-dark.svg",
@@ -310,7 +310,7 @@
       "fixture": "extras",
       "width": 875,
       "height": 403,
-      "bytes": 747029
+      "bytes": 747124
     },
     {
       "file": "banner-light.svg",
@@ -319,7 +319,7 @@
       "fixture": "demo",
       "width": 800,
       "height": 200,
-      "bytes": 594037
+      "bytes": 594141
     },
     {
       "file": "banner-extras-light.svg",
@@ -328,7 +328,7 @@
       "fixture": "extras",
       "width": 875,
       "height": 403,
-      "bytes": 747039
+      "bytes": 747134
     },
     {
       "file": "terminal-dark.svg",
@@ -337,7 +337,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 270,
-      "bytes": 19481
+      "bytes": 19585
     },
     {
       "file": "terminal-extras-dark.svg",
@@ -346,7 +346,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 431,
-      "bytes": 116712
+      "bytes": 116807
     },
     {
       "file": "terminal-light.svg",
@@ -355,7 +355,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 270,
-      "bytes": 19491
+      "bytes": 19595
     },
     {
       "file": "terminal-extras-light.svg",
@@ -364,7 +364,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 431,
-      "bytes": 116722
+      "bytes": 116817
     },
     {
       "file": "neon-dark.svg",
@@ -373,7 +373,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 284,
-      "bytes": 596323
+      "bytes": 596427
     },
     {
       "file": "neon-extras-dark.svg",
@@ -382,7 +382,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 427,
-      "bytes": 675611
+      "bytes": 675706
     },
     {
       "file": "neon-light.svg",
@@ -391,7 +391,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 284,
-      "bytes": 596333
+      "bytes": 596437
     },
     {
       "file": "neon-extras-light.svg",
@@ -400,7 +400,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 427,
-      "bytes": 675621
+      "bytes": 675716
     },
     {
       "file": "retro-dark.svg",
@@ -409,7 +409,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 318,
-      "bytes": 19730
+      "bytes": 19834
     },
     {
       "file": "retro-extras-dark.svg",
@@ -418,7 +418,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 461,
-      "bytes": 116753
+      "bytes": 116848
     },
     {
       "file": "retro-light.svg",
@@ -427,7 +427,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 318,
-      "bytes": 19740
+      "bytes": 19844
     },
     {
       "file": "retro-extras-light.svg",
@@ -436,7 +436,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 461,
-      "bytes": 116763
+      "bytes": 116858
     },
     {
       "file": "polaroid-dark.svg",
@@ -445,7 +445,7 @@
       "fixture": "demo",
       "width": 436,
       "height": 532,
-      "bytes": 83568
+      "bytes": 83672
     },
     {
       "file": "polaroid-extras-dark.svg",
@@ -454,7 +454,7 @@
       "fixture": "extras",
       "width": 477,
       "height": 643,
-      "bytes": 166199
+      "bytes": 166303
     },
     {
       "file": "polaroid-light.svg",
@@ -463,7 +463,7 @@
       "fixture": "demo",
       "width": 436,
       "height": 532,
-      "bytes": 83569
+      "bytes": 83673
     },
     {
       "file": "polaroid-extras-light.svg",
@@ -472,7 +472,7 @@
       "fixture": "extras",
       "width": 477,
       "height": 643,
-      "bytes": 166200
+      "bytes": 166304
     },
     {
       "file": "mobile-dark.svg",
@@ -481,7 +481,7 @@
       "fixture": "demo",
       "width": 400,
       "height": 312,
-      "bytes": 37850
+      "bytes": 37954
     },
     {
       "file": "mobile-extras-dark.svg",
@@ -490,7 +490,7 @@
       "fixture": "extras",
       "width": 438,
       "height": 438,
-      "bytes": 112242
+      "bytes": 112337
     },
     {
       "file": "mobile-light.svg",
@@ -499,7 +499,7 @@
       "fixture": "demo",
       "width": 400,
       "height": 312,
-      "bytes": 37860
+      "bytes": 37964
     },
     {
       "file": "mobile-extras-light.svg",
@@ -508,7 +508,7 @@
       "fixture": "extras",
       "width": 438,
       "height": 438,
-      "bytes": 112252
+      "bytes": 112347
     },
     {
       "file": "voice-dark.svg",
@@ -517,7 +517,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 252,
-      "bytes": 590810
+      "bytes": 590914
     },
     {
       "file": "voice-extras-dark.svg",
@@ -526,7 +526,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 359,
-      "bytes": 670083
+      "bytes": 670178
     },
     {
       "file": "voice-light.svg",
@@ -535,7 +535,7 @@
       "fixture": "demo",
       "width": 420,
       "height": 252,
-      "bytes": 590820
+      "bytes": 590924
     },
     {
       "file": "voice-extras-light.svg",
@@ -544,7 +544,7 @@
       "fixture": "extras",
       "width": 460,
       "height": 359,
-      "bytes": 670093
+      "bytes": 670188
     },
     {
       "file": "wave-dark.svg",
@@ -553,7 +553,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 214,
-      "bytes": 622810
+      "bytes": 622914
     },
     {
       "file": "wave-extras-dark.svg",
@@ -562,7 +562,7 @@
       "fixture": "gallery",
       "width": 460,
       "height": 438,
-      "bytes": 719907
+      "bytes": 720002
     },
     {
       "file": "wave-light.svg",
@@ -571,7 +571,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 214,
-      "bytes": 622820
+      "bytes": 622924
     },
     {
       "file": "wave-extras-light.svg",
@@ -580,7 +580,7 @@
       "fixture": "gallery",
       "width": 460,
       "height": 438,
-      "bytes": 719917
+      "bytes": 720012
     },
     {
       "file": "nitro-game-dark.svg",
@@ -589,7 +589,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 612238
+      "bytes": 612342
     },
     {
       "file": "nitro-game-light.svg",
@@ -598,7 +598,7 @@
       "fixture": "game",
       "width": 420,
       "height": 736,
-      "bytes": 612248
+      "bytes": 612352
     },
     {
       "file": "activity-spotify-dark.svg",
@@ -607,7 +607,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 474,
-      "bytes": 63883
+      "bytes": 63987
     },
     {
       "file": "activity-spotify-light.svg",
@@ -616,7 +616,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 474,
-      "bytes": 63893
+      "bytes": 63997
     },
     {
       "file": "activity-streaming-dark.svg",
@@ -625,7 +625,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 474,
-      "bytes": 48744
+      "bytes": 48848
     },
     {
       "file": "activity-streaming-light.svg",
@@ -634,7 +634,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 474,
-      "bytes": 48754
+      "bytes": 48858
     },
     {
       "file": "glass-spotify-dark.svg",
@@ -643,7 +643,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 403,
-      "bytes": 616436
+      "bytes": 616540
     },
     {
       "file": "glass-spotify-light.svg",
@@ -652,7 +652,7 @@
       "fixture": "spotify",
       "width": 420,
       "height": 403,
-      "bytes": 616446
+      "bytes": 616550
     },
     {
       "file": "profile-streaming-dark.svg",
@@ -661,7 +661,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 480,
-      "bytes": 607368
+      "bytes": 607472
     },
     {
       "file": "profile-streaming-light.svg",
@@ -670,7 +670,7 @@
       "fixture": "streaming",
       "width": 420,
       "height": 480,
-      "bytes": 607378
+      "bytes": 607482
     },
     {
       "file": "styles/avatar_shape-circle.svg",
@@ -685,7 +685,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/avatar_shape-squircle.svg",
@@ -700,7 +700,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48679
+      "bytes": 48783
     },
     {
       "file": "styles/avatar_shape-square.svg",
@@ -715,7 +715,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48701
+      "bytes": 48805
     },
     {
       "file": "styles/avatar_shape-hexagon.svg",
@@ -730,7 +730,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48584
+      "bytes": 48688
     },
     {
       "file": "styles/avatar_shape-octagon.svg",
@@ -745,7 +745,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48714
+      "bytes": 48818
     },
     {
       "file": "styles/ring-status.svg",
@@ -760,7 +760,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/ring-none.svg",
@@ -775,7 +775,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 46976
+      "bytes": 47080
     },
     {
       "file": "styles/ring-accent.svg",
@@ -790,7 +790,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48433
+      "bytes": 48537
     },
     {
       "file": "styles/ring-gradient.svg",
@@ -805,7 +805,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48762
+      "bytes": 48866
     },
     {
       "file": "styles/ring-rainbow.svg",
@@ -820,7 +820,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49136
+      "bytes": 49240
     },
     {
       "file": "styles/ring-glow.svg",
@@ -835,7 +835,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48770
+      "bytes": 48874
     },
     {
       "file": "styles/ring-pulse.svg",
@@ -850,7 +850,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49008
+      "bytes": 49112
     },
     {
       "file": "styles/ring-dashed.svg",
@@ -865,7 +865,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48637
+      "bytes": 48741
     },
     {
       "file": "styles/ring-double.svg",
@@ -880,7 +880,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48653
+      "bytes": 48757
     },
     {
       "file": "styles/pattern-none.svg",
@@ -895,7 +895,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/pattern-dots.svg",
@@ -910,7 +910,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49117
+      "bytes": 49221
     },
     {
       "file": "styles/pattern-grid.svg",
@@ -925,7 +925,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49246
+      "bytes": 49350
     },
     {
       "file": "styles/pattern-diagonal.svg",
@@ -940,7 +940,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49099
+      "bytes": 49203
     },
     {
       "file": "styles/pattern-waves.svg",
@@ -955,7 +955,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49356
+      "bytes": 49460
     },
     {
       "file": "styles/pattern-stars.svg",
@@ -970,7 +970,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 52027
+      "bytes": 52131
     },
     {
       "file": "styles/pattern-circuit.svg",
@@ -985,7 +985,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49712
+      "bytes": 49816
     },
     {
       "file": "styles/pattern-confetti.svg",
@@ -1000,7 +1000,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 50278
+      "bytes": 50382
     },
     {
       "file": "styles/pattern-bubbles.svg",
@@ -1015,7 +1015,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49959
+      "bytes": 50063
     },
     {
       "file": "styles/pattern-aurora.svg",
@@ -1030,7 +1030,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49557
+      "bytes": 49661
     },
     {
       "file": "styles/pattern-noise.svg",
@@ -1045,7 +1045,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49477
+      "bytes": 49581
     },
     {
       "file": "styles/pattern-hex.svg",
@@ -1060,7 +1060,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49456
+      "bytes": 49560
     },
     {
       "file": "styles/effect-none.svg",
@@ -1075,7 +1075,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/effect-float.svg",
@@ -1090,7 +1090,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48652
+      "bytes": 48756
     },
     {
       "file": "styles/effect-shimmer.svg",
@@ -1105,7 +1105,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49104
+      "bytes": 49208
     },
     {
       "file": "styles/effect-glow.svg",
@@ -1120,7 +1120,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49101
+      "bytes": 49205
     },
     {
       "file": "styles/effect-scanline.svg",
@@ -1135,7 +1135,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49171
+      "bytes": 49275
     },
     {
       "file": "styles/effect-sparkle.svg",
@@ -1150,7 +1150,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 49797
+      "bytes": 49901
     },
     {
       "file": "styles/status_style-dot.svg",
@@ -1165,7 +1165,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/status_style-pill.svg",
@@ -1180,7 +1180,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48793
+      "bytes": 48897
     },
     {
       "file": "styles/status_style-text.svg",
@@ -1195,7 +1195,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48811
+      "bytes": 48915
     },
     {
       "file": "styles/status_style-ring.svg",
@@ -1210,7 +1210,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48218
+      "bytes": 48322
     },
     {
       "file": "styles/eq_style-bars.svg",
@@ -1225,7 +1225,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/eq_style-wave.svg",
@@ -1240,7 +1240,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48640
+      "bytes": 48744
     },
     {
       "file": "styles/eq_style-pulse.svg",
@@ -1255,7 +1255,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48406
+      "bytes": 48510
     },
     {
       "file": "styles/eq_style-dots.svg",
@@ -1270,7 +1270,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48483
+      "bytes": 48587
     },
     {
       "file": "styles/eq_style-line.svg",
@@ -1285,7 +1285,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48438
+      "bytes": 48542
     },
     {
       "file": "styles/eq_style-blocks.svg",
@@ -1300,7 +1300,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48420
+      "bytes": 48524
     },
     {
       "file": "styles/eq_style-mirror.svg",
@@ -1315,7 +1315,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48542
+      "bytes": 48646
     },
     {
       "file": "styles/eq_style-circle.svg",
@@ -1330,7 +1330,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48811
+      "bytes": 48915
     },
     {
       "file": "styles/eq_style-spectrum.svg",
@@ -1345,7 +1345,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48883
+      "bytes": 48987
     },
     {
       "file": "styles/eq_style-none.svg",
@@ -1360,7 +1360,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 47455
+      "bytes": 47559
     },
     {
       "file": "styles/font-default.svg",
@@ -1375,7 +1375,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/font-rounded.svg",
@@ -1390,7 +1390,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48633
+      "bytes": 48737
     },
     {
       "file": "styles/font-mono.svg",
@@ -1405,7 +1405,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48648
+      "bytes": 48752
     },
     {
       "file": "styles/font-serif.svg",
@@ -1420,7 +1420,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48614
+      "bytes": 48718
     },
     {
       "file": "styles/font-condensed.svg",
@@ -1435,7 +1435,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48670
+      "bytes": 48774
     },
     {
       "file": "styles/font-display.svg",
@@ -1450,7 +1450,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48759
+      "bytes": 48863
     },
     {
       "file": "styles/border-subtle.svg",
@@ -1465,7 +1465,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/border-none.svg",
@@ -1480,7 +1480,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48521
+      "bytes": 48625
     },
     {
       "file": "styles/border-accent.svg",
@@ -1495,7 +1495,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48756
+      "bytes": 48860
     },
     {
       "file": "styles/border-gradient.svg",
@@ -1510,7 +1510,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48929
+      "bytes": 49033
     },
     {
       "file": "styles/border-glow.svg",
@@ -1525,7 +1525,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48812
+      "bytes": 48916
     },
     {
       "file": "styles/banner_source-auto.svg",
@@ -1540,7 +1540,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/banner_source-profile.svg",
@@ -1555,7 +1555,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/banner_source-nameplate.svg",
@@ -1570,7 +1570,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 66183
+      "bytes": 66287
     },
     {
       "file": "styles/banner_source-accent.svg",
@@ -1585,7 +1585,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48376
+      "bytes": 48480
     },
     {
       "file": "styles/banner_source-none.svg",
@@ -1600,7 +1600,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48289
+      "bytes": 48393
     },
     {
       "file": "styles/hide_effect-false.svg",
@@ -1614,7 +1614,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 62378
+      "bytes": 62473
     },
     {
       "file": "styles/hide_effect-true.svg",
@@ -1628,7 +1628,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/hide_frame-false.svg",
@@ -1642,7 +1642,7 @@
       },
       "width": 460,
       "height": 695,
-      "bytes": 126264
+      "bytes": 126368
     },
     {
       "file": "styles/hide_frame-true.svg",
@@ -1656,7 +1656,7 @@
       },
       "width": 420,
       "height": 588,
-      "bytes": 48446
+      "bytes": 48550
     },
     {
       "file": "styles/wave_color-auto.svg",
@@ -1670,7 +1670,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 628157
+      "bytes": 628261
     },
     {
       "file": "styles/wave_color-ff5f9e.svg",
@@ -1684,7 +1684,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 628156
+      "bytes": 628260
     },
     {
       "file": "styles/wave_color-ffffff.svg",
@@ -1698,7 +1698,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 628141
+      "bytes": 628245
     },
     {
       "file": "styles/wave_color-f5e663.svg",
@@ -1712,7 +1712,7 @@
       },
       "width": 420,
       "height": 331,
-      "bytes": 628141
+      "bytes": 628245
     }
   ]
 }

@@ -58,10 +58,23 @@ describe("profile extras in the inlined asset set", () => {
     });
     const assets = await inlineAssets([{ url: BADGE }, { url: STATIC_FRAME }, { url: profile.bannerUrl!.static }], { lookup, download });
     expect(caps.get(BADGE)).toBe(64 * 1024);
-    expect(caps.get(STATIC_FRAME)).toBe(384 * 1024);
+    expect(caps.get(STATIC_FRAME)).toBe(1536 * 1024);
     expect(caps.get(profile.bannerUrl!.static)).toBe(512 * 1024);
     expect(assets(BADGE)).toBe(PLACEHOLDER);
     expect(assets(STATIC_FRAME)).toMatch(/^data:image\/png;base64,/);
+  });
+
+  it("falls back to resized animated WebP before the still frame when an animated effect layer exceeds 1.5 MiB", async () => {
+    const resizedWebp = `${BASE_LAYER}?animated=true&format=webp&width=225&height=440`;
+    const webpBytes = Buffer.concat([Buffer.from("RIFF\x00\x00\x00\x00WEBPANIM"), Buffer.alloc(1024)]);
+    const still = pngOf(10_332);
+    const download = vi.fn(async (url: URL) => {
+      if (url.href === BASE_LAYER) return { mime: "image/png", bytes: pngOf(2_122_918) };
+      if (url.href === resizedWebp) return { mime: "image/webp", bytes: webpBytes };
+      return { mime: "image/png", bytes: still };
+    });
+    const assets = await inlineAssets([{ url: BASE_LAYER, fallback: [resizedWebp, STATIC_FRAME] }], { lookup, download });
+    expect(assets(BASE_LAYER)).toBe(`data:image/webp;base64,${webpBytes.toString("base64")}`);
   });
 
   it("falls back to the still frame when an animated effect layer is too large", async () => {

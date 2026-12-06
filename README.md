@@ -65,7 +65,7 @@ The same 37 snake_case options work on `/api/{id}` and `/live/{id}` where the th
 | `bg` | Hex color or `transparent` | Automatic (`null` internally) | Theme background; overlays can remain visible |
 | `radius` | Number, 0–48px | `16` | Outer radius where supported; badge caps it at 16px |
 | `width` | Number, 300–600px; banner 600–1000px | `420`; banner `800` | Card body width before responsive scaling; member/mobile/polaroid apply their own clamps; badge sizes itself |
-| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG snapshots include an entrance animation (`pf-enter`) and lightweight looping profile-effect layers while keeping SVG nameplates still; live cards (`member`, `profile`, `wave`, etc.) also play `<video>` nameplates and timed APNG effect intros; polaroid is always static |
+| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG snapshots embed native Discord profile-effect layers (APNG or resized animated WebP fallback with pure-CSS `start`/`duration`/`loopDelay` timing) while keeping SVG nameplates as static PNGs because `<img>` SVGs do not play `<video>`; live cards (`member`, `profile`, `wave`, etc.) also play `<video>` nameplates and timed APNG effect intros; polaroid is always static |
 | `max_activities` | Number, 1–4 | `2` | Non-Spotify activity count on layouts with multiple sections; Spotify is separate |
 | `idle_text` | Trimmed nonempty text, at most 120 characters | `Enjoying a quiet moment` | Custom idle message; explicit overrides also display on `member`, `compact` and `badge` when `hide_status=false` |
 | `name_gradient` | 2–8 hex colors separated by `-` | `[]` (no custom gradient) | Custom name gradient; native Discord colors win unless forced |
@@ -118,7 +118,7 @@ Queries from the owner's previous card keep working when only the domain changes
 
 ## README snapshot and live card
 
-`/api/{id}` returns a self-contained SVG snapshot for README images. Its clocks, CSS profile-effect entrance (`pf-enter`) and looping APNG layers replay whenever a visitor loads the page, while new status, song or activity data requires a fresh image request and is subject to GitHub Camo caching.
+`/api/{id}` returns a self-contained SVG snapshot for README images. Its clocks, CSS waves and embedded native profile-effect layers (APNG or resized animated WebP with timed `start`/`duration`/`loopDelay` choreography) replay from frame 0 whenever a visitor loads the page, while new status, song or activity data requires a fresh image request and is subject to GitHub Camo caching.
 
 `/live/{id}` updates through Lanyard's WebSocket and replays multi-layer Discord profile-effect intros from frame 0 on every load or Replay click. Copy Studio's **Live iframe** for a website: its `dgp:height` message reports the scaled canvas height, including frame overflow. The parent must validate both `event.origin` and `event.source === frame.contentWindow`, then accept only finite heights greater than 0 and less than 10,000px. See the [complete iframe example](https://github.com/LienThuan04/Discord-Github-Profile/wiki#iframe-and-auto-resize). GitHub READMEs do not run iframe scripts.
 

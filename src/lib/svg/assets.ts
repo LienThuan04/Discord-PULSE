@@ -18,8 +18,8 @@ export type AssetRole = "banner" | "profile-banner" | "profile-effect" | "profil
 const ROLE_MAX_BYTES: Record<AssetRole, number> = {
   "banner": 2 * 1024 * 1024,
   "profile-banner": 512 * 1024,
-  // Effect APNGs are huge (a real base layer is 2.1 MB); the still frame is ~10 KB.
-  "profile-effect": 384 * 1024,
+  // Effect APNGs can exceed 2 MB; 1.5 MiB admits full light/medium effects while large intros fall back to resized animated WebP or still.
+  "profile-effect": 1536 * 1024,
   "profile-frame": 160 * 1024,
   "badge-icon": 64 * 1024,
   "image": 512 * 1024,
@@ -169,7 +169,7 @@ export async function inlineAssets(requests: AssetRequest[], options: InlineOpti
   const items = [...unique.values()];
   const loaded = await fetchBatch(items);
   const map = new Map<string, string>();
-  const budget = options.maxTotalBytes ?? 660 * 1024;
+  const budget = options.maxTotalBytes ?? 2200 * 1024;
   let bytes = 0;
   // Stable sort: request order within identity art, then within decorative art.
   const budgetOrder = items.map((_, index) => index).sort((a, b) => Number(isDecorative(items[a]!)) - Number(isDecorative(items[b]!)));

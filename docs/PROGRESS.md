@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa toàn diện: phân tầng `ProfileEffect` ở lớp giữa (`z-index: 1`) dưới chữ/tag/badge/panel (`z-index: 2`) trên toàn bộ 12 theme chính (4 strip giữ `pf-underlay`), mở `<video>` nameplate & cosmetic động trên `member` + Live, chạy lại Profile Effect mỗi lần load trang (Live `?r=<run>-<cycle>` từ frame 0 + SVG CSS `pf-enter` + looping APNGs), đồng bộ 16 theme × 35 options (`waveBackColor`, bio 13 theme, SVG `ignore_app_id`, `nitro` width font, `badge` border), tái tạo 144 SVG mẫu, cập nhật docs/wiki và xác minh CI local pass (**45/45** files, **2594/2594** tests).
+Cập nhật: 2026-12-06 bởi Antigravity. Đã gỡ CSS giả `pf-enter` trên SVG và thay bằng phát lại **đúng hiệu ứng gốc đa lớp của từng người dùng từ Discord** (`effectPlan` giữ cả intro + loop, `effectLayerFallbacks()` hạ bậc APNG gốc → WebP động 1/2 → 1/3 → `still`, `svgLayerTiming()` điều phối `start`/`duration`/`loopDelay` bằng CSS thuần + `pf-svg-anim`, nâng trần `profile-effect` lên `1536 KiB` và tổng budget decoded lên `2200 KiB`), đồng bộ với Web `/live/[id]` (`?r=<run>-<cycle>`); giữ phân tầng `.pf-effect` tại `z-index: 1` dưới chữ/DEV tag (`z-index: 2`) trên 12 theme chính và `<video>` nameplate trên `member`/Live; tái tạo 144 SVG mẫu, cập nhật docs/wiki và chạy verification đầy đủ.
 
 ## Đang làm
 
@@ -11,6 +11,12 @@ Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa toàn diện: phân tần
 Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
 
 ## Nhật ký
+
+- 2026-12-06 · Antigravity · **Thay CSS giả `pf-enter` bằng phát lại native đa lớp Discord Profile Effect cho SVG (khớp với Web `/live/[id]`):**
+  - **Nhúng mọi layer gốc của từng user trong SVG ([profile-look.tsx](../src/card/parts/profile-look.tsx)):** `effectPlan()` giữ toàn bộ `svgLayers` theo `zIndex, start` (cả intro `loop: false` lẫn layer lặp); thêm `effectLayerFallbacks()` tạo chuỗi `[animated=true&format=webp (1/2 res), animated=true&format=webp (1/3 res), still]` để APNG gốc quá nặng tự hạ bậc sang WebP động của Discord CDN trước khi lùi về `still`.
+  - **Đồng bộ timing theo metadata Discord bằng CSS thuần:** Thêm `svgLayerTiming()` sinh `pf-fx-delayed`, `pf-fx-timed`, `@keyframes pf-fx-show` / `pf-fx-hide` và `@keyframes pf-fx-c<duty>` theo đúng `start`, `duration`, `loopDelay` của hiệu ứng; gắn `pf-svg-anim` ẩn `.pf-fx-still` khi base layer `start === 0` tải xong (và giữ tĩnh dưới `prefers-reduced-motion: reduce`). Gỡ bỏ hoàn toàn `pf-enter` / `@keyframes pf-fx-enter`.
+  - **Nâng trần asset ([assets.ts](../src/lib/svg/assets.ts)):** Nâng `"profile-effect"` từ `384 KiB` lên `1536 KiB` (`1.5 MiB`) và `maxTotalBytes` từ `660 KiB` lên `2200 KiB` để vừa chứa avatar decoration động vừa chứa nhiều lớp intro/loop gốc của từng user mà vẫn dưới giới hạn 5 MB của GitHub Camo (các ví dụ trong `public/examples/` giữ `< 1 MB`).
+  - **Tests & Docs:** Cập nhật [tests/profile-assets.test.ts](../tests/profile-assets.test.ts), [tests/profile-look.test.tsx](../tests/profile-look.test.tsx), [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [THEME-CONTRACT.md](THEME-CONTRACT.md) và tái tạo 144 SVG trong `public/examples/`. · (chưa commit/push).
 
 - 2026-12-06 · Antigravity · **Sửa phân tầng `ProfileEffect` không che chữ/tag, bật `<video>` nameplate trên `member`, & phát lại hiệu ứng mỗi lần tải trang:**
   - **Không che chữ/tag/badge/panel ở mọi theme:** Đặt `.pf-effect` tại `z-index: 1` ([profile-look.tsx](../src/card/parts/profile-look.tsx)) và nâng toàn bộ lớp chữ, guild tag, badge, bio, timer và panel nội dung lên `z-index: 2` trên cả 12 theme overlay (`profile`, `nitro`, `glass`, `activity`, `wave`, `chat`, `terminal`, `neon`, `retro`, `polaroid`, `mobile`, `voice`; giữ `.dgp-polaroid .polaroid-photo .pf-effect{z-index:2}` dưới tem ảnh `z-index: 3`, và 4 theme strip `banner`, `badge`, `compact`, `member` dùng `pf-underlay` `z-index: -1`). Riêng trên `wave`, gỡ `z-index:1;isolation:isolate` khỏi `.wave-panel` trong [wave-css.ts](../src/card/themes/wave-css.ts) để sóng vẫn nổi trên nameplate nhưng hiệu ứng cánh hoa nằm trên cả sóng lẫn nameplate mà không đè chữ/DEV tag/Spotify.

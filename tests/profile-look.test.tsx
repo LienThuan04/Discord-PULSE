@@ -41,23 +41,38 @@ describe("profile banner resolution", () => {
   });
 });
 describe("profile effects, badges and About Me", () => {
-  it("uses still and looping layers in SVG, full timed layers in live, and honors effect controls", () => {
+  it("uses native timed layers in SVG and live while honoring reduced-motion, fallbacks and effect controls", () => {
     const data = profileCardData();
     const introUrl = data.profile.effect!.layers![0]!.url;
     const loopUrl = data.profile.effect!.layers![1]!.url;
     expect(effectPlan(data, opts, "svg")?.layers).toEqual([]);
-    expect(effectPlan(data, opts, "svg")?.svgLayers.map((layer) => layer.url)).toEqual([loopUrl]);
+    expect(effectPlan(data, opts, "svg")?.svgLayers.map((layer) => layer.url)).toEqual([loopUrl, introUrl]);
     expect(effectPlan(data, { ...opts, animated: false }, "svg")?.svgLayers).toEqual([]);
     expect(effectPlan(data, opts, "live")?.layers).toHaveLength(2);
     expect(effectPlan(data, { ...opts, animated: false }, "live")?.layers).toEqual([]);
-    const render = (options = opts) => renderToStaticMarkup(<ProfileEffect data={data} options={options} assets={directAssets} target="svg" width={420} />);
-    expect(render()).toContain("pf-enter");
-    expect(render()).toContain(data.profile.effect!.staticUrl!);
-    expect(render()).toContain(loopUrl);
-    expect(render()).not.toContain(introUrl);
-    expect(render({ ...opts, animated: false })).not.toContain("pf-enter");
-    expect(render({ ...opts, animated: false })).toContain(data.profile.effect!.staticUrl!);
-    expect(render({ ...opts, animated: false })).not.toContain(data.profile.effect!.animatedUrl!);
+    const render = (options = opts, assets = directAssets) => renderToStaticMarkup(<ProfileEffect data={data} options={options} assets={assets} target="svg" width={420} />);
+    const animatedSvg = render();
+    expect(animatedSvg).not.toContain("pf-enter");
+    expect(animatedSvg).not.toContain("pf-fx-enter");
+    expect(animatedSvg).toContain("pf-svg-anim");
+    expect(animatedSvg).toContain(data.profile.effect!.staticUrl!);
+    expect(animatedSvg).toContain(introUrl);
+    expect(animatedSvg).toContain(loopUrl);
+    expect(animatedSvg).toContain("pf-fx-timed");
+    expect(animatedSvg).toContain("pf-fx-delayed");
+    expect(animatedSvg).toContain("pf-fx-hide");
+    expect(animatedSvg).toContain("pf-fx-c80");
+    // When the start=0 base intro layer degrades to the still frame, keep .pf-fx-still visible behind the looping layer.
+    const partialFallback = render(opts, (url) => (url === introUrl ? data.profile.effect!.staticUrl! : url));
+    expect(partialFallback).not.toContain("pf-svg-anim");
+    expect(partialFallback).toContain(loopUrl);
+    const staticSvg = render({ ...opts, animated: false });
+    expect(staticSvg).not.toContain("pf-svg-anim");
+    expect(staticSvg).toContain(data.profile.effect!.staticUrl!);
+    expect(staticSvg).not.toContain(introUrl);
+    expect(staticSvg).not.toContain(loopUrl);
+    expect(staticSvg).not.toContain("pf-fx-timed");
+    expect(staticSvg).not.toContain(data.profile.effect!.animatedUrl!);
     expect(render({ ...opts, hide_effect: true })).toBe("");
     data.profile.effect = null;
     expect(render()).toBe("");

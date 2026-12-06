@@ -178,7 +178,7 @@ export interface EffectPlan {
   still: string | null;
   /** Timed APNG layers for the live target (`animated=true`), in paint order. */
   layers: ProfileEffectLayer[];
-  /** Looping APNG layers eligible for animated SVG snapshots (`animated=true`). */
+  /** All animated layers eligible for SVG snapshots (`animated=true`), in paint order. */
   svgLayers: ProfileEffectLayer[];
 }
 
@@ -188,14 +188,40 @@ export function effectPlan(data: CardData, options: CardOptions, target: CardPro
   if (!effect) return null;
   const sorted = options.animated ? [...(effect.layers ?? [])].sort((a, b) => a.zIndex - b.zIndex || a.start - b.start) : [];
   const layers = target === "live" ? sorted : [];
-  const svgLayers = target !== "live" ? sorted.filter((layer) => layer.loop) : [];
+  const svgLayers = target !== "live" ? sorted : [];
   const still = effect.staticUrl ?? (options.animated && !layers.length && !svgLayers.length ? effect.animatedUrl ?? null : null);
   return still || layers.length || svgLayers.length ? { still, layers, svgLayers } : null;
 }
 
+/** Fallback chain for SVG effect layers: resized animated WebP steps before falling back to the still PNG. */
+export function effectLayerFallbacks(layer: ProfileEffectLayer, still: string | null): string[] {
+  const sep = layer.url.includes("?") ? "&" : "?";
+  const scaled = (factor: number) => `${layer.url}${sep}animated=true&format=webp&width=${Math.max(1, Math.round(layer.width * factor))}&height=${Math.max(1, Math.round(layer.height * factor))}`;
+  return [scaled(0.5), scaled(1 / 3), ...(still ? [still] : [])];
+}
+
+/** Pure-CSS timeline choreography for native multi-layer SVG profile effects matching live Discord playback. */
+function svgLayerTiming(layer: ProfileEffectLayer): { delayed: boolean; animation?: string; duty?: number } {
+  const start = Math.max(0, Math.round(layer.start));
+  const duration = Math.max(0, Math.round(layer.duration));
+  const loopDelay = Math.max(0, Math.round(layer.loopDelay));
+  if (!layer.loop) {
+    if (duration <= 0) return { delayed: start > 0, ...(start > 0 ? { animation: `pf-fx-show 1ms step-end ${start}ms forwards` } : {}) };
+    const anims = [...(start > 0 ? [`pf-fx-show 1ms step-end ${start}ms forwards`] : []), `pf-fx-hide 1ms step-end ${start + duration}ms forwards`];
+    return { delayed: start > 0, animation: anims.join(",") };
+  }
+  if (loopDelay > 0 && duration > 0) {
+    const period = duration + loopDelay;
+    const duty = Math.max(1, Math.min(99, Math.round((duration / period) * 100)));
+    return { delayed: start > 0, duty, animation: `pf-fx-c${duty} ${period}ms linear ${start}ms infinite` };
+  }
+  if (start > 0) return { delayed: true, animation: `pf-fx-show 1ms step-end ${start}ms forwards` };
+  return { delayed: false };
+}
+
 /**
  * The profile effect as an overlay scaled to `width` and anchored at the top. It never takes pointer events and
- * is clipped to the card's radius by `.pf-effect`. SVG draws the still frame plus eligible looping APNG layers when
+ * is clipped to the card's radius by `.pf-effect`. SVG draws the still frame plus native timed layers when
  * `animated=true`; live with `animated=true` draws the timed APNG layers (still frame until layers load or for reduced motion).
  * `className` lets a theme move it behind text.
  */
@@ -215,15 +241,34 @@ export function ProfileEffect({ data, options, assets, target, width, className 
   }
   const stillSrc = plan.still ? assets(plan.still, "image") : null;
   const hasStill = Boolean(stillSrc && !isMissingImage(stillSrc));
+  const renderedSet = new Set<ProfileEffectLayer>();
   const renderedLayers = plan.svgLayers.flatMap((layer, index) => {
-    const src = assets(layer.url, "image", plan.still ?? undefined);
+    const src = assets(layer.url, "image", effectLayerFallbacks(layer, plan.still));
     if (isMissingImage(src) || (hasStill && src === stillSrc)) return [];
-    return [{ key: `${index}-${layer.url}`, src, style: { left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale } }];
+    renderedSet.add(layer);
+    const timing = svgLayerTiming(layer);
+    const layerClass = `pf-fx-layer${timing.delayed ? " pf-fx-delayed" : ""}${timing.animation ? " pf-fx-timed" : ""}`;
+    return [{
+      key: `${index}-${layer.url}`,
+      src,
+      className: layerClass,
+      duty: timing.duty,
+      style: {
+        left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale,
+        ...(timing.animation ? { "--pf-anim": timing.animation } : {}),
+      } as CSSProperties,
+    }];
   });
   if (!hasStill && !renderedLayers.length) return null;
-  return <div className={`pf-effect${options.animated ? " pf-enter" : ""} ${placement} ${className}`} role="img" aria-label={title}>
+  const startingLayers = plan.svgLayers.filter((layer) => layer.start === 0);
+  const baseLayers = startingLayers.length ? startingLayers : plan.svgLayers.slice(0, 1);
+  const hideStill = renderedLayers.length > 0 && baseLayers.every((base) => renderedSet.has(base));
+  const duties = [...new Set(renderedLayers.flatMap((layer) => (layer.duty ? [layer.duty] : [])))];
+  const dutyCss = duties.length ? `@media (prefers-reduced-motion:no-preference){${duties.map((duty) => `@keyframes pf-fx-c${duty}{0%,${(duty - 0.01).toFixed(2)}%{opacity:1;visibility:visible}${duty}%,100%{opacity:0;visibility:hidden}}`).join("")}}` : null;
+  return <div className={`pf-effect${hideStill ? " pf-svg-anim" : ""} ${placement} ${className}`} role="img" aria-label={title}>
+    {dutyCss && <style>{dutyCss}</style>}
     {hasStill && <img className="pf-fx-still" src={stillSrc!} alt="" />}
-    {renderedLayers.map((layer) => <img key={layer.key} className="pf-fx-layer" src={layer.src} alt="" style={layer.style} />)}
+    {renderedLayers.map((layer) => <img key={layer.key} className={layer.className} src={layer.src} alt="" style={layer.style} />)}
   </div>;
 }
 
@@ -232,8 +277,10 @@ export const profileLookCss = `
 .pf-banner{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-size:cover}.pf-banner>img,.pf-banner>video{display:block;width:100%;height:100%;object-fit:cover}
 .pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:1;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing.pf-ready>.pf-fx-still{display:none}
 .pf-effect.pf-underlay{z-index:-1}
-@media (prefers-reduced-motion:no-preference){.pf-effect.pf-enter .pf-fx-still,.pf-effect.pf-enter .pf-fx-layer{animation:pf-fx-enter .85s cubic-bezier(.22,1,.36,1) both}}
-@keyframes pf-fx-enter{from{opacity:0;transform:translateY(-8px) scale(1.03)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:no-preference){.pf-effect.pf-svg-anim>.pf-fx-still{display:none}.pf-effect .pf-fx-delayed{opacity:0;visibility:hidden}.pf-effect .pf-fx-timed{animation:var(--pf-anim)}}
+@media (prefers-reduced-motion:reduce){.pf-effect.pf-svg-anim>.pf-fx-layer{display:none}}
+@keyframes pf-fx-show{to{opacity:1;visibility:visible}}
+@keyframes pf-fx-hide{to{opacity:0;visibility:hidden}}
 `;
 
 // ---------------------------------------------------------------------------

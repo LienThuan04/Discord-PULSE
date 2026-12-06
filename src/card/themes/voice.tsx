@@ -1,5 +1,5 @@
 import { Badges } from "../parts/identity";
-import { BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
+import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
 import type { CSSProperties } from "react";
 import type { CardData } from "@/lib/lanyard/card-data";
 import type { CardOptions } from "@/lib/options";
@@ -65,14 +65,17 @@ function Voice(raw: CardProps) {
   const art = resolveBanner(data, options, scope);
   const ambient = art.kind === "accent" ? assets(smallAsset(data.user.avatar.static, 64)) : null;
   const stateIcon = data.status === "dnd" ? icons.deaf : data.status === "idle" ? icons.muted : data.status === "offline" ? icons.off : icons.mic;
+  const about = aboutFields(data, options);
+  const hasBio = !error && Boolean(about.bio);
   const vars = { ...cardVars(data, options, layout, { dark: "#15183f", light: "#ecebff" }), "--avatar-size": `${layout.avatar}px`, ...(error ? {} : profileSurface(data, options, scope)) } as CSSProperties;
-  return <div className={`dgp-voice ${options.mode}${options.animated ? " motion" : ""}${speaking ? " speaking" : ""} ${className}`} style={vars}>
+  return <div className={`dgp-voice ${options.mode}${options.animated ? " motion" : ""}${speaking ? " speaking" : ""}${hasBio ? " has-bio" : ""} ${className}`} style={vars}>
     <style>{voiceCss + profileLookCss + css}</style>{!error && <BannerFill {...props} art={art} className="voice-profile-art" />}
     {!error && ambient && !isMissingImage(ambient) && <img className="voice-ambient" src={ambient} alt="" />}<div className="voice-shade" /><StyleLayers {...props} />
     <span className="voice-chip voice-channel"><Icon path={icons.speaker} />Presence<Badges {...props} /></span>
     {live ? <span className="voice-chip voice-live">LIVE</span> : !error && <span className="voice-platforms"><Platforms {...props} /></span>}
     {error ? <div className="voice-center"><span className="voice-error">!</span></div> : <div className="voice-center">{speaking && <svg xmlns="http://www.w3.org/2000/svg" className="voice-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path className="voice-ripple" d={SHAPE_PATHS[options.avatar_shape]} vectorEffect="non-scaling-stroke" /><path d={SHAPE_PATHS[options.avatar_shape]} vectorEffect="non-scaling-stroke" /></svg>}<Avatar {...props} options={{ ...options, hide_status: true, ring: "none" }} /></div>}
     {!error && <ProfileEffect {...props} width={layout.width} />}
+    {hasBio && <span className="voice-chip voice-bio"><span className="truncate">{about.bio}</span></span>}
     <div className="voice-bottom">
       {error ? <span className="voice-chip voice-name"><Icon path={icons.off} className="state-icon dnd" /><span className="truncate">{error.title}</span></span> : <span className="voice-chip voice-name">{!options.hide_status && <span title={statusLabel(data)}><Icon path={stateIcon} className={`state-icon ${data.status}`} /></span>}<DisplayName {...props} /></span>}
       {error ? <span className="voice-chip voice-activity idle"><span className="truncate">{error.message}</span></span> : <ActivityChip {...props} />}
@@ -90,6 +93,8 @@ const voiceCss = themeCss("dgp-voice") + `
 .dgp-voice .voice-live{position:absolute;right:12px;top:12px;background:#f23f43;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;height:22px;border-radius:5px;padding:0 7px}
 .dgp-voice .voice-platforms{position:absolute;right:12px;top:12px}.dgp-voice .platforms{height:26px;padding:0 9px;border-radius:13px;background:var(--chip);gap:7px;color:var(--muted)}.dgp-voice .platforms>span>span{display:none}
 .dgp-voice .voice-center{position:absolute;left:50%;top:46%;width:var(--avatar-size);height:var(--avatar-size);margin-left:calc(var(--avatar-size) / -2);margin-top:calc(var(--avatar-size) / -2)}
+.dgp-voice.has-bio .voice-center{top:42%}
+.dgp-voice .voice-bio{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:calc(100% - 24px);height:20px;padding:0 10px;border-radius:10px;font-size:11px;font-weight:500;color:var(--muted)}
 .dgp-voice .avatar{border:0}
 .dgp-voice .voice-ring{position:absolute;z-index:-1;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible}.dgp-voice .voice-ring path{fill:none;stroke:var(--speak);stroke-width:3.5px}
 .dgp-voice .voice-ring .voice-ripple{opacity:0;stroke-width:2px;transform-box:fill-box;transform-origin:center}

@@ -13,13 +13,13 @@ const render = (theme: string) => {
 };
 const elements = (theme: string) => Array.from(render(theme).getElementsByTagName("*"));
 
-it.each(["chat", "banner", "badge", "compact", "member"])("keeps full-strength %s profile art behind the text", (theme) => {
+it.each(["banner", "badge", "compact", "member"])("keeps full-strength %s profile art behind the text", (theme) => {
   const effect = elements(theme).find((node) => node.getAttribute("class")?.split(" ").includes("pf-effect"))!;
   expect(effect.getAttribute("class")?.split(" ")).toContain("pf-underlay");
   expect(effect.getAttribute("style") ?? "").not.toMatch(/opacity|mask/);
 });
 
-it.each(["profile", "nitro", "glass", "neon", "voice", "polaroid", "terminal", "retro"])("preserves Discord's overlay on %s", (theme) => {
+it.each(["profile", "nitro", "glass", "activity", "wave", "chat", "terminal", "neon", "retro", "polaroid", "mobile", "voice"])("preserves Discord's overlay on %s", (theme) => {
   const effect = elements(theme).find((node) => node.getAttribute("class")?.split(" ").includes("pf-effect"))!;
   expect(effect.getAttribute("class")?.split(" ")).not.toContain("pf-underlay");
 });

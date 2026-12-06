@@ -30,7 +30,6 @@
 .dgp-wave .platforms{height:18px;line-height:18px;font-size:9px;gap:8px}.dgp-wave .platforms svg{width:11px;height:11px}
 .dgp-wave.wave-has-art .wave-about{color:#fff;--ink:#fff;--muted:#f1f1ff;text-shadow:0 1px 3px #000000d9}.dgp-wave.wave-has-art .display-name[style*=background-clip]{text-shadow:none;filter:drop-shadow(0 1px 2px #000000b3)}.dgp-wave.wave-has-art .wave-identity{color:#fff;--ink:#fff;--muted:#d9def2;--panel:#0c1020b3;text-shadow:0 1px 3px #000000b3}.dgp-wave.wave-has-art .guild-tag{color:#fff;text-shadow:none}
 
-.dgp-wave .pf-effect.pf-underlay{z-index:-3}
 .dgp-wave .wave-about{padding:0 16px}.dgp-wave .wave-about .kv{border:0}
 .dgp-wave .wave-panel{position:relative;z-index:1;isolation:isolate;margin-top:-21px;color:var(--wave-ink);padding-top:21px;--muted:var(--wave-ink);--line:color-mix(in srgb,var(--wave-ink) 24%,transparent)}
 .dgp-wave .wave-edge{position:absolute;left:0;top:0;width:1440px;height:22px;pointer-events:none}.dgp-wave .wave-edge-back{height:21px;fill:var(--wave-back);transform:translateX(-180px);z-index:-2}.dgp-wave .wave-edge-front{fill:var(--wave-fill);transform:translateX(-360px);z-index:-1}
@@ -49,7 +48,7 @@
 .dgp-wave .theme-error{height:200px}
 
 .pf-banner{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-size:cover}.pf-banner>img,.pf-banner>video{display:block;width:100%;height:100%;object-fit:cover}
-.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing>.pf-fx-still{display:none}
+.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing.pf-ready>.pf-fx-still{display:none}
 .pf-effect.pf-underlay{z-index:-1}
 .sx-root{isolation:isolate}
 .sx-root .status-glyph{display:block;width:100%;height:100%}.sx-root .status-dot{background:var(--bg)!important}.sx-root .status-dot:after{content:none!important}.sx-root .sd-host{background:none!important;box-shadow:none!important}

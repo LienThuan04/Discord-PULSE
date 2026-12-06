@@ -41,14 +41,21 @@ describe("profile banner resolution", () => {
   });
 });
 describe("profile effects, badges and About Me", () => {
-  it("uses a still SVG, live layers, and honors both effect controls", () => {
+  it("uses still and looping layers in SVG, full timed layers in live, and honors effect controls", () => {
     const data = profileCardData();
+    const introUrl = data.profile.effect!.layers![0]!.url;
+    const loopUrl = data.profile.effect!.layers![1]!.url;
     expect(effectPlan(data, opts, "svg")?.layers).toEqual([]);
+    expect(effectPlan(data, opts, "svg")?.svgLayers.map((layer) => layer.url)).toEqual([loopUrl]);
+    expect(effectPlan(data, { ...opts, animated: false }, "svg")?.svgLayers).toEqual([]);
     expect(effectPlan(data, opts, "live")?.layers).toHaveLength(2);
     expect(effectPlan(data, { ...opts, animated: false }, "live")?.layers).toEqual([]);
     const render = (options = opts) => renderToStaticMarkup(<ProfileEffect data={data} options={options} assets={directAssets} target="svg" width={420} />);
     expect(render()).toContain(data.profile.effect!.staticUrl!);
-    expect(render()).not.toContain(data.profile.effect!.animatedUrl!);
+    expect(render()).toContain(loopUrl);
+    expect(render()).not.toContain(introUrl);
+    expect(render({ ...opts, animated: false })).toContain(data.profile.effect!.staticUrl!);
+    expect(render({ ...opts, animated: false })).not.toContain(data.profile.effect!.animatedUrl!);
     expect(render({ ...opts, hide_effect: true })).toBe("");
     data.profile.effect = null;
     expect(render()).toBe("");
@@ -70,6 +77,15 @@ describe("profile effects, badges and About Me", () => {
     data.kv.bio = "KV bio"; data.kv.pronouns = "KV pronouns";
     expect(aboutFields(data, opts)).toMatchObject({ bio: "KV bio", pronouns: "KV pronouns" });
     expect(Object.values(aboutFields(data, { hide_kv: true }))).toEqual([null, null, null, null]);
+  });
+  it.each(["profile", "nitro", "glass", "wave", "terminal", "banner", "chat", "neon", "mobile", "voice", "polaroid", "activity", "retro"])("renders profile bio on %s and hides it when hide_kv=true", (theme) => {
+    const data = profileCardData();
+    const firstLine = "Placeholder bio for a synthetic Discord profile.";
+    const Card = themes[theme]!.Component;
+    const shown = renderToStaticMarkup(<Card data={data} options={parseOptions({ theme })} assets={directAssets} target="svg" />);
+    const hidden = renderToStaticMarkup(<Card data={data} options={parseOptions({ theme, hide_kv: "true" })} assets={directAssets} target="svg" />);
+    expect(shown).toContain(firstLine);
+    expect(hidden).not.toContain(firstLine);
   });
 });
 describe("profile URL options and timezone", () => {

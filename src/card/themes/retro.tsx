@@ -1,5 +1,5 @@
 import { Badges } from "../parts/identity";
-import { ProfileEffect, profileLookCss, bannerTint, bannerScope as accentScope, resolveBanner as accentBanner } from "../parts/profile-look";
+import { aboutFields, ProfileEffect, profileLookCss, bannerTint, bannerScope as accentScope, resolveBanner as accentBanner } from "../parts/profile-look";
 import type { CSSProperties } from "react";
 import type { CardData } from "@/lib/lanyard/card-data";
 import type { CardOptions } from "@/lib/options";
@@ -15,6 +15,7 @@ import { cardVars, customStatus, presenceItems, reducedMotion, staticEmojiUrl, T
 const FRAME = 6;
 const HUD = 34;
 const HERO = 108;
+const BIO = 26;
 const DIALOG = 46;
 const STAGE = 96;
 const STAGE_IDLE = 64;
@@ -25,15 +26,16 @@ const SEGMENT_PX = 8;
 const statusWords: Record<CardData["status"], string> = { online: "READY!", idle: "PAUSED", dnd: "BOSS FIGHT", offline: "GAME OVER" };
 
 export function retroLayout(data: CardData, options: CardOptions, error?: CardError) {
-  if (error) return { item: undefined, dialog: false, height: FRAME * 2 + HUD + HERO + GAP + STAGE + FOOTER };
+  if (error) return { item: undefined, dialog: false, bio: false, height: FRAME * 2 + HUD + HERO + GAP + STAGE + FOOTER };
   const item: PresenceItem | undefined = presenceItems(data, options, 1)[0];
+  const bio = Boolean(aboutFields(data, options).bio);
   const dialog = Boolean(customStatus(data, options));
-  return { item, dialog, height: FRAME * 2 + HUD + HERO + (dialog ? DIALOG + GAP : 0) + (item ? STAGE : STAGE_IDLE) + GAP + FOOTER };
+  return { item, dialog, bio, height: FRAME * 2 + HUD + HERO + (bio ? BIO + GAP : 0) + (dialog ? DIALOG + GAP : 0) + (item ? STAGE : STAGE_IDLE) + GAP + FOOTER };
 }
 
 export const retroTheme: ThemeDefinition = {
   usesProfile: true, name: "retro", label: "Retro",
-  supportedParams: ["banner_source", "hide_effect", "hide_badges", "theme", "mode", "accent", "bg", "width", "animated", "hide_status", "hide_tag", "hide_platforms", "hide_custom_status", "hide_activity", "hide_spotify", "hide_timestamps", "idle_text", "pattern", "eq_style"],
+  supportedParams: ["banner_source", "hide_effect", "hide_badges", "theme", "mode", "accent", "bg", "width", "animated", "hide_status", "hide_tag", "hide_platforms", "hide_custom_status", "hide_activity", "hide_spotify", "hide_timestamps", "hide_kv", "idle_text", "pattern", "eq_style"],
   measure: (data, options, error) => ({ width: options.width, height: retroLayout(data, options, error).height }),
   Component: Retro,
 };
@@ -65,6 +67,7 @@ function Retro(raw: CardProps) {
   const { data, options, assets, error } = props;
   const tint = options.accent === "#5865f2" ? bannerTint(accentBanner(data, options, accentScope(options.banner_source === "nameplate" ? ["banner_source", "hide_nameplate"] : ["banner_source"])), data) : null;
   const layout = retroLayout(data, options, error);
+  const about = aboutFields(data, options);
   const status = customStatus(data, options);
   const emoji = staticEmojiUrl(status?.emoji);
   const lives = !options.hide_platforms ? Math.min(5, data.platforms.length) : 0;
@@ -84,6 +87,7 @@ function Retro(raw: CardProps) {
             <div className="retro-stats" title={data.platforms.join(", ")}><Badges {...props} />{lives > 0 && <><span className="retro-lv">LIVES</span><span className="retro-lives">{"♥".repeat(lives)}</span></>}</div>
           </div>
         </div>
+        {layout.bio && about.bio && <div className="retro-bio"><span className="retro-bio-key">BIO</span><span className="truncate">{about.bio}</span></div>}
         {layout.dialog && status && <div className="retro-dialog">{status.emoji && (emoji ? <img width="16" height="16" src={assets(emoji)} alt={status.emoji.name} /> : <span>{status.emoji.name}</span>)}<span className="truncate">{status.text}</span><i className="retro-next">▼</i></div>}
         {layout.item ? <Stage {...props} item={layout.item} /> : <section className="retro-stage retro-idle"><div className="retro-stage-title"><span>☾ IDLE</span><span>INSERT COIN</span></div><div className="retro-idle-text truncate">{options.idle_text}</div></section>}
       </>}
@@ -110,6 +114,7 @@ const retroCss = themeCss("dgp-retro") + `
 .dgp-retro .retro-meta{height:20px;display:flex;align-items:center;gap:8px;min-width:0}.dgp-retro .retro-user{color:var(--muted);font-size:11px}
 .dgp-retro .guild-tag{border-radius:0;border:2px solid var(--muted);height:20px;font-size:10px}.dgp-retro .guild-tag img{image-rendering:pixelated}
 .dgp-retro .retro-stats{height:18px;display:flex;gap:14px;align-items:center;font-size:11px;letter-spacing:2px}.dgp-retro .retro-lives{color:#ff4d6d}.dgp-retro .retro-lv{color:var(--hud)}
+.dgp-retro .retro-bio{height:${BIO}px;margin:0 4px ${GAP}px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--panel);font-size:11px;color:var(--muted);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}.dgp-retro .retro-bio-key{flex:none;color:var(--hud);letter-spacing:1px}
 .dgp-retro .retro-dialog{height:${DIALOG}px;margin-bottom:${GAP}px;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--panel);font-size:13px;box-shadow:0 calc(var(--px) * -1) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(var(--px) * -1) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink);margin-left:4px;margin-right:4px}
 .dgp-retro .retro-dialog img{flex:none;image-rendering:pixelated;object-fit:contain}.dgp-retro .retro-next{margin-left:auto;font-style:normal;font-size:9px;color:var(--hud)}.dgp-retro.motion .retro-next{animation:dgp-retro-blink .9s steps(1,end) infinite}
 .dgp-retro .retro-stage{height:${STAGE}px;margin:0 4px;padding:8px 12px;background:var(--panel);box-shadow:0 calc(var(--px) * -1) 0 0 var(--accent),0 var(--px) 0 0 var(--accent),calc(var(--px) * -1) 0 0 0 var(--accent),var(--px) 0 0 0 var(--accent)}

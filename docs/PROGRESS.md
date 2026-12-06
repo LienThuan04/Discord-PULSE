@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, sửa lỗi CI (`packageManager` + `.env.example`), hỗ trợ `showBanner=static` trong `legacyOptions()`, làm rõ `animatedDecoration=false` tắt chuyển động sóng trên `README.md`/`wiki/Home.md`, nâng cấp embed `LienThuan04/README.md` sang URL `theme=wave` mới có chuyển động, và xác minh toàn bộ CI local + live endpoint pass.
+Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị bio trên cả 13 theme đủ nội dung (`banner`, `chat`, `neon`, `mobile`, `voice`, `polaroid`, `activity`, `retro` + 5 theme sẵn có), sửa cơ chế phát Profile Effect động trên SVG (`svgLayers` loop) & Live (`pf-ready` giữ still frame đến khi APNG load), đưa `wave` và `chat` về đúng lớp phủ overlay trên cùng (`z-index: 4`), tái tạo 144 SVG mẫu, cập nhật docs (`README.md`, `wiki/Home.md`, `docs/THEME-CONTRACT.md`) và xác minh toàn bộ CI local pass (**45/45** files, **2591/2591** tests).
 
 ## Đang làm
 
@@ -11,6 +11,15 @@ Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, sửa lỗi CI 
 Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
 
 ## Nhật ký
+
+- 2026-12-06 · Antigravity · **Mở rộng hiển thị bio sang 13 theme, sửa hiệu ứng Profile Effect động (SVG & Live) & sửa phân lớp `wave`/`chat`:**
+  - **Hiển thị bio (`aboutFields` / `hide_kv`):** Bổ sung render bio tôn trọng `hide_kv` và khớp `measure()` vào 8 theme còn thiếu: [banner.tsx](../src/card/themes/banner.tsx), [chat.tsx](../src/card/themes/chat.tsx), [neon.tsx](../src/card/themes/neon.tsx), [mobile.tsx](../src/card/themes/mobile.tsx), [voice.tsx](../src/card/themes/voice.tsx), [polaroid.tsx](../src/card/themes/polaroid.tsx), [activity.tsx](../src/card/themes/activity.tsx), [retro.tsx](../src/card/themes/retro.tsx) (cộng với `profile`, `nitro`, `glass`, `wave`, `terminal` sẵn có → đủ 13 theme; chỉ 3 theme dải đơn `member`, `compact`, `badge` giữ thiết kế tối giản không bio).
+  - **Profile Effect động & phân lớp:**
+    - [profile-look.tsx](../src/card/parts/profile-look.tsx): `effectPlan()` bổ sung `svgLayers` để render cả layer APNG lặp (`layer.loop`) khi `target="svg"` và `animated=true` (fallback sạch về `staticUrl` khi vượt ngân sách hoặc offline); chuyển `chat` ra khỏi `pf-underlay` (chỉ còn 4 theme dải ngắn `banner`, `badge`, `compact`, `member` dùng `pf-underlay`).
+    - [ProfileEffectPlayer.tsx](../src/live/ProfileEffectPlayer.tsx): theo dõi trạng thái `onLoad`/`complete` của từng `LayerImg` qua `activeLoaded` để chỉ gắn class `.pf-ready` (ẩn `.pf-fx-still`) khi có ít nhất 1 layer APNG thực sự load xong, tránh chớp rỗng hoặc mất hình khi mạng chậm / replay.
+    - [wave.tsx](../src/card/themes/wave.tsx) & [wave-css.ts](../src/card/themes/wave-css.ts): gỡ `className="pf-underlay"` và rule `.pf-effect.pf-underlay{z-index:-3}` để profile effect không bị `.wave-panel` cắt cụt.
+    - [CardStudio.tsx](../src/components/studio/CardStudio.tsx): vô hiệu hóa nút **Replay effect** khi `animated=false`.
+  - **Kiểm tra & tài liệu:** Cập nhật [tests/profile-layering.test.tsx](../tests/profile-layering.test.tsx), [tests/profile-look.test.tsx](../tests/profile-look.test.tsx); tái tạo 144 SVG trong `public/examples/`; cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/THEME-CONTRACT.md](../docs/THEME-CONTRACT.md). Chạy `eslint` exit `0`, `tsc --noEmit` exit `0`, `python scripts/check-doc-links.py` (`Checked 100 local paths/anchors`, `0 errors`), `vitest run --maxWorkers=1` (**45/45 files, 2591/2591 tests pass**), `next build` exit `0`. · (chưa commit/push).
 
 - 2026-12-06 · Antigravity · **Sửa `showBanner=static`, làm rõ tài liệu legacy URL & cập nhật embed sóng động trên `LienThuan04/README.md`:**
   - **Chẩn đoán wave đứng yên:** [LienThuan04/README.md](../../LienThuan04/README.md) vẫn nhúng URL cũ `?animatedDecoration=false&showDisplayName=true&showBanner=static&theme=dark&bg=161b22` (`&` chưa escape). Trong [src/lib/options.ts](../src/lib/options.ts), `legacyOptions()` ánh xạ `animatedDecoration` → `animated`, nên `animatedDecoration=false` tắt luôn `waveMotionCss` (`@keyframes dgp-wave-drift` / `dgp-wave-drift-rev`). Ngoài ra `legacyOptions()` trước đó chỉ nhận `showBanner=true|animated|false` mà bỏ sót `showBanner=static`.

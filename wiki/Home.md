@@ -132,7 +132,7 @@ Colors accept 3, 6 or 8 hex digits, with an optional `#`; use bare hex in URLs, 
 | `bg` | Hex color or `transparent` | Automatic (`null` internally) | Theme background; overlays can remain visible |
 | `radius` | Number, 0–48px | `16` | Outer radius where supported; badge caps it at 16px |
 | `width` | Number, 300–600px; banner 600–1000px | `420`; banner `800` | Card body width before responsive scaling; member/mobile/polaroid apply their own clamps; badge sizes itself |
-| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG nameplates and profile effects use still art; polaroid is always static |
+| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG snapshots include lightweight looping profile-effect layers while keeping SVG nameplates still; polaroid is always static |
 | `max_activities` | Number, 1–4 | `2` | Non-Spotify activity count on layouts with multiple sections; Spotify is separate |
 | `idle_text` | Trimmed nonempty text, at most 120 characters | `Enjoying a quiet moment` | Custom idle message; explicit overrides also display on `member`, `compact` and `badge` when `hide_status=false` |
 | `name_gradient` | 2–8 hex colors separated by `-` | `[]` (no custom gradient) | Custom name gradient; native Discord colors win unless forced |
@@ -148,7 +148,7 @@ Colors accept 3, 6 or 8 hex digits, with an optional `#`; use bare hex in URLs, 
 | `hide_activity` | `true`, `false` | `false` | Hide non-Spotify activities; summaries use the next visible source |
 | `hide_spotify` | `true`, `false` | `false` | Hide Spotify content |
 | `hide_timestamps` | `true`, `false` | `false` | Hide activity clocks and progress bars |
-| `hide_kv` | `true`, `false` | `false` | Hide bio/About Me and pronouns from KV and profile, KV location/website and the KV banner; KV accent remains independent |
+| `hide_kv` | `true`, `false` | `false` | Hide bio/About Me and pronouns from KV and profile (supported across all 13 card themes; omitted only on single-row `member`, `compact` and `badge`), KV location/website and the KV banner; KV accent remains independent |
 | `avatar_shape` | `circle`, `squircle`, `square`, `hexagon`, `octagon` | `circle` | Avatar silhouette |
 | `ring` | `status`, `none`, `accent`, `gradient`, `rainbow`, `glow`, `pulse`, `dashed`, `double` | `status` | Avatar ring; visible decorations suppress line rings and soften halo rings |
 | `pattern` | `none`, `dots`, `grid`, `diagonal`, `waves`, `stars`, `circuit`, `confetti`, `bubbles`, `aurora`, `noise`, `hex` | `none` | Background pattern |
@@ -158,7 +158,7 @@ Colors accept 3, 6 or 8 hex digits, with an optional `#`; use bare hex in URLs, 
 | `font` | `default`, `rounded`, `mono`, `serif`, `condensed`, `display` | `default` | System font stack; explicit choices override native name fonts |
 | `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | `subtle` | Card border |
 | `banner_source` | `auto`, `profile`, `nameplate`, `accent`, `none` | `auto` | Banner family; `auto` tries KV → profile image → Nitro colors → banner color → nameplate → accent (member/wave prefer nameplate; `nameplate` also tints `--accent` on `compact`, `activity`, `badge`, `terminal` and `retro`) |
-| `hide_effect` | `true`, `false` | `false` | Hide the Discord profile effect, independently of the `effect` style |
+| `hide_effect` | `true`, `false` | `false` | Hide the Discord profile effect, independently of the `effect` style (`true` hides both still art and animated APNG layers) |
 | `hide_frame` | `true`, `false` | `false` | Hide the collectible frame; otherwise its overflow grows the output canvas |
 | `tz` | Named IANA time zone, e.g. `Asia/Ho_Chi_Minh` | `UTC` | Chat/mobile clock and polaroid date; invalid zones and numeric offsets fall back to UTC; Studio initially uses the browser zone |
 | `wave_color` | `auto` or an opaque RGB hex color | `auto` | Wave theme's liquid panel. `auto` follows a custom `accent` when set, else matches the running app: Spotify green, a known app's brand color, or a blurred saturated wash of the activity art; idle uses profile banner color, then accent. Text is white like the original card and switches to black on light colors |
@@ -190,13 +190,13 @@ https://discord-pulse-lian.vercel.app/api/983724520789655613?theme=profile&mode=
 
 ## Profile extras and privacy
 
-All themes wear your collectible profile frame by default. `hide_frame=true` removes it. Frames grow the SVG/live canvas by their scaled overflow; `width` continues to mean card width. Failed frame layers disappear together without changing reserved dimensions. Banner art and effects render at full strength. Short layouts place effects behind readable foreground text and panels; tall layouts retain Discord-style overlay art. Small themes use your profile color as their accent.
+All themes wear your collectible profile frame by default. `hide_frame=true` removes it. Frames grow the SVG/live canvas by their scaled overflow; `width` continues to mean card width. Failed frame layers disappear together without changing reserved dimensions. Banner art and effects render at full strength. Short/wide strip layouts (`banner`, `member`, `compact`, `badge`) place effects behind readable foreground text and panels; all 12 full/tall themes (including `wave` and `chat`) retain Discord-style foreground overlay art. Small themes use your profile color as their accent. All 13 card themes (except single-row `member`, `compact` and `badge`) display bio/About Me when provided and hide it with `hide_kv=true`.
 
 <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-extras-dark.svg" width="280" alt="Profile with synthetic About Me, Discord banner and profile effect" /> <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-extras-light.svg" width="280" alt="Light profile with synthetic About Me and profile extras" />
 
 Nitro theme colors tint the surface; a solid profile banner gets a subtle sheen. KV bio/pronouns override Discord About Me, with `hide_kv` hiding both. The optional profile provider and cache behavior are documented in [the theme contract](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/THEME-CONTRACT.md#profile-extras).
 
-Profile effects use a compact still frame in README SVGs and timed APNG layers in live cards (a still for reduced motion or `animated=false`). Use `hide_effect=true` to hide them. All 16 themes fetch profile data. Studio exposes a visible **Show on card** group of accessible switches for effect, frame, banner, an opt-in **Nameplate background** (off by default; sets `banner_source=nameplate` so the nameplate art replaces the profile banner), decoration, nameplate, guild tag, badges, status, platforms, custom status, activity, Spotify, timestamps and About/KV, filtered by theme support. Switching themes or IDs, re-enabling the effect, or pressing **Replay effect** restarts its intro (reduced motion stays static). Studio shows source/timezone controls only for supported themes, and fetches public normalized profile data from `/api/{id}/profile` once per user ID.
+Profile effects render the compact still frame plus eligible looping APNG layers in animated SVG snapshots (within the 384 KiB per-effect / 1 MB card budgets; `animated=false` renders the still frame only) and play full timed intro + loop APNG layers in live cards, keeping the still frame visible until APNG layers load or under reduced motion. Use `hide_effect=true` to hide them. All 16 themes fetch profile data. Studio exposes a visible **Show on card** group of accessible switches for effect, frame, banner, an opt-in **Nameplate background** (off by default; sets `banner_source=nameplate` so the nameplate art replaces the profile banner), decoration, nameplate, guild tag, badges, status, platforms, custom status, activity, Spotify, timestamps and About/KV, filtered by theme support. Switching themes or IDs, re-enabling the effect, or pressing **Replay effect** restarts its intro (disabled when `animated=false` or in SVG preview; reduced motion stays static). Studio shows source/timezone controls only for supported themes, and fetches public normalized profile data from `/api/{id}/profile` once per user ID.
 
 ### Sources and environment
 

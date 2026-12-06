@@ -1,5 +1,5 @@
 import { Badges } from "../parts/identity";
-import { BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
+import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
 import type { CSSProperties } from "react";
 import type { CardData } from "@/lib/lanyard/card-data";
 import type { CardOptions } from "@/lib/options";
@@ -14,6 +14,7 @@ const PAD = 22;
 const HEADER = 96;
 const RULE = 30;
 const SIGN = 30;
+const BIO = 26;
 const GAP = 10;
 const IDLE = 50;
 const FOOTER = 46;
@@ -24,11 +25,12 @@ function boxHeight(item: PresenceItem): number {
 }
 
 export function neonLayout(data: CardData, options: CardOptions, error?: CardError) {
-  if (error) return { items: [] as PresenceItem[], sign: false, height: PAD + HEADER + RULE + 112 + FOOTER };
+  if (error) return { items: [] as PresenceItem[], sign: false, bio: false, height: PAD + HEADER + RULE + 112 + FOOTER };
   const items = presenceItems(data, options);
   const sign = Boolean(customStatus(data, options));
-  const sections = [sign ? SIGN : 0, ...items.map(boxHeight), items.length ? 0 : IDLE].filter(Boolean);
-  return { items, sign, height: PAD + HEADER + RULE + sections.reduce((sum, n) => sum + n, 0) + Math.max(0, sections.length - 1) * GAP + FOOTER };
+  const bio = Boolean(aboutFields(data, options).bio);
+  const sections = [sign ? SIGN : 0, bio ? BIO : 0, ...items.map(boxHeight), items.length ? 0 : IDLE].filter(Boolean);
+  return { items, sign, bio, height: PAD + HEADER + RULE + sections.reduce((sum, n) => sum + n, 0) + Math.max(0, sections.length - 1) * GAP + FOOTER };
 }
 
 export const neonTheme: ThemeDefinition = {
@@ -55,6 +57,7 @@ function Neon(raw: CardProps) {
   // The neon tube is this theme's take on the default ring; an explicit ring or status ring replaces it.
   const tube = options.ring === "status" && options.status_style !== "ring";
   const layout = neonLayout(data, options, error);
+  const about = aboutFields(data, options);
   const status = customStatus(data, options);
   const emoji = emojiUrl(status?.emoji, options.animated);
   const scope = bannerScope(neonTheme.supportedParams);
@@ -78,6 +81,7 @@ function Neon(raw: CardProps) {
       <div className="neon-rule" />
       <div className="neon-sections">
         {layout.sign && status && <div className="neon-sign"><span className="neon-chevron">»</span>{status.emoji && (emoji ? <img width="18" height="18" src={assets(emoji.url, "image", emoji.fallback)} alt={status.emoji.name} /> : <span>{status.emoji.name}</span>)}<span className="truncate">{status.text}</span></div>}
+        {layout.bio && about.bio && <div className="neon-bio"><span className="neon-bio-tag">BIO</span><span className="truncate">{about.bio}</span></div>}
         {layout.items.map((item) => <NeonBox {...props} item={item} key={item.key} />)}
         {!layout.items.length && <div className="neon-idle"><span>☾</span><span className="truncate">{options.idle_text}</span></div>}
       </div>
@@ -112,6 +116,7 @@ const neonCss = themeCss("dgp-neon") + `
 .dgp-neon .neon-rule{height:2px;margin:14px 0;background:linear-gradient(90deg,var(--cyan),var(--pink) 60%,transparent);box-shadow:0 0 calc(10px * var(--glow-strength)) var(--pink)}
 .dgp-neon .neon-sections{display:flex;flex-direction:column;gap:${GAP}px}
 .dgp-neon .neon-sign{height:${SIGN}px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink);text-shadow:0 0 calc(10px * var(--glow-strength)) var(--pink)}.dgp-neon .neon-sign img{flex:none;object-fit:contain}.dgp-neon .neon-chevron{color:var(--pink);font-weight:900;font-size:18px}
+.dgp-neon .neon-bio{height:${BIO}px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:min(var(--radius),10px);border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 65%,transparent);font-size:12px;color:var(--muted)}.dgp-neon .neon-bio-tag{flex:none;font-size:9px;font-weight:800;letter-spacing:1.4px;color:var(--cyan)}
 .dgp-neon .neon-box{--glow:var(--accent);padding:11px 12px;border-radius:min(var(--radius),14px);border:1.5px solid var(--glow);background:color-mix(in srgb,var(--bg) 70%,transparent);box-shadow:0 0 calc(12px * var(--glow-strength)) color-mix(in srgb,var(--glow) 70%,transparent),inset 0 0 calc(14px * var(--glow-strength)) color-mix(in srgb,var(--glow) 30%,transparent);overflow:hidden}
 .dgp-neon .neon-row{display:flex;gap:12px;align-items:flex-start}.dgp-neon .neon-art{flex:none;width:54px;height:54px;border-radius:10px;box-shadow:0 0 0 1.5px var(--glow),0 0 calc(12px * var(--glow-strength)) var(--glow)}
 .dgp-neon .neon-glyph{display:grid;place-items:center;font-size:24px;color:var(--glow);background:color-mix(in srgb,var(--glow) 12%,transparent);text-shadow:0 0 10px var(--glow)}

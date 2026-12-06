@@ -1,5 +1,5 @@
 import { Badges } from "../parts/identity";
-import { BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
+import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
 import type { CSSProperties, ReactNode } from "react";
 import type { CardData } from "@/lib/lanyard/card-data";
 import type { CardOptions } from "@/lib/options";
@@ -12,6 +12,7 @@ import { StatusGlyph } from "../parts/status-glyph";
 
 const STATUS_BAR = 40;
 const CLOCK = 116;
+const BIO = 24;
 const GAP = 8;
 const PEEK = 12;
 const DOCK = 66;
@@ -30,9 +31,10 @@ const noteHeight = (note: Note) => 24 + 16 + 20 + note.body * 18 + (note.progres
 
 export function mobileLayout(data: CardData, options: CardOptions, error?: CardError) {
   const width = Math.min(400, Math.max(320, Math.round(options.width)));
+  const bio = !error && Boolean(aboutFields(data, options).bio);
   const list = error ? [{ key: "error", kind: "status", body: 2, progress: false } as Note] : notes(data, options);
   const stack = list.reduce((sum, note) => sum + noteHeight(note), 0) + (list.length - 1) * GAP + PEEK;
-  return { width, list, height: STATUS_BAR + CLOCK + stack + DOCK };
+  return { width, list, bio, height: STATUS_BAR + CLOCK + (bio ? BIO : 0) + stack + DOCK };
 }
 
 export const mobileTheme: ThemeDefinition = {
@@ -59,6 +61,7 @@ function Mobile(raw: CardProps) {
   const avatar = assets(smallAsset(data.user.avatar.static, 64));
   const avatarIcon = <img className="note-avatar" width="38" height="38" src={avatar} alt="" />;
   const name = data.user.displayName;
+  const about = aboutFields(data, options);
   const status = customStatus(data, options);
   const emoji = staticEmojiUrl(status?.emoji);
   return <div className={`dgp-mobile ${options.mode} ${className}`} style={{ ...cardVars(data, options, layout, { dark: "#0c0f3c", light: "#efeefe" }, { radius: false }), ...(error ? {} : profileSurface(data, options, scope)) } as CSSProperties}>
@@ -66,6 +69,7 @@ function Mobile(raw: CardProps) {
     <BannerFill {...props} art={art} className="mobile-wall-art" />{art.kind !== "none" && <div className={`mobile-wall ${art.kind !== "accent" ? "profile-wall" : ""}`} />}<StyleLayers {...props} />
     <header className="mobile-status-bar"><span>{clock.time}</span><span className="mobile-island" /><span className="mobile-icons"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor" /><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" /><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor" /></svg><svg xmlns="http://www.w3.org/2000/svg" width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M7.5 2.2c2.2 0 4.2.8 5.7 2.2l1.1-1.2A10 10 0 0 0 7.5.6 10 10 0 0 0 .7 3.2l1.1 1.2a8.3 8.3 0 0 1 5.7-2.2Zm0 3.2c1.3 0 2.5.5 3.4 1.3L12 5.5a6.6 6.6 0 0 0-9 0l1.1 1.2a5 5 0 0 1 3.4-1.3Zm0 3.1c.5 0 1 .2 1.2.5L7.5 10.6 6.3 9a1.6 1.6 0 0 1 1.2-.5Z" fill="currentColor" /></svg><span className="mobile-battery"><i /></span></span></header>
     <div className="mobile-clock"><div className="mobile-date">{clock.date}</div><div className="mobile-time sx-float">{clock.time}{clock.zone && <small>{clock.zone}</small>}</div></div>
+    {!error && about.bio && <div className="mobile-bio truncate">{about.bio}</div>}
     <div className="mobile-stack">
       {error ? <Bubble icon={<span className="note-glyph error">!</span>} badge="!" time="now" title={error.title} height={noteHeight(layout.list[0]!)} className="last"><div className="note-body note-error">{error.message}</div></Bubble>
         : layout.list.map((note, index) => {
@@ -104,6 +108,7 @@ const mobileCss = themeCss("dgp-mobile") + `
 .dgp-mobile .mobile-date{font-size:15px;font-weight:600;line-height:20px;opacity:.92}
 .dgp-mobile .mobile-time{position:relative;display:inline-block;font-size:72px;line-height:80px;font-weight:600;letter-spacing:-2px;font-variant-numeric:tabular-nums;text-shadow:0 2px 20px #0a0d3a40}.dgp-mobile.light .mobile-time{color:#2b2d7a;text-shadow:none}
 .dgp-mobile .mobile-time small{position:absolute;right:-28px;top:16px;font-size:10px;line-height:1;font-weight:700;letter-spacing:1px;opacity:.6}
+.dgp-mobile .mobile-bio{height:20px;margin:0 18px 4px;text-align:center;font-size:12px;line-height:20px;color:var(--muted)}
 .dgp-mobile .mobile-stack{position:relative;padding:0 12px;display:flex;flex-direction:column;gap:${GAP}px}
 .dgp-mobile .mobile-note{position:relative;display:flex;gap:12px;padding:12px 14px;border-radius:22px;background:var(--note);backdrop-filter:blur(18px);box-shadow:0 6px 20px #0a0d3a2e}
 .dgp-mobile .mobile-note.last:before,.dgp-mobile .mobile-note.last:after{content:"";position:absolute;left:12px;right:12px;top:100%;height:6px;border-radius:0 0 14px 14px;background:var(--note);opacity:.62}.dgp-mobile .mobile-note.last:after{left:26px;right:26px;top:calc(100% + 6px);opacity:.34}
@@ -121,5 +126,5 @@ const mobileCss = themeCss("dgp-mobile") + `
 .dgp-mobile .mobile-round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0a0d3a59;backdrop-filter:blur(10px)}.dgp-mobile.light .mobile-round{background:#ffffff8c}
 .dgp-mobile .mobile-home{position:absolute;left:50%;bottom:9px;width:128px;height:5px;margin-left:-64px;border-radius:3px;background:var(--ink);opacity:.85}
 ${reducedMotion([".dgp-mobile .name-effect"])}
-.dgp-mobile:has(>.pf-banner)>.mobile-wall{display:none}.dgp-mobile:has(>.pf-banner) .mobile-clock,.dgp-mobile:has(>.pf-banner) .mobile-status-bar{color:#fff;text-shadow:0 1px 3px #18102f}
+.dgp-mobile:has(>.pf-banner)>.mobile-wall{display:none}.dgp-mobile:has(>.pf-banner) .mobile-clock,.dgp-mobile:has(>.pf-banner) .mobile-status-bar,.dgp-mobile:has(>.pf-banner) .mobile-bio{color:#fff;text-shadow:0 1px 3px #18102f}
 `;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { ProfileEffectLayer } from "@/lib/discord/profile";
 import { startEffectLayer } from "./profile-effect-timeline";
 
@@ -13,7 +13,29 @@ function subscribeMotion(notify: () => void) {
   return () => media.removeEventListener("change", notify);
 }
 
-function Layer({ layer, scale, moving }: { layer: ProfileEffectLayer; scale: number; moving: boolean }) {
+function LayerImg({ url, style, onLoadChange }: { url: string; style: CSSProperties; onLoadChange: (delta: number) => void }) {
+  const loaded = useRef(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const markLoaded = useCallback(() => {
+    if (!loaded.current) {
+      loaded.current = true;
+      onLoadChange(1);
+    }
+  }, [onLoadChange]);
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) markLoaded();
+    return () => {
+      if (loaded.current) {
+        loaded.current = false;
+        onLoadChange(-1);
+      }
+    };
+  }, [markLoaded, onLoadChange]);
+  return <img ref={imgRef} className="pf-fx-layer" src={url} alt="" style={style} onLoad={markLoaded} />;
+}
+
+function Layer({ layer, scale, moving, onLoadChange }: { layer: ProfileEffectLayer; scale: number; moving: boolean; onLoadChange: (delta: number) => void }) {
   const [cycle, setCycle] = useState<number | null>(null);
   const signature = JSON.stringify(layer);
   useEffect(() => {
@@ -21,14 +43,19 @@ function Layer({ layer, scale, moving }: { layer: ProfileEffectLayer; scale: num
     return startEffectLayer(JSON.parse(signature) as ProfileEffectLayer, setCycle);
   }, [signature, moving]);
   if (!moving || cycle === null) return null;
-  return <img key={cycle} className="pf-fx-layer" src={layer.url} alt="" style={{ left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale }} />;
+  return <LayerImg key={cycle} url={layer.url} style={{ left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale }} onLoadChange={onLoadChange} />;
 }
 
 /** Browser-only playback keeps the shared card tree pure and survives the live clock's one-second updates. */
 export function ProfileEffectPlayer({ layers, still, scale }: { layers: ProfileEffectLayer[]; still: string | null; scale: number }) {
   const moving = useSyncExternalStore(subscribeMotion, motionSnapshot, serverMotionSnapshot);
-  return <div className={`pf-player${moving ? " pf-playing" : ""}`}>
+  const [activeLoaded, setActiveLoaded] = useState(0);
+  const onLoadChange = useCallback((delta: number) => {
+    setActiveLoaded((count) => Math.max(0, count + delta));
+  }, []);
+  const ready = moving && activeLoaded > 0;
+  return <div className={`pf-player${moving ? " pf-playing" : ""}${ready ? " pf-ready" : ""}`}>
     {still && <img className="pf-fx-still" src={still} alt="" />}
-    {layers.map((layer, index) => <Layer key={`${index}-${layer.url}`} layer={layer} scale={scale} moving={moving} />)}
+    {layers.map((layer, index) => <Layer key={`${index}-${layer.url}`} layer={layer} scale={scale} moving={moving} onLoadChange={onLoadChange} />)}
   </div>;
 }

@@ -65,7 +65,7 @@ The same 37 snake_case options work on `/api/{id}` and `/live/{id}` where the th
 | `bg` | Hex color or `transparent` | Automatic (`null` internally) | Theme background; overlays can remain visible |
 | `radius` | Number, 0–48px | `16` | Outer radius where supported; badge caps it at 16px |
 | `width` | Number, 300–600px; banner 600–1000px | `420`; banner `800` | Card body width before responsive scaling; member/mobile/polaroid apply their own clamps; badge sizes itself |
-| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG nameplates and profile effects use still art; polaroid is always static |
+| `animated` | `true`, `false` | `true` | Supported motion/assets; SVG snapshots include lightweight looping profile-effect layers while keeping SVG nameplates still; polaroid is always static |
 | `max_activities` | Number, 1–4 | `2` | Non-Spotify activity count on layouts with multiple sections; Spotify is separate |
 | `idle_text` | Trimmed nonempty text, at most 120 characters | `Enjoying a quiet moment` | Custom idle message; explicit overrides also display on `member`, `compact` and `badge` when `hide_status=false` |
 | `name_gradient` | 2–8 hex colors separated by `-` | `[]` (no custom gradient) | Custom name gradient; native Discord colors win unless forced |
@@ -81,7 +81,7 @@ The same 37 snake_case options work on `/api/{id}` and `/live/{id}` where the th
 | `hide_activity` | `true`, `false` | `false` | Hide non-Spotify activities; summaries use the next visible source |
 | `hide_spotify` | `true`, `false` | `false` | Hide Spotify content |
 | `hide_timestamps` | `true`, `false` | `false` | Hide activity clocks and progress bars |
-| `hide_kv` | `true`, `false` | `false` | Hide bio/About Me and pronouns from KV and profile, KV location/website and the KV banner; KV accent remains independent |
+| `hide_kv` | `true`, `false` | `false` | Hide bio/About Me and pronouns from KV and profile (supported across all 13 card themes; omitted only on single-row `member`, `compact` and `badge`), KV location/website and the KV banner; KV accent remains independent |
 | `avatar_shape` | `circle`, `squircle`, `square`, `hexagon`, `octagon` | `circle` | Avatar silhouette |
 | `ring` | `status`, `none`, `accent`, `gradient`, `rainbow`, `glow`, `pulse`, `dashed`, `double` | `status` | Avatar ring; visible decorations suppress line rings and soften halo rings |
 | `pattern` | `none`, `dots`, `grid`, `diagonal`, `waves`, `stars`, `circuit`, `confetti`, `bubbles`, `aurora`, `noise`, `hex` | `none` | Background pattern |
@@ -91,7 +91,7 @@ The same 37 snake_case options work on `/api/{id}` and `/live/{id}` where the th
 | `font` | `default`, `rounded`, `mono`, `serif`, `condensed`, `display` | `default` | System font stack; explicit choices override native name fonts |
 | `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | `subtle` | Card border |
 | `banner_source` | `auto`, `profile`, `nameplate`, `accent`, `none` | `auto` | Banner family; `auto` tries KV → profile image → Nitro colors → banner color → nameplate → accent (member/wave prefer nameplate; `nameplate` also tints `--accent` on `compact`, `activity`, `badge`, `terminal` and `retro`) |
-| `hide_effect` | `true`, `false` | `false` | Hide the Discord profile effect, independently of the `effect` style |
+| `hide_effect` | `true`, `false` | `false` | Hide the Discord profile effect, independently of the `effect` style (`true` hides both still art and animated APNG layers) |
 | `hide_frame` | `true`, `false` | `false` | Hide the collectible frame; otherwise its overflow grows the output canvas |
 | `tz` | Named IANA time zone, e.g. `Asia/Ho_Chi_Minh` | `UTC` | Chat/mobile clock and polaroid date; invalid zones and numeric offsets fall back to UTC; Studio initially uses the browser zone |
 | `wave_color` | `auto` or an opaque RGB hex color | `auto` | Wave theme's liquid panel. `auto` follows a custom `accent` when set, else matches the running app: Spotify green, a known app's brand color, or a blurred saturated wash of the activity art; idle uses profile banner color, then accent. Text is white like the original card and switches to black on light colors |

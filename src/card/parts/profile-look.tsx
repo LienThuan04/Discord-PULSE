@@ -178,30 +178,34 @@ export interface EffectPlan {
   still: string | null;
   /** Timed APNG layers for the live target (`animated=true`), in paint order. */
   layers: ProfileEffectLayer[];
+  /** Looping APNG layers eligible for animated SVG snapshots (`animated=true`). */
+  svgLayers: ProfileEffectLayer[];
 }
 
 /** What to draw for the profile effect, or `null` when there is none or `hide_effect` is set. */
 export function effectPlan(data: CardData, options: CardOptions, target: CardProps["target"]): EffectPlan | null {
   const effect = options.hide_effect ? null : data.profile?.effect;
   if (!effect) return null;
-  const layers = target === "live" && options.animated ? [...(effect.layers ?? [])].sort((a, b) => a.zIndex - b.zIndex || a.start - b.start) : [];
-  // SVG uses the still frame: real base layers are megabytes and only one part of a layered composition.
-  const still = effect.staticUrl ?? (options.animated && !layers.length ? effect.animatedUrl ?? null : null);
-  return still || layers.length ? { still, layers } : null;
+  const sorted = options.animated ? [...(effect.layers ?? [])].sort((a, b) => a.zIndex - b.zIndex || a.start - b.start) : [];
+  const layers = target === "live" ? sorted : [];
+  const svgLayers = target !== "live" ? sorted.filter((layer) => layer.loop) : [];
+  const still = effect.staticUrl ?? (options.animated && !layers.length && !svgLayers.length ? effect.animatedUrl ?? null : null);
+  return still || layers.length || svgLayers.length ? { still, layers, svgLayers } : null;
 }
 
 /**
  * The profile effect as an overlay scaled to `width` and anchored at the top. It never takes pointer events and
- * is clipped to the card's radius by `.pf-effect`. SVG draws the still frame; live with `animated=true` draws the
- * timed APNG layers (still frame for reduced motion). `className` lets a theme move it behind text.
+ * is clipped to the card's radius by `.pf-effect`. SVG draws the still frame plus eligible looping APNG layers when
+ * `animated=true`; live with `animated=true` draws the timed APNG layers (still frame until layers load or for reduced motion).
+ * `className` lets a theme move it behind text.
  */
 export function ProfileEffect({ data, options, assets, target, width, className = "" }: CardProps & { width: number; className?: string }) {
   const plan = effectPlan(data, options, target);
   if (!plan) return null;
   const effect = data.profile!.effect!;
   const scale = width / EFFECT_CANVAS;
-  // The 880px popout art crosses copy on short/wide layouts. Preserve its color, but paint it behind content.
-  const placement = ["chat", "banner", "badge", "compact", "member"].includes(options.theme) ? "pf-underlay" : "";
+  // The 880px popout art crosses copy on short/wide strip layouts. Preserve its color, but paint it behind content.
+  const placement = ["banner", "badge", "compact", "member"].includes(options.theme) ? "pf-underlay" : "";
   const title = effect.title ? `Profile effect: ${effect.title}` : "Profile effect";
   if (plan.layers.length) {
     const layers = plan.layers.map((layer) => ({ ...layer, url: assets(layer.url) }));
@@ -209,15 +213,24 @@ export function ProfileEffect({ data, options, assets, target, width, className 
       <ProfileEffectPlayer layers={layers} still={plan.still ? assets(plan.still) : null} scale={scale} />
     </div>;
   }
-  const src = assets(plan.still!, "image");
-  if (isMissingImage(src)) return null;
-  return <div className={`pf-effect ${placement} ${className}`} role="img" aria-label={title}><img className="pf-fx-still" src={src} alt="" /></div>;
+  const stillSrc = plan.still ? assets(plan.still, "image") : null;
+  const hasStill = Boolean(stillSrc && !isMissingImage(stillSrc));
+  const renderedLayers = plan.svgLayers.flatMap((layer, index) => {
+    const src = assets(layer.url, "image", plan.still ?? undefined);
+    if (isMissingImage(src) || (hasStill && src === stillSrc)) return [];
+    return [{ key: `${index}-${layer.url}`, src, style: { left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale } }];
+  });
+  if (!hasStill && !renderedLayers.length) return null;
+  return <div className={`pf-effect ${placement} ${className}`} role="img" aria-label={title}>
+    {hasStill && <img className="pf-fx-still" src={stillSrc!} alt="" />}
+    {renderedLayers.map((layer) => <img key={layer.key} className="pf-fx-layer" src={layer.src} alt="" style={layer.style} />)}
+  </div>;
 }
 
 /** Shared CSS for banner fills and effect overlays. Append it to a theme's stylesheet. */
 export const profileLookCss = `
 .pf-banner{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-size:cover}.pf-banner>img,.pf-banner>video{display:block;width:100%;height:100%;object-fit:cover}
-.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing>.pf-fx-still{display:none}
+.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing.pf-ready>.pf-fx-still{display:none}
 .pf-effect.pf-underlay{z-index:-1}
 `;
 

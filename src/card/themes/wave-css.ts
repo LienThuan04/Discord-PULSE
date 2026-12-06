@@ -17,7 +17,6 @@ export const waveCss = themeCss("dgp-wave") + `
 .dgp-wave .platforms{height:18px;line-height:18px;font-size:9px;gap:8px}.dgp-wave .platforms svg{width:11px;height:11px}
 .dgp-wave.wave-has-art .wave-about{color:#fff;--ink:#fff;--muted:#f1f1ff;text-shadow:0 1px 3px #000000d9}.dgp-wave.wave-has-art .display-name[style*=background-clip]{text-shadow:none;filter:drop-shadow(0 1px 2px #000000b3)}.dgp-wave.wave-has-art .wave-identity{color:#fff;--ink:#fff;--muted:#d9def2;--panel:#0c1020b3;text-shadow:0 1px 3px #000000b3}.dgp-wave.wave-has-art .guild-tag{color:#fff;text-shadow:none}
 
-.dgp-wave .pf-effect.pf-underlay{z-index:-3}
 .dgp-wave .wave-about{padding:0 16px}.dgp-wave .wave-about .kv{border:0}
 .dgp-wave .wave-panel{position:relative;z-index:1;isolation:isolate;margin-top:-21px;color:var(--wave-ink);padding-top:21px;--muted:var(--wave-ink);--line:color-mix(in srgb,var(--wave-ink) 24%,transparent)}
 .dgp-wave .wave-edge{position:absolute;left:0;top:0;width:1440px;height:22px;pointer-events:none}.dgp-wave .wave-edge-back{height:21px;fill:var(--wave-back);transform:translateX(-180px);z-index:-2}.dgp-wave .wave-edge-front{fill:var(--wave-fill);transform:translateX(-360px);z-index:-1}

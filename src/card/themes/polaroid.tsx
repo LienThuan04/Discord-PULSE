@@ -1,5 +1,5 @@
 import { Badges } from "../parts/identity";
-import { BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
+import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
 import type { CSSProperties } from "react";
 import type { CardOptions } from "@/lib/options";
 import type { CardProps, ThemeDefinition } from "../types";
@@ -35,6 +35,7 @@ function Polaroid(props: CardProps) {
   const art = resolveBanner(data, options, scope);
   const photoBackdrop = art.kind !== "accent" && art.kind !== "none";
   const presence = currentPresence(data, options);
+  const about = aboutFields(data, options);
   const status = presence.kind === "idle" ? customStatus(data, options) : null;
   const emoji = staticEmojiUrl(status?.emoji);
   const decoration = !options.hide_decoration ? data.user.decoration?.source.static : null;
@@ -57,6 +58,7 @@ function Polaroid(props: CardProps) {
         {error ? <><strong className="polaroid-name truncate">{error.title}</strong><span className="polaroid-line polaroid-error">{error.message}</span></> : <>
           <strong className="polaroid-name truncate" title={data.user.displayName}>{data.user.displayName}</strong>
           <span className="polaroid-line">{status?.emoji && (emoji ? <img width="18" height="18" src={assets(emoji)} alt={status.emoji.name} /> : <span>{status.emoji.name}</span>)}<span className="truncate">{caption}</span></span>
+          {about.bio && <span className="polaroid-bio truncate">{about.bio}</span>}
           <span className="polaroid-meta">{!options.hide_status && <><i className={`polaroid-dot sd-host ${data.status}`}><StatusGlyph data={data} /></i><span>{statusLabel(data)}</span><b>·</b></>}<span className="truncate">{data.user.legacyTag ?? `@${data.user.username}`}</span><Badges {...props} />{!options.hide_tag && data.user.guildTag && <><b>·</b><span className="polaroid-tag">{data.user.guildTag.tag}</span></>}</span>
         </>}
       </figcaption>
@@ -77,11 +79,12 @@ const polaroidCss = themeCss("dgp-polaroid") + `
 .dgp-polaroid .polaroid-leak{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 58%,#1a103f40 100%),linear-gradient(125deg,#ff9a3c33,transparent 32%),linear-gradient(300deg,#ec48bd22,transparent 30%)}
 .dgp-polaroid .polaroid-stamp{position:absolute;z-index:3;right:12px;bottom:10px;font:700 15px/1 "Courier New",Consolas,monospace;letter-spacing:1px;color:#ff8c2a;text-shadow:0 0 6px #ff6a00b0}
 .dgp-polaroid .polaroid-nosignal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#ffffffd0;font:800 13px/1 "Segoe UI",sans-serif;letter-spacing:3px;background:repeating-linear-gradient(0deg,#ffffff10 0 2px,transparent 2px 5px)}.dgp-polaroid .polaroid-nosignal span{font-size:44px}
-.dgp-polaroid .polaroid-caption{height:${CAPTION}px;padding:12px 4px 0;display:flex;flex-direction:column;color:var(--ink)}
-.dgp-polaroid .polaroid-name{display:block;height:36px;font:400 27px/36px "Segoe Print","Bradley Hand","Segoe Script","Comic Sans MS",cursive;letter-spacing:-.2px}
-.dgp-polaroid .polaroid-line{height:24px;display:flex;align-items:center;gap:6px;font:400 15px/24px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--ink);opacity:.86}.dgp-polaroid .polaroid-line img{flex:none;object-fit:contain}
+.dgp-polaroid .polaroid-caption{height:${CAPTION}px;padding:8px 4px 0;display:flex;flex-direction:column;color:var(--ink)}
+.dgp-polaroid .polaroid-name{display:block;height:32px;font:400 25px/32px "Segoe Print","Bradley Hand","Segoe Script","Comic Sans MS",cursive;letter-spacing:-.2px}
+.dgp-polaroid .polaroid-line{height:22px;display:flex;align-items:center;gap:6px;font:400 15px/22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--ink);opacity:.86}.dgp-polaroid .polaroid-line img{flex:none;object-fit:contain}
+.dgp-polaroid .polaroid-bio{display:block;height:18px;font:400 12px/18px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--muted)}
 .dgp-polaroid .polaroid-error{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:48px;font-size:13px;line-height:24px}
-.dgp-polaroid .polaroid-meta{margin-top:6px;height:18px;display:flex;align-items:center;gap:6px;font:600 11px/18px "Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:.3px;min-width:0}.dgp-polaroid .polaroid-meta b{font-weight:400;opacity:.6}.dgp-polaroid .polaroid-meta>span{flex:none}.dgp-polaroid .polaroid-meta>span.truncate{flex:0 1 auto}
+.dgp-polaroid .polaroid-meta{margin-top:4px;height:18px;display:flex;align-items:center;gap:6px;font:600 11px/18px "Segoe UI",Arial,sans-serif;color:var(--muted);letter-spacing:.3px;min-width:0}.dgp-polaroid .polaroid-meta b{font-weight:400;opacity:.6}.dgp-polaroid .polaroid-meta>span{flex:none}.dgp-polaroid .polaroid-meta>span.truncate{flex:0 1 auto}
 .dgp-polaroid .polaroid-dot{flex:none;width:8px;height:8px;border-radius:50%}.dgp-polaroid .polaroid-dot.online{background:#23a55a}.dgp-polaroid .polaroid-dot.idle{background:#f0b232}.dgp-polaroid .polaroid-dot.dnd{background:#f23f43}.dgp-polaroid .polaroid-dot.offline{background:#80848e}
 .dgp-polaroid .polaroid-tag{font-weight:700;color:var(--ink)}
 ${reducedMotion([".dgp-polaroid .name-effect"])}

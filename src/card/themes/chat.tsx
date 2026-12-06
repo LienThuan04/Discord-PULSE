@@ -1,4 +1,4 @@
-import { BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
+import { aboutFields, BannerFill, bannerScope, ProfileEffect, profileLookCss, profileParams, profileSurface, resolveBanner } from "../parts/profile-look";
 import type { CardData } from "@/lib/lanyard/card-data";
 import type { CardOptions } from "@/lib/options";
 import type { CardError, CardProps, ThemeDefinition } from "../types";
@@ -12,6 +12,7 @@ const BAR = 40;
 const PAD_TOP = 14;
 const PAD_BOTTOM = 16;
 const HEAD = 46;
+const BIO = 20;
 const GAP = 8;
 const REACTIONS = 26;
 
@@ -24,8 +25,9 @@ function embedHeight(item: Pick<PresenceItem, "lines" | "timer" | "image" | "but
 export function chatLayout(data: CardData, options: CardOptions, error?: CardError) {
   if (error) return { items: [], reactions: false, height: BAR + PAD_TOP + HEAD + GAP + 74 + PAD_BOTTOM };
   const items = presenceItems(data, options);
+  const bio = Boolean(aboutFields(data, options).bio);
   const reactions = !options.hide_platforms && data.platforms.length > 0;
-  const content = HEAD + items.reduce((sum, item) => sum + GAP + embedHeight(item), 0) + (reactions ? GAP + REACTIONS : 0);
+  const content = HEAD + (bio ? BIO + 2 : 0) + items.reduce((sum, item) => sum + GAP + embedHeight(item), 0) + (reactions ? GAP + REACTIONS : 0);
   return { items, reactions, height: BAR + PAD_TOP + Math.max(40, content) + PAD_BOTTOM };
 }
 
@@ -72,6 +74,7 @@ function Chat(raw: CardProps) {
   const clock = snapshotClock(data.now, options.tz);
   const scope = bannerScope(chatTheme.supportedParams);
   const art = resolveBanner(data, options, scope);
+  const bio = !error ? aboutFields(data, options).bio : null;
   return <div className={`dgp-chat ${options.mode}${options.width < 360 ? " narrow" : ""} ${className}`} style={{ ...cardVars(data, options, { width: options.width, height: layout.height }, { dark: "#171a42", light: "#ffffff" }), ...(error ? {} : profileSurface(data, options, scope)) }}>
     <style>{chatCss + profileLookCss + css}</style>{!error && <BannerFill {...props} art={art} className="chat-profile-art" />}<StyleLayers {...props} />
     <header className="chat-bar"><span className="chat-hash">#</span><strong>presence</strong><span className="chat-divider" /><span className="chat-topic truncate">Live status, straight from Discord</span></header>
@@ -84,6 +87,7 @@ function Chat(raw: CardProps) {
       <div className="chat-content">
         <div className="chat-head"><DisplayName {...props} /><GuildTag {...props} /><Badges {...props} /><StatusText {...props} /><time>Today at {clock.time}{clock.zone ? ` ${clock.zone}` : ""}</time></div>
         <Body {...props} hasItems={layout.items.length > 0} />
+        {bio && <div className="chat-bio truncate">{bio}</div>}
         {layout.items.map((item) => <Embed {...props} item={item} key={item.key} />)}
         {layout.reactions && <div className="chat-reactions"><Platforms {...props} /></div>}
       </div>
@@ -105,7 +109,7 @@ const chatCss = themeCss("dgp-chat") + `
 .dgp-chat .chat-head{height:22px;display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}.dgp-chat .chat-head .name-line{min-width:64px;flex:0 1 auto}.dgp-chat .chat-head .sx-status-text{font-size:11px}
 .dgp-chat .display-name,.dgp-chat .chat-author{font-size:15px;line-height:22px;font-weight:700;letter-spacing:0;color:var(--role)}.dgp-chat .chat-head time{flex:0 40 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:2px;color:var(--muted);font-size:11px;white-space:nowrap}
 .dgp-chat .guild-tag{height:18px;padding:0 5px;border-radius:5px;background:var(--panel);font-size:10px}.dgp-chat .badges img{width:16px;height:16px}.dgp-chat .badges{flex:0 20 auto;min-width:0;max-width:72px;flex-wrap:wrap;height:16px}.dgp-chat .guild-tag{flex:none}
-.dgp-chat .chat-body{height:22px;margin-top:2px;display:flex;align-items:center;gap:6px;font-size:14px;line-height:22px}.dgp-chat .chat-body img{flex:none;object-fit:contain}.dgp-chat .chat-body.quiet{color:var(--muted);font-style:italic;font-size:13px}
+.dgp-chat .chat-body{height:22px;margin-top:2px;display:flex;align-items:center;gap:6px;font-size:14px;line-height:22px}.dgp-chat .chat-body img{flex:none;object-fit:contain}.dgp-chat .chat-body.quiet{color:var(--muted);font-style:italic;font-size:13px}.dgp-chat .chat-bio{height:${BIO}px;margin-top:2px;font-size:12px;line-height:${BIO}px;color:var(--muted)}
 .dgp-chat .chat-embed{margin-top:${GAP}px;padding:10px 12px 12px;border-radius:4px;border-left:4px solid var(--accent);background:var(--panel);overflow:hidden}
 .dgp-chat .chat-embed.error{border-left-color:#f23f43}.dgp-chat .embed-error{font-size:12px;line-height:17px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dgp-chat .embed-main{display:flex;gap:12px;align-items:flex-start}.dgp-chat .embed-copy{min-width:0;flex:1}
@@ -116,5 +120,5 @@ const chatCss = themeCss("dgp-chat") + `
 .dgp-chat .embed-buttons{height:30px;margin-top:10px;display:flex;gap:6px}.dgp-chat .embed-buttons>span{flex:1;min-width:0;height:30px;line-height:30px;padding:0 8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);font-size:11px;font-weight:600;text-align:center}.dgp-chat .embed-buttons i{font-style:normal;margin-left:4px;color:var(--muted)}
 .dgp-chat .chat-reactions{margin-top:${GAP}px;height:${REACTIONS}px}.dgp-chat .platforms{height:${REACTIONS}px;gap:6px}.dgp-chat .platforms>span{height:24px;padding:0 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);font-size:11px;font-weight:600}.dgp-chat .platforms svg{width:13px;height:13px;color:var(--role)}.dgp-chat.narrow .platforms>span>span{display:none}.dgp-chat.narrow .chat-message{gap:10px;padding-left:12px;padding-right:12px}
 ${reducedMotion([".dgp-chat .name-effect"])}
-.dgp-chat:has(>.pf-banner) .chat-head,.dgp-chat:has(>.pf-banner) .chat-body{color:#fff;--muted:#fff;text-shadow:0 1px 3px #18102f}.dgp-chat:has(>.pf-banner) .chat-head{--role:#fff}.dgp-chat:has(>.pf-banner) .guild-tag{background:#18102fcc;border-color:#ffffff2e;color:#fff;text-shadow:none}
+.dgp-chat:has(>.pf-banner) .chat-head,.dgp-chat:has(>.pf-banner) .chat-body,.dgp-chat:has(>.pf-banner) .chat-bio{color:#fff;--muted:#fff;text-shadow:0 1px 3px #18102f}.dgp-chat:has(>.pf-banner) .chat-head{--role:#fff}.dgp-chat:has(>.pf-banner) .guild-tag{background:#18102fcc;border-color:#ffffff2e;color:#fff;text-shadow:none}
 `;

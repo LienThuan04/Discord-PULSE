@@ -115,7 +115,7 @@ function Wave(raw: CardProps) {
           {layout.rows.map((activity) => <CompactActivity key={activity.key} {...props} activity={activity} />)}
         </div>
       </section>
-      <ProfileEffect {...props} width={layout.width} className="pf-underlay" />
+      <ProfileEffect {...props} width={layout.width} />
     </>}
   </div>;
 }

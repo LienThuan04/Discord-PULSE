@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị bio trên 13 theme, sửa cơ chế phát Profile Effect động (SVG/Live) & phân lớp overlay (`wave`, `chat`), sửa đồng bộ Web vs SVG cho cả 16 theme × 35 options (`waveBackColor` cùng tông, `wave` avatar ring parity, SVG route `ignore_app_id` trước `slice`, `nitro` font theo chiều rộng thẻ, `badge` bỏ `!important`), tái tạo 144 SVG mẫu, cập nhật docs và xác minh toàn bộ CI local pass (**45/45** files, **2593/2593** tests).
+Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa toàn diện: phân tầng `ProfileEffect` ở lớp giữa (`z-index: 1`) dưới chữ/tag/badge/panel (`z-index: 2`) trên toàn bộ 12 theme chính (4 strip giữ `pf-underlay`), mở `<video>` nameplate & cosmetic động trên `member` + Live, chạy lại Profile Effect mỗi lần load trang (Live `?r=<run>-<cycle>` từ frame 0 + SVG CSS `pf-enter` + looping APNGs), đồng bộ 16 theme × 35 options (`waveBackColor`, bio 13 theme, SVG `ignore_app_id`, `nitro` width font, `badge` border), tái tạo 144 SVG mẫu, cập nhật docs/wiki và xác minh CI local pass (**45/45** files, **2594/2594** tests).
 
 ## Đang làm
 
@@ -11,6 +11,14 @@ Cập nhật: 2026-12-06 bởi Antigravity. Đã sửa đồng bộ hiển thị
 Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
 
 ## Nhật ký
+
+- 2026-12-06 · Antigravity · **Sửa phân tầng `ProfileEffect` không che chữ/tag, bật `<video>` nameplate trên `member`, & phát lại hiệu ứng mỗi lần tải trang:**
+  - **Không che chữ/tag/badge/panel ở mọi theme:** Đặt `.pf-effect` tại `z-index: 1` ([profile-look.tsx](../src/card/parts/profile-look.tsx)) và nâng toàn bộ lớp chữ, guild tag, badge, bio, timer và panel nội dung lên `z-index: 2` trên cả 12 theme overlay (`profile`, `nitro`, `glass`, `activity`, `wave`, `chat`, `terminal`, `neon`, `retro`, `polaroid`, `mobile`, `voice`; giữ `.dgp-polaroid .polaroid-photo .pf-effect{z-index:2}` dưới tem ảnh `z-index: 3`, và 4 theme strip `banner`, `badge`, `compact`, `member` dùng `pf-underlay` `z-index: -1`). Riêng trên `wave`, gỡ `z-index:1;isolation:isolate` khỏi `.wave-panel` trong [wave-css.ts](../src/card/themes/wave-css.ts) để sóng vẫn nổi trên nameplate nhưng hiệu ứng cánh hoa nằm trên cả sóng lẫn nameplate mà không đè chữ/DEV tag/Spotify.
+  - **Mở nameplate `<video>` & cosmetic động trên `member` / Live:** Gỡ `options={{ ...options, animated: false }}` khỏi `<BannerFill>` trong [member.tsx](../src/card/themes/member.tsx) và cho `staticIdentity()` trong [theme-kit.tsx](../src/card/parts/theme-kit.tsx) trả nguyên `props` khi `target === "live"` (SVG vẫn giữ ảnh tĩnh nhỏ gọn).
+  - **Phát lại hiệu ứng mỗi lần load trang:**
+    - **Live (`/live/[id]` & Studio):** [ProfileEffectPlayer.tsx](../src/live/ProfileEffectPlayer.tsx) gắn `?r=<run>-<cycle>` vào URL Discord CDN mỗi lần mount/loop để trình duyệt chạy lại APNG `num_plays=1` từ frame 0 thay vì đứng ở frame cuối trong cache.
+    - **SVG (`/api/[id]`):** [profile-look.tsx](../src/card/parts/profile-look.tsx) gắn class `pf-enter` (cùng `@keyframes pf-fx-enter` trong `prefers-reduced-motion: no-preference`) chạy lại mượt mỗi lần mở/refresh trang cùng layer APNG lặp dưới trần 1 MB.
+  - **Tài liệu & kiểm tra:** Cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [THEME-CONTRACT.md](THEME-CONTRACT.md), [tests/profile-look.test.tsx](../tests/profile-look.test.tsx), [tests/live.test.tsx](../tests/live.test.tsx); tái tạo 144 SVG trong `public/examples/`. Chạy `eslint` exit `0`, `tsc --noEmit` exit `0`, `python scripts/check-doc-links.py` (`0 errors`), `vitest run --maxWorkers=1` (**45/45 files, 2594/2594 tests pass**), `next build` exit `0`. · (chưa commit/push).
 
 - 2026-12-06 · Antigravity · **Kiểm tra & sửa đồng bộ toàn bộ 16 theme × 35 option giữa Web (`/live` & Studio) và SVG (`/api/[id]`):**
   - **Sóng sau trên `wave` (`waveBackColor`):** [wave.tsx](../src/card/themes/wave.tsx) trước đó gán cứng `#075572` (xanh dương-lục) cho Spotify `#1db954` và trộn navy `#07111f` cho màu khác, gây 2 màu lệch tông. Đã thay bằng `waveBackColor()` trong [wave-color.ts](../src/card/parts/wave-color.ts) tính mã hex `#rrggbb` tối hơn theo đúng tông màu chính (`#1db954` → `#127334`, `#8b6dd8` → `#564486`), và nâng sáng nhẹ cho nền quá tối (`#111827` → `#3c424e`), đồng bộ 100% giữa Web/Live, SVG và GitHub Camo. *(Lưu ý: `discord-pulse-lian.vercel.app` hiện vẫn chạy bản `6419156` cho tới khi push.)*

@@ -17,6 +17,12 @@ describe("live card", () => {
     const html = renderToString(<LiveCard id={DEMO_ID} options={parseCardOptions({ animated: "false" })} snapshot={snapshot} initialNow={FIXED_NOW} />);
     expect(html).not.toContain("<video"); expect(html).toContain("static.png");
   });
+  it("renders animated nameplate video and animated identity cosmetics in live member cards", () => {
+    const animated = renderToString(<LiveCard id={DEMO_ID} options={parseCardOptions({ theme: "member" })} snapshot={snapshot} initialNow={FIXED_NOW} />);
+    expect(animated).toContain("<video"); expect(animated).toContain("asset.webm");
+    const still = renderToString(<LiveCard id={DEMO_ID} options={parseCardOptions({ theme: "member", animated: "false" })} snapshot={snapshot} initialNow={FIXED_NOW} />);
+    expect(still).not.toContain("<video"); expect(still).toContain("static.png");
+  });
   it("normalizes the supplied timestamp for clocks with no implicit render-time clock", () => {
     const now = vi.spyOn(Date, "now").mockImplementation(() => { throw new Error("Clock must be explicit"); });
     try {

@@ -121,4 +121,5 @@ const chatCss = themeCss("dgp-chat") + `
 .dgp-chat .chat-reactions{margin-top:${GAP}px;height:${REACTIONS}px}.dgp-chat .platforms{height:${REACTIONS}px;gap:6px}.dgp-chat .platforms>span{height:24px;padding:0 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink);font-size:11px;font-weight:600}.dgp-chat .platforms svg{width:13px;height:13px;color:var(--role)}.dgp-chat.narrow .platforms>span>span{display:none}.dgp-chat.narrow .chat-message{gap:10px;padding-left:12px;padding-right:12px}
 ${reducedMotion([".dgp-chat .name-effect"])}
 .dgp-chat:has(>.pf-banner) .chat-head,.dgp-chat:has(>.pf-banner) .chat-body,.dgp-chat:has(>.pf-banner) .chat-bio{color:#fff;--muted:#fff;text-shadow:0 1px 3px #18102f}.dgp-chat:has(>.pf-banner) .chat-head{--role:#fff}.dgp-chat:has(>.pf-banner) .guild-tag{background:#18102fcc;border-color:#ffffff2e;color:#fff;text-shadow:none}
+.dgp-chat .chat-bar>*,.dgp-chat .chat-message>.avatar-wrap,.dgp-chat .chat-system,.dgp-chat .chat-content{position:relative;z-index:2}
 `;

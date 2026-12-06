@@ -89,4 +89,5 @@ const polaroidCss = themeCss("dgp-polaroid") + `
 .dgp-polaroid .polaroid-tag{font-weight:700;color:var(--ink)}
 ${reducedMotion([".dgp-polaroid .name-effect"])}
 .dgp-polaroid:has(.pf-banner) .polaroid-leak{display:none}
+.dgp-polaroid .polaroid-photo .pf-effect{z-index:2}
 `;

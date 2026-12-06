@@ -25,6 +25,7 @@ export function smallAsset(url: string, size: number): string {
 }
 
 export function staticIdentity(props: CardProps): CardProps {
+  if (props.target === "live") return props;
   const user = props.data.user;
   return { ...props, options: { ...props.options, animated: false }, data: { ...props.data, user: { ...user, avatar: { static: smallAsset(user.avatar.static, 64) }, decoration: user.decoration ? { ...user.decoration, source: { static: smallAsset(user.decoration.source.static, 96) } } : null } } };
 }

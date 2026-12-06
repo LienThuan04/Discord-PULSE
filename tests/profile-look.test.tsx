@@ -51,9 +51,11 @@ describe("profile effects, badges and About Me", () => {
     expect(effectPlan(data, opts, "live")?.layers).toHaveLength(2);
     expect(effectPlan(data, { ...opts, animated: false }, "live")?.layers).toEqual([]);
     const render = (options = opts) => renderToStaticMarkup(<ProfileEffect data={data} options={options} assets={directAssets} target="svg" width={420} />);
+    expect(render()).toContain("pf-enter");
     expect(render()).toContain(data.profile.effect!.staticUrl!);
     expect(render()).toContain(loopUrl);
     expect(render()).not.toContain(introUrl);
+    expect(render({ ...opts, animated: false })).not.toContain("pf-enter");
     expect(render({ ...opts, animated: false })).toContain(data.profile.effect!.staticUrl!);
     expect(render({ ...opts, animated: false })).not.toContain(data.profile.effect!.animatedUrl!);
     expect(render({ ...opts, hide_effect: true })).toBe("");

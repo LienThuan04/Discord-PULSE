@@ -125,11 +125,12 @@ const neonCss = themeCss("dgp-neon") + `
 .dgp-neon .neon-timer{margin-top:6px;font-size:10px;line-height:16px;color:var(--muted);font-variant-numeric:tabular-nums}.dgp-neon .neon-timer.progress{padding-top:2px}.dgp-neon .neon-timer .time-labels{margin-top:4px}
 .dgp-neon .progress-track{height:3px;background:var(--line)}.dgp-neon .progress-fill{height:3px;background:var(--glow);box-shadow:0 0 8px var(--glow)}
 .dgp-neon .neon-idle{height:${IDLE}px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1.5px dashed var(--line);border-radius:min(var(--radius),14px);color:var(--muted);font-size:13px}.dgp-neon .neon-idle>span:first-child{color:var(--cyan);font-size:22px;text-shadow:0 0 12px var(--cyan)}
-.dgp-neon .neon-footer{position:absolute;left:${PAD}px;right:${PAD}px;bottom:0;height:${FOOTER}px;display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 calc(8px * var(--glow-strength)) var(--cyan)}.dgp-neon .neon-footer-mid{color:var(--pink);text-shadow:0 0 calc(8px * var(--glow-strength)) var(--pink)}
+.dgp-neon .neon-footer{position:absolute;z-index:2;left:${PAD}px;right:${PAD}px;bottom:0;height:${FOOTER}px;display:flex;align-items:center;justify-content:space-between;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 calc(8px * var(--glow-strength)) var(--cyan)}.dgp-neon .neon-footer-mid{color:var(--pink);text-shadow:0 0 calc(8px * var(--glow-strength)) var(--pink)}
 .dgp-neon .neon-error-mark{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:2px solid #ff4d6d;color:#ff4d6d;font-size:38px;font-weight:900;box-shadow:0 0 18px #ff4d6d}.dgp-neon .neon-error{margin:0;height:112px;font-size:13px;line-height:20px;color:var(--muted);overflow:hidden}
 @keyframes dgp-neon-floor{to{background-position:0 18px}}
 @keyframes dgp-neon-hum{to{opacity:.7}}
 @keyframes dgp-neon-flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 ${reducedMotion([".dgp-neon .neon-floor", ".dgp-neon .neon-ring", ".dgp-neon .name-line", ".dgp-neon .name-effect"])}
 .dgp-neon:has(>.pf-banner)>.neon-haze{display:none}.dgp-neon:has(>.pf-banner) .neon-id{--muted:#fff;text-shadow:0 1px 3px #18102f}
+.dgp-neon .neon-header,.dgp-neon .neon-rule,.dgp-neon .neon-sections,.dgp-neon .neon-error{position:relative;z-index:2}
 `;

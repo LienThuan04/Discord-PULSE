@@ -108,4 +108,5 @@ const voiceCss = themeCss("dgp-voice") + `
 @keyframes dgp-voice-speak{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
 ${reducedMotion([".dgp-voice .voice-ripple", ".dgp-voice .name-effect"])}
 .dgp-voice:has(>.pf-banner)>.voice-shade{display:none}
+.dgp-voice .voice-channel,.dgp-voice .voice-live,.dgp-voice .voice-platforms,.dgp-voice .voice-center,.dgp-voice .voice-bio,.dgp-voice .voice-bottom{z-index:2}
 `;

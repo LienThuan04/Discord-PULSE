@@ -136,4 +136,5 @@ const terminalCss = themeCss("dgp-terminal") + `
 .dgp-terminal .term-cursor{display:inline-block;width:8px;height:15px;background:var(--prompt)}.dgp-terminal.motion .term-cursor{animation:dgp-terminal-blink 1.1s steps(1,end) infinite}
 @keyframes dgp-terminal-blink{50%{opacity:0}}
 ${reducedMotion([".dgp-terminal .term-cursor"])}
+.dgp-terminal .term-title>*,.dgp-terminal .term-body{position:relative;z-index:2}
 `;

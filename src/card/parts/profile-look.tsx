@@ -221,7 +221,7 @@ export function ProfileEffect({ data, options, assets, target, width, className 
     return [{ key: `${index}-${layer.url}`, src, style: { left: layer.x * scale, top: layer.y * scale, width: layer.width * scale, height: layer.height * scale } }];
   });
   if (!hasStill && !renderedLayers.length) return null;
-  return <div className={`pf-effect ${placement} ${className}`} role="img" aria-label={title}>
+  return <div className={`pf-effect${options.animated ? " pf-enter" : ""} ${placement} ${className}`} role="img" aria-label={title}>
     {hasStill && <img className="pf-fx-still" src={stillSrc!} alt="" />}
     {renderedLayers.map((layer) => <img key={layer.key} className="pf-fx-layer" src={layer.src} alt="" style={layer.style} />)}
   </div>;
@@ -230,8 +230,10 @@ export function ProfileEffect({ data, options, assets, target, width, className 
 /** Shared CSS for banner fills and effect overlays. Append it to a theme's stylesheet. */
 export const profileLookCss = `
 .pf-banner{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-size:cover}.pf-banner>img,.pf-banner>video{display:block;width:100%;height:100%;object-fit:cover}
-.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:4;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing.pf-ready>.pf-fx-still{display:none}
+.pf-effect{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:1;border-radius:inherit;}.pf-effect img{position:absolute;display:block;max-width:none;object-fit:fill}.pf-effect .pf-fx-still{left:0;top:0;width:100%;height:auto;min-width:100%}.pf-effect .pf-player{position:absolute;inset:0}.pf-effect .pf-playing.pf-ready>.pf-fx-still{display:none}
 .pf-effect.pf-underlay{z-index:-1}
+@media (prefers-reduced-motion:no-preference){.pf-effect.pf-enter .pf-fx-still,.pf-effect.pf-enter .pf-fx-layer{animation:pf-fx-enter .85s cubic-bezier(.22,1,.36,1) both}}
+@keyframes pf-fx-enter{from{opacity:0;transform:translateY(-8px) scale(1.03)}to{opacity:1;transform:translateY(0) scale(1)}}
 `;
 
 // ---------------------------------------------------------------------------

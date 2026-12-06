@@ -126,8 +126,9 @@ const retroCss = themeCss("dgp-retro") + `
 .dgp-retro .retro-energy{position:relative;flex:none;height:10px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 18%,transparent) 0 6px,transparent 6px 8px)}
 .dgp-retro .retro-energy-fill{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 8px)}
 .dgp-retro .retro-idle-text{margin-top:8px;font-size:13px;line-height:20px;color:var(--ink)}
-.dgp-retro .retro-footer{position:absolute;left:14px;right:14px;bottom:0;height:${FOOTER}px;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:var(--muted)}.dgp-retro .retro-start{color:var(--hud)}.dgp-retro.motion .retro-start{animation:dgp-retro-blink 1.8s steps(1,end) infinite}
+.dgp-retro .retro-footer{position:absolute;z-index:2;left:14px;right:14px;bottom:0;height:${FOOTER}px;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:var(--muted)}.dgp-retro .retro-start{color:var(--hud)}.dgp-retro.motion .retro-start{animation:dgp-retro-blink 1.8s steps(1,end) infinite}
 .dgp-retro .retro-error .retro-user{font-size:11px;line-height:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.dgp-retro .retro-skull{flex:none;display:grid;place-items:center;width:80px;height:80px;margin:0 4px;background:#ff4d6d;color:#fff;font-size:40px}.dgp-retro .retro-continue{height:${STAGE}px}
 @keyframes dgp-retro-blink{50%{opacity:0}}@keyframes dgp-retro-roll{to{background-position:0 30px}}
 ${reducedMotion([".dgp-retro .retro-p1", ".dgp-retro .retro-next", ".dgp-retro .retro-start", ".dgp-retro:after"])}
+.dgp-retro .retro-hud,.dgp-retro .retro-hero,.dgp-retro .retro-bio,.dgp-retro .retro-dialog,.dgp-retro .retro-stage{position:relative;z-index:2}
 `;

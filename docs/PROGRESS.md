@@ -1,6 +1,6 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-04 bởi Gemini. Kiểm tra toàn diện 16 theme × từng tùy chỉnh (options & style controls), sửa các lỗi không ăn tùy chỉnh (`idle_text`, `banner_source=nameplate`, `accent`, `bg`), tái tạo `public/examples/` và xác minh 2575/2575 tests.
+Cập nhật: 2026-12-06 bởi Antigravity. Đã pull `34056fb`, chẩn đoán và sửa lỗi CI do phiên AI Studio trước gây ra (`package.json` mất `packageManager` làm `pnpm/action-setup@v6` fail cả 3 job, và khôi phục `.env.example`), xác minh toàn bộ CI local pass (`lint`, `typecheck`, **2575/2575** Vitest, `check-doc-links.py`, `next build`), cập nhật `README.md`, `wiki/Home.md` và `PROGRESS.md`.
 
 ## Đang làm
 
@@ -8,10 +8,15 @@ Cập nhật: 2026-12-04 bởi Gemini. Kiểm tra toàn diện 16 theme × từn
 
 ## Bước tiếp theo
 
-Wait for user feedback. Future commits/pushes require a new user request.
+Chờ người dùng quyết định commit/push bản sửa CI + docs (và xem xét xóa `public/assets/aistudio/` nếu không dùng tới).
 
 ## Nhật ký
 
+- 2026-12-06 · Antigravity · **Sửa lỗi CI sau commit `34056fb` (Google AI Studio) & đồng bộ tài liệu:**
+  - **Nguyên nhân CI fail (GitHub Actions Run #32):** Commit `34056fb` đã minify `package.json` về 1 dòng (thoát chuỗi `\u0026\u0026`) và xóa mất trường `"packageManager": "pnpm@11.22.0"`, khiến bước `pnpm/action-setup@v6` bị lỗi ngay đầu cả 3 job (`quality`, `build`, `audit`). Ngoài ra commit `34056fb` cũng xóa toàn bộ chú thích và giá trị mặc định trong `.env.example`, và để lại 2 file nháp không được tham chiếu trong `public/assets/aistudio/` (`Paste_December_04__2026_-_7_18PM_3517a505`, `image_5a62a3e4.png`).
+  - **Đã sửa:** Khôi phục [package.json](../package.json) chuẩn format 2-space với `"packageManager": "pnpm@11.22.0"` (giữ nguyên các bản dependency vừa bump: `vitest@5.1.2`, `@types/node@26.6.11`, `@opennextjs/cloudflare@^1.20.19`, `wrangler@^4.169.0`, `@types/react@19.3.3`) và khôi phục [.env.example](../.env.example) từ `ead61a3`. Giữ nguyên `public/assets/aistudio/` chờ người dùng xác nhận xóa.
+  - **Tài liệu:** Cập nhật [README.md](../README.md) và [wiki/Home.md](../wiki/Home.md) theo các thay đổi trong `34056fb` (ô User ID trống mặc định, `idle_text` trên `member`/`compact`/`badge`, `banner_source=nameplate` nhuộm `--accent`, `wave_color=auto` ưu tiên `accent`, và `allowedDevOrigins` trong `next.config.ts`).
+  - **Kiểm tra local:** `pnpm install --frozen-lockfile` (`733` lockfile entries), secret/`.env` guard exit `0`, `eslint` exit `0`, `tsc --noEmit` exit `0`, `tsx scripts/generate-examples.ts` (`144` examples, sửa chênh lệch CRLF checkout trên Windows), `vitest run --maxWorkers=1` (**45/45 files, 2575/2575 tests pass**), `python scripts/check-doc-links.py` (**0 errors**), `next build` exit `0`. · (chưa commit/push).
 - 2026-12-04 · Gemini · Kiểm tra toàn diện 16 theme × từng option tùy chỉnh và sửa lỗi (`src/card/parts/theme-kit.tsx`, `src/card/themes/{member,compact,activity,glass,badge,nitro,terminal,retro}.tsx`, `tests/themes.test.tsx`, `public/examples/`):
   - `currentPresence()` (`src/card/parts/theme-kit.tsx`): cho phép `idle_text` tùy chỉnh của người dùng hiển thị trên `member`, `compact` và `badge` ngay cả khi `hide_status=false` (trước đó chỉ hiện `Online`/`Idle`/`Do not disturb` trừ khi bật `hide_status`).
   - `banner_source="nameplate"` trên `compact`, `activity`, `badge`, `terminal`, `retro`: mở phạm vi `accentScope` khi chọn `Nameplate` để lấy màu palette từ nameplate nhuộm vào `--accent` (trước đó luôn trả về `ACCENT` mặc định).

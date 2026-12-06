@@ -28,14 +28,14 @@
 ## Card Studio
 
 1. Enable Discord's **Settings → Advanced → Developer Mode**, then right-click your profile and **Copy User ID**. Use the 17–20 digit number, rather than your username or server ID.
-2. Enter it in [Card Studio](https://discord-pulse-lian.vercel.app) and choose **Load presence**. The default demo ID is `983724520789655613`.
+2. Enter it in [Card Studio](https://discord-pulse-lian.vercel.app) and choose **Load presence**. The User ID input starts blank with a placeholder so you can type immediately without clearing a prefilled ID; leaving it blank previews the default demo ID `983724520789655613`.
 3. Pick a theme and dark or light appearance. Studio shows only the controls declared by that theme.
 4. Adjust colors, width, radius, animation and visible sections. Text fields apply on blur or Enter. Switch between the live preview and the SVG snapshot to check the actual image output.
 5. Copy **Markdown**, **HTML**, **Picture**, **Live iframe** or **SVG URL**. Markdown links the image to your Discord profile; Picture chooses dark/light images using `prefers-color-scheme`. Live iframe includes a resize listener for your website.
 
 On wide screens the preview (**Your card, your way.**) and **Take it with you** stay in view while you scroll the controls, and stop level with **Style it your way**. Below 800px they stack and scroll normally. The theme grid ends with a **Coming soon** tile for ideas.
 
-Studio keeps shareable settings in its URL. `/?id=983724520789655613&theme=member` opens a preconfigured editor. The Studio-only `id` query is a 17–20 digit string; missing or invalid values use the demo ID. API/live routes put the ID in the path instead. **Reset** restores the demo ID and default options. If clipboard access fails, Studio selects the code for manual copying.
+Studio keeps shareable settings in its URL. `/?id=983724520789655613&theme=member` opens a preconfigured editor. The Studio-only `id` query is a 17–20 digit string; missing or invalid values use the demo ID. API/live routes put the ID in the path instead. **Reset** clears the User ID input, previews the demo ID, and restores default options. If clipboard access fails, Studio selects the code for manual copying.
 
 [↑ Back to contents](#contents)
 
@@ -134,7 +134,7 @@ Colors accept 3, 6 or 8 hex digits, with an optional `#`; use bare hex in URLs, 
 | `width` | Number, 300–600px; banner 600–1000px | `420`; banner `800` | Card body width before responsive scaling; member/mobile/polaroid apply their own clamps; badge sizes itself |
 | `animated` | `true`, `false` | `true` | Supported motion/assets; SVG nameplates and profile effects use still art; polaroid is always static |
 | `max_activities` | Number, 1–4 | `2` | Non-Spotify activity count on layouts with multiple sections; Spotify is separate |
-| `idle_text` | Trimmed nonempty text, at most 120 characters | `Enjoying a quiet moment` | Idle message |
+| `idle_text` | Trimmed nonempty text, at most 120 characters | `Enjoying a quiet moment` | Custom idle message; explicit overrides also display on `member`, `compact` and `badge` when `hide_status=false` |
 | `name_gradient` | 2–8 hex colors separated by `-` | `[]` (no custom gradient) | Custom name gradient; native Discord colors win unless forced |
 | `force_gradient` | `true`, `false` | `false` | Let a valid custom gradient override native name colors |
 | `show_banner` | `true`, `false` | `true` | Enable the KV banner override when `hide_kv=false`; other banner tiers still apply |
@@ -157,11 +157,11 @@ Colors accept 3, 6 or 8 hex digits, with an optional `#`; use bare hex in URLs, 
 | `eq_style` | `bars`, `wave`, `pulse`, `dots`, `line`, `blocks`, `mirror`, `circle`, `spectrum`, `none` | `bars` | Equalizer beside Spotify or Listening titles |
 | `font` | `default`, `rounded`, `mono`, `serif`, `condensed`, `display` | `default` | System font stack; explicit choices override native name fonts |
 | `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | `subtle` | Card border |
-| `banner_source` | `auto`, `profile`, `nameplate`, `accent`, `none` | `auto` | Banner family; `auto` tries KV → profile image → Nitro colors → banner color → nameplate → accent (member prefers nameplate) |
+| `banner_source` | `auto`, `profile`, `nameplate`, `accent`, `none` | `auto` | Banner family; `auto` tries KV → profile image → Nitro colors → banner color → nameplate → accent (member/wave prefer nameplate; `nameplate` also tints `--accent` on `compact`, `activity`, `badge`, `terminal` and `retro`) |
 | `hide_effect` | `true`, `false` | `false` | Hide the Discord profile effect, independently of the `effect` style |
 | `hide_frame` | `true`, `false` | `false` | Hide the collectible frame; otherwise its overflow grows the output canvas |
 | `tz` | Named IANA time zone, e.g. `Asia/Ho_Chi_Minh` | `UTC` | Chat/mobile clock and polaroid date; invalid zones and numeric offsets fall back to UTC; Studio initially uses the browser zone |
-| `wave_color` | `auto` or an opaque RGB hex color | `auto` | Wave theme's liquid panel. `auto` matches the running app: Spotify green, a known app's brand color, else a blurred, saturated wash of the activity art; idle uses the profile banner color, then the accent. Text is white like the original card and switches to black on light colors |
+| `wave_color` | `auto` or an opaque RGB hex color | `auto` | Wave theme's liquid panel. `auto` follows a custom `accent` when set, else matches the running app: Spotify green, a known app's brand color, or a blurred saturated wash of the activity art; idle uses profile banner color, then accent. Text is white like the original card and switches to black on light colors |
 | `ignore_app_id` | Up to 10 comma-separated application IDs (snowflakes) | empty | Drop activities from these applications before any theme renders them |
 
 #### Old card URLs
@@ -420,7 +420,7 @@ pnpm.cmd install --frozen-lockfile
 pnpm.cmd dev
 ```
 
-Open localhost on port 3000. Public Lanyard works without secrets. The project uses Next.js App Router, React, strict TypeScript, Zod, CSS Modules, ESLint and Vitest. The [project map](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/PROJECT.md) describes the layout.
+Open localhost on port 3000. Public Lanyard works without secrets. When running `next dev` behind a reverse proxy or cloud preview iframe (such as `*.run.app`), [`next.config.ts`](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/next.config.ts) preconfigures `allowedDevOrigins` (`**.run.app`, `**.google.com`, `**.usercontent.goog`, plus comma-separated hosts from `NG_ALLOWED_HOSTS`) so Next.js 16 dev chunks and HMR stay interactive. The project uses Next.js App Router, React, strict TypeScript, Zod, CSS Modules, ESLint and Vitest. The [project map](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/PROJECT.md) describes the layout.
 
 | Command | Purpose |
 |---|---|

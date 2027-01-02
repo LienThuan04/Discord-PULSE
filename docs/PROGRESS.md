@@ -1,16 +1,21 @@
 # PROGRESS — Discord-PULSE
 
-Cập nhật: 2026-12-06 bởi Antigravity. Đã gỡ CSS giả `pf-enter` trên SVG và thay bằng phát lại **đúng hiệu ứng gốc đa lớp của từng người dùng từ Discord** (`effectPlan` giữ cả intro + loop, `effectLayerFallbacks()` hạ bậc APNG gốc → WebP động 1/2 → 1/3 → `still`, `svgLayerTiming()` điều phối `start`/`duration`/`loopDelay` bằng CSS thuần + `pf-svg-anim`, nâng trần `profile-effect` lên `1536 KiB` và tổng budget decoded lên `2200 KiB`), đồng bộ với Web `/live/[id]` (`?r=<run>-<cycle>`); giữ phân tầng `.pf-effect` tại `z-index: 1` dưới chữ/DEV tag (`z-index: 2`) trên 12 theme chính và `<video>` nameplate trên `member`/Live; tái tạo 144 SVG mẫu, cập nhật docs/wiki và chạy verification đầy đủ.
+Cập nhật: 2027-01-02 bởi Antigravity. Đồng bộ URL repo sang `https://github.com/LienThuan04/Discord-PULSE` across code & docs và cập nhật bộ icon chính thức sang logo **Signal Crest** (`#5865F2` + `#23A55A`) trong `public/brand/icon.svg`, `src/app/icon.svg`, `CardStudio.tsx`, `README.md`, `wiki/Home.md` và `docs/PROJECT.md`.
 
 ## Đang làm
 
-(trống)
+- Không có việc dang dở; mọi thay đổi logo **Signal Crest**, URL đồng bộ, tài liệu và wiki đã hoàn tất và kiểm tra đạt chuẩn.
 
 ## Bước tiếp theo
 
-Chờ người dùng quyết định commit/push cho `Discord-PULSE` và `LienThuan04`.
+Sẵn sàng cho các đợt phát triển theme/tính năng tiếp theo hoặc tạo release mới khi cần.
 
 ## Nhật ký
+
+- 2027-01-02 · Antigravity · **Đồng bộ URL repo `Discord-PULSE` & cập nhật logo mới Signal Crest:**
+  - Cập nhật [public/brand/icon.svg](../public/brand/icon.svg) và [src/app/icon.svg](../src/app/icon.svg) trùng khớp byte-by-byte (`512×512`), cập nhật chú thích `Mark` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx) cùng mục `## Icon` & `alt` trong [README.md](../README.md), [wiki/Home.md](../wiki/Home.md) và [docs/PROJECT.md](PROJECT.md). Xuất đủ delivery kit (`logo-kits/discord-pulse/` trong artifact ngoài repo).
+  - Đồng bộ `REPO`, `BOT_USER_AGENT`, `repository.url`, `REPO_URL` và các liên kết README/wiki/AGENTS từ `Discord-Github-Profile` sang `Discord-PULSE`.
+  - Kiểm tra: `svg_audit.py` **99/100**, `pnpm.cmd lint` exit `0`, `pnpm.cmd typecheck` exit `0`, `python scripts/check-doc-links.py` (`102` local paths/anchors, `0 errors`), `vitest run --maxWorkers=1` (**45/45 files, 2595/2595 tests pass**). · (đã commit và đồng bộ wiki).
 
 - 2026-12-06 · Antigravity · **Thay CSS giả `pf-enter` bằng phát lại native đa lớp Discord Profile Effect cho SVG (khớp với Web `/live/[id]`):**
   - **Nhúng mọi layer gốc của từng user trong SVG ([profile-look.tsx](../src/card/parts/profile-look.tsx)):** `effectPlan()` giữ toàn bộ `svgLayers` theo `zIndex, start` (cả intro `loop: false` lẫn layer lặp); thêm `effectLayerFallbacks()` tạo chuỗi `[animated=true&format=webp (1/2 res), animated=true&format=webp (1/3 res), still]` để APNG gốc quá nặng tự hạ bậc sang WebP động của Discord CDN trước khi lùi về `still`.

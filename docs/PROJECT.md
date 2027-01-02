@@ -54,7 +54,7 @@ Profile extras được hiển thị qua `src/card/parts/profile-look.tsx`: bann
 
 ## Query params
 
-Icon ứng dụng là `public/brand/icon.svg`, đồng thời là favicon `src/app/icon.svg` (hai file phải giống hệt nhau) và logo `Mark` trong Studio. Đây là artwork gốc lấy cảm hứng từ avatar của chủ repo: ngọn lửa vũ trụ, vòng cổ có ba mũi nhọn, sao bốn cánh và chấm presence xanh. Icon không mô phỏng logo Discord. Script sinh icon nằm ngoài repo; muốn sửa thì chỉnh trực tiếp SVG.
+Icon ứng dụng là `public/brand/icon.svg`, đồng thời là favicon `src/app/icon.svg` (hai file phải giống hệt nhau) và logo `Mark` trong Studio. Đây là artwork vector gốc (Signal Crest): khối bo góc màu chàm (`#5865F2`) khắc rỗng đường xung nhịp 60 độ và chấm trạng thái xanh ngọc (`#23A55A`) lồng ở góc dưới phải.
 
 Card Studio có ô **Coming soon** và link góp ý ở footer, cả hai trỏ tới `FEEDBACK_URL` (server-side, mặc định là GitHub của chủ repo; `.env` local đặt `https://lianharman.netlify.app`).
 

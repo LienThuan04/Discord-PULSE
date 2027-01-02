@@ -21,7 +21,7 @@ import { SHAPE_PATHS } from "@/card/styles/avatar";
 import styles from "./CardStudio.module.css";
 import { OWNER_PROFILE_URL } from "@/lib/feedback";
 
-const REPO = "https://github.com/LienThuan04/Discord-Github-Profile";
+const REPO = "https://github.com/LienThuan04/Discord-PULSE";
 const formats = ["markdown", "html", "picture", "iframe", "url"] as const;
 type Format = typeof formats[number];
 const formatLabels: Record<Format, string> = { markdown: "Markdown", html: "HTML", picture: "Picture", iframe: "Live iframe", url: "SVG URL" };
@@ -35,7 +35,7 @@ const styleHints: Partial<Record<StyleParam, string>> = {
   effect: "Motion pauses for visitors who prefer reduced motion.",
 };
 
-/** The app icon (public/brand/icon.svg): an original cosmic-flame mark inspired by the owner's avatar. */
+/** The app icon (public/brand/icon.svg): an indigo signal crest with a negative-space pulse waveform and emerald live beacon. */
 function Mark({ small = false }: { small?: boolean }) {
   return <Image className={styles.mark} src="/brand/icon.svg" width={small ? 22 : 38} height={small ? 22 : 38} alt="" aria-hidden="true" unoptimized priority={!small} />;
 }

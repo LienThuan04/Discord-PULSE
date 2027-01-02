@@ -24,7 +24,7 @@ DOCUMENTS = (ROOT / "README.md", ROOT / "wiki/Home.md")
 PLACEHOLDER_HOST = "your-deployment.vercel.app"
 # The repository may be private, so links to its own files and Wiki tab are resolved against this checkout
 # instead of being fetched: `{REPO_URL}/blob|raw/main/<path>` -> `<path>`, `{REPO_URL}/wiki#x` -> `wiki/Home.md#x`.
-REPO_URL = "https://github.com/LienThuan04/Discord-Github-Profile"
+REPO_URL = "https://github.com/LienThuan04/Discord-PULSE"
 
 
 def repository_path(link):

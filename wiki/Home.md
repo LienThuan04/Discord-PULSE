@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/brand/icon.svg" width="96" alt="Discord-PULSE icon" /></p>
+<p align="center"><img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/brand/icon.svg" width="96" alt="Discord-PULSE icon: an indigo signal crest with a pulse wave and emerald live beacon" /></p>
 
 # Discord-PULSE Wiki
 
@@ -24,6 +24,7 @@
 12. [Troubleshooting](#troubleshooting)
 13. [Development](#development)
 14. [Feedback and ideas](#feedback-and-ideas)
+15. [Icon](#icon)
 
 ## Card Studio
 
@@ -64,7 +65,7 @@ All sixteen themes support dark and light modes. Sizes are CSS pixels before res
 
 ### Supported controls by theme
 
-All themes support `theme`, `mode`, `accent`, `bg`, `hide_status`, `hide_activity`, `hide_spotify`, `hide_custom_status`, `idle_text`, `banner_source`, `hide_effect`, `hide_badges` and `hide_frame`. Other section/identity controls depend on the layout. Studio only offers controls in that theme's [metadata](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/src/card/theme-registry.ts), and omits unsupported parameters from copied URLs. `profile`, `nitro` and `glass` support every option except `tz`; `tz` applies to `chat`, `mobile` and `polaroid`.
+All themes support `theme`, `mode`, `accent`, `bg`, `hide_status`, `hide_activity`, `hide_spotify`, `hide_custom_status`, `idle_text`, `banner_source`, `hide_effect`, `hide_badges` and `hide_frame`. Other section/identity controls depend on the layout. Studio only offers controls in that theme's [metadata](https://github.com/LienThuan04/Discord-PULSE/blob/main/src/card/theme-registry.ts), and omits unsupported parameters from copied URLs. `profile`, `nitro` and `glass` support every option except `tz`; `tz` applies to `chat`, `mobile` and `polaroid`.
 
 `member`, `compact` and `badge` use small static identity artwork; `activity` also uses a static avatar. Compact and activity omit avatar decorations. On member/compact, `animated` can still affect supported display-name effects. Badge's visible radius is capped at 16px. Polaroid is always static; mobile and retro keep their fixed silhouettes.
 
@@ -83,7 +84,7 @@ The eight axes use CSS, inline SVG and system fonts without extra image/font req
 | `wave` | All identity/section controls, `wave_color`, `ignore_app_id` and all style axes; defaults to `banner_source=nameplate` and `hide_platforms=true` |
 | `polaroid` | None; keeps its photograph presentation |
 
-See the [style gallery](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/public/examples/styles/index.html) for every value on a fixed base card, plus all `banner_source` choices and both values of `hide_effect` / `hide_frame`. All accepted values and defaults appear in [Options](#options). `effect` styles and the Discord profile effect controlled by `hide_effect` are independent.
+See the [style gallery](https://github.com/LienThuan04/Discord-PULSE/blob/main/public/examples/styles/index.html) for every value on a fixed base card, plus all `banner_source` choices and both values of `hide_effect` / `hide_frame`. All accepted values and defaults appear in [Options](#options). `effect` styles and the Discord profile effect controlled by `hide_effect` are independent.
 
 Full themes show custom status separately from activities. Playing (type 0), Streaming (1), Listening (2), Watching (3) and Competing (5) can include details, state, artwork, party size, timestamps and up to two button labels when Lanyard supplies them. Custom status (4) supports Unicode and custom emoji. Activity buttons are presentation only: Discord supplies labels without action URLs.
 
@@ -93,30 +94,30 @@ Member, compact and badge choose Spotify first, then the first visible activity,
 
 | Theme | Dark | Light |
 |---|---|---|
-| Profile | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-dark.svg" width="280" alt="Profile dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-light.svg" width="280" alt="Profile light" /> |
-| Nitro | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/nitro-dark.svg" width="280" alt="Nitro dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/nitro-light.svg" width="280" alt="Nitro light" /> |
-| Member | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/member-dark.svg" width="280" alt="Member dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/member-light.svg" width="280" alt="Member light" /> |
-| Compact | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/compact-dark.svg" width="280" alt="Compact dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/compact-light.svg" width="280" alt="Compact light" /> |
-| Activity | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/activity-dark.svg" width="280" alt="Activity dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/activity-light.svg" width="280" alt="Activity light" /> |
-| Glass | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/glass-dark.svg" width="280" alt="Glass dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/glass-light.svg" width="280" alt="Glass light" /> |
-| Badge | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/badge-dark.svg" width="256" alt="Badge dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/badge-light.svg" width="256" alt="Badge light" /> |
-| Chat | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/chat-dark.svg" width="280" alt="Chat dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/chat-light.svg" width="280" alt="Chat light" /> |
-| Banner | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/banner-dark.svg" width="280" alt="Banner dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/banner-light.svg" width="280" alt="Banner light" /> |
-| Terminal | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/terminal-dark.svg" width="280" alt="Terminal dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/terminal-light.svg" width="280" alt="Terminal light" /> |
-| Neon | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/neon-dark.svg" width="280" alt="Neon dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/neon-light.svg" width="280" alt="Neon light" /> |
-| Retro | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/retro-dark.svg" width="280" alt="Retro dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/retro-light.svg" width="280" alt="Retro light" /> |
-| Polaroid | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/polaroid-dark.svg" width="280" alt="Polaroid dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/polaroid-light.svg" width="280" alt="Polaroid light" /> |
-| Mobile | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/mobile-dark.svg" width="280" alt="Mobile dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/mobile-light.svg" width="280" alt="Mobile light" /> |
-| Voice | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/voice-dark.svg" width="280" alt="Voice dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/voice-light.svg" width="280" alt="Voice light" /> |
-| Wave | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/wave-dark.svg" width="280" alt="Wave dark" /> | <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/wave-light.svg" width="280" alt="Wave light" /> |
+| Profile | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/profile-dark.svg" width="280" alt="Profile dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/profile-light.svg" width="280" alt="Profile light" /> |
+| Nitro | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/nitro-dark.svg" width="280" alt="Nitro dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/nitro-light.svg" width="280" alt="Nitro light" /> |
+| Member | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/member-dark.svg" width="280" alt="Member dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/member-light.svg" width="280" alt="Member light" /> |
+| Compact | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/compact-dark.svg" width="280" alt="Compact dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/compact-light.svg" width="280" alt="Compact light" /> |
+| Activity | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/activity-dark.svg" width="280" alt="Activity dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/activity-light.svg" width="280" alt="Activity light" /> |
+| Glass | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/glass-dark.svg" width="280" alt="Glass dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/glass-light.svg" width="280" alt="Glass light" /> |
+| Badge | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/badge-dark.svg" width="256" alt="Badge dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/badge-light.svg" width="256" alt="Badge light" /> |
+| Chat | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/chat-dark.svg" width="280" alt="Chat dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/chat-light.svg" width="280" alt="Chat light" /> |
+| Banner | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/banner-dark.svg" width="280" alt="Banner dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/banner-light.svg" width="280" alt="Banner light" /> |
+| Terminal | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/terminal-dark.svg" width="280" alt="Terminal dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/terminal-light.svg" width="280" alt="Terminal light" /> |
+| Neon | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/neon-dark.svg" width="280" alt="Neon dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/neon-light.svg" width="280" alt="Neon light" /> |
+| Retro | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/retro-dark.svg" width="280" alt="Retro dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/retro-light.svg" width="280" alt="Retro light" /> |
+| Polaroid | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/polaroid-dark.svg" width="280" alt="Polaroid dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/polaroid-light.svg" width="280" alt="Polaroid light" /> |
+| Mobile | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/mobile-dark.svg" width="280" alt="Mobile dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/mobile-light.svg" width="280" alt="Mobile light" /> |
+| Voice | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/voice-dark.svg" width="280" alt="Voice dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/voice-light.svg" width="280" alt="Voice light" /> |
+| Wave | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/wave-dark.svg" width="280" alt="Wave dark" /> | <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/wave-light.svg" width="280" alt="Wave light" /> |
 
-The [complete fixture gallery](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/public/examples/index.html) also includes every theme × dark/light with profile extras (frame, effect and banner color). Preview text is synthetic; no real bio is bundled.
+The [complete fixture gallery](https://github.com/LienThuan04/Discord-PULSE/blob/main/public/examples/index.html) also includes every theme × dark/light with profile extras (frame, effect and banner color). Preview text is synthetic; no real bio is bundled.
 
 [↑ Back to contents](#contents)
 
 ## Options
 
-Use the same 37 snake_case query parameters on `/api/{id}` and `/live/{id}`. The authoritative parser is [src/lib/options.ts](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/src/lib/options.ts), with style values in [src/lib/style-options.ts](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/src/lib/style-options.ts); theme support comes from the [registry](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/src/card/theme-registry.ts) and each theme's metadata.
+Use the same 37 snake_case query parameters on `/api/{id}` and `/live/{id}`. The authoritative parser is [src/lib/options.ts](https://github.com/LienThuan04/Discord-PULSE/blob/main/src/lib/options.ts), with style values in [src/lib/style-options.ts](https://github.com/LienThuan04/Discord-PULSE/blob/main/src/lib/style-options.ts); theme support comes from the [registry](https://github.com/LienThuan04/Discord-PULSE/blob/main/src/card/theme-registry.ts) and each theme's metadata.
 
 Unknown keys are ignored. Repeated keys use the first value. Invalid fields fall back independently. Finite numeric values are rounded and clamped; empty, nonnumeric or nonfinite values use the default. Boolean URL values are exactly `true` or `false`.
 
@@ -192,9 +193,9 @@ https://discord-pulse-lian.vercel.app/api/983724520789655613?theme=profile&mode=
 
 All themes wear your collectible profile frame by default. `hide_frame=true` removes it. Frames grow the SVG/live canvas by their scaled overflow; `width` continues to mean card width. Failed frame layers disappear together without changing reserved dimensions. Banner art and effects render at full strength. Short/wide strip layouts (`banner`, `member`, `compact`, `badge`) place effects behind readable background washes (`pf-underlay`, `z-index: -1`); all 12 full/tall themes (including `wave` and `chat`) paint effects at the middle layer (`z-index: 1`) over backgrounds, banners, nameplates and wave surfaces while keeping display names, guild tags, badges, bio and activity panels on top (`z-index: 2`) so no text or tag is covered. Small themes use your profile color as their accent. All 13 card themes (except single-row `member`, `compact` and `badge`) display bio/About Me when provided and hide it with `hide_kv=true`.
 
-<img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-extras-dark.svg" width="280" alt="Profile with synthetic About Me, Discord banner and profile effect" /> <img src="https://github.com/LienThuan04/Discord-Github-Profile/raw/main/public/examples/profile-extras-light.svg" width="280" alt="Light profile with synthetic About Me and profile extras" />
+<img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/profile-extras-dark.svg" width="280" alt="Profile with synthetic About Me, Discord banner and profile effect" /> <img src="https://github.com/LienThuan04/Discord-PULSE/raw/main/public/examples/profile-extras-light.svg" width="280" alt="Light profile with synthetic About Me and profile extras" />
 
-Nitro theme colors tint the surface; a solid profile banner gets a subtle sheen. KV bio/pronouns override Discord About Me, with `hide_kv` hiding both. The optional profile provider and cache behavior are documented in [the theme contract](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/THEME-CONTRACT.md#profile-extras).
+Nitro theme colors tint the surface; a solid profile banner gets a subtle sheen. KV bio/pronouns override Discord About Me, with `hide_kv` hiding both. The optional profile provider and cache behavior are documented in [the theme contract](https://github.com/LienThuan04/Discord-PULSE/blob/main/docs/THEME-CONTRACT.md#profile-extras).
 
 Profile effects replay their native Discord animation on every page load: animated SVG snapshots inline every active layer (full APNG up to 1.5 MiB per layer, falling back through 1/2 and 1/3 resolution animated WebP before the still frame within the 2,200 KiB decoded asset budget; bundled example SVGs stay under 1 MB, and `animated=false` renders the still frame), hiding the still frame (`pf-svg-anim`) under `prefers-reduced-motion: no-preference` while pure-CSS keyframes drive each layer's native `start`, `duration` and `loopDelay` timing; live cards mount timed intro + loop APNG layers from frame 0 via cache-busted replay tokens (`?r=<run>-<cycle>`) and hold the still frame (`pf-ready`) until APNG layers load or under reduced motion. Use `hide_effect=true` to hide them. All 16 themes fetch profile data. Studio exposes a visible **Show on card** group of accessible switches for effect, frame, banner, an opt-in **Nameplate background** (off by default; sets `banner_source=nameplate` so the nameplate art replaces the profile banner), decoration, nameplate, guild tag, badges, status, platforms, custom status, activity, Spotify, timestamps and About/KV, filtered by theme support. Switching themes or IDs, re-enabling the effect, or pressing **Replay effect** restarts its intro cleanly from frame 0 (disabled when `animated=false` or in SVG preview; reduced motion stays static). Studio shows source/timezone controls only for supported themes, and fetches public normalized profile data from `/api/{id}/profile` once per user ID.
 
@@ -231,7 +232,7 @@ All other profile fields (banner color, Nitro colors, bio, pronouns, badges) com
 | `PROFILE_STORE` | Empty | `off` ignores the store variables |
 | `FEEDBACK_URL` | Empty → `https://github.com/LienThuan04` | Where Studio's **Coming soon** tile and footer **Suggest a theme or feature** link point; any http(s) URL, read at request time |
 
-See [.env.example](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/.env.example). Public Lanyard and the default mirror require no credentials. A Discord bot can be created in the [Developer Portal](https://discord.com/developers/applications); keep its token only in server environment settings.
+See [.env.example](https://github.com/LienThuan04/Discord-PULSE/blob/main/.env.example). Public Lanyard and the default mirror require no credentials. A Discord bot can be created in the [Developer Portal](https://discord.com/developers/applications); keep its token only in server environment settings.
 
 ### Privacy and visibility
 
@@ -329,7 +330,7 @@ For `banner`, use `/set` with key `banner` and a direct public HTTPS image URL a
 
 This app can use a compatible Lanyard instance. Running the upstream service, its bot and Redis is separate from deploying this card; follow [Lanyard's self-hosting instructions](https://github.com/Phineas/lanyard#self-host-with-docker).
 
-Start with [.env.example](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/.env.example) in the repository root:
+Start with [.env.example](https://github.com/LienThuan04/Discord-PULSE/blob/main/.env.example) in the repository root:
 
 | Variable | Default | Used by |
 |---|---|---|
@@ -420,7 +421,7 @@ pnpm.cmd install --frozen-lockfile
 pnpm.cmd dev
 ```
 
-Open localhost on port 3000. Public Lanyard works without secrets. When running `next dev` behind a reverse proxy or cloud preview iframe (such as `*.run.app`), [`next.config.ts`](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/next.config.ts) preconfigures `allowedDevOrigins` (`**.run.app`, `**.google.com`, `**.usercontent.goog`, plus comma-separated hosts from `NG_ALLOWED_HOSTS`) so Next.js 16 dev chunks and HMR stay interactive. The project uses Next.js App Router, React, strict TypeScript, Zod, CSS Modules, ESLint and Vitest. The [project map](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/PROJECT.md) describes the layout.
+Open localhost on port 3000. Public Lanyard works without secrets. When running `next dev` behind a reverse proxy or cloud preview iframe (such as `*.run.app`), [`next.config.ts`](https://github.com/LienThuan04/Discord-PULSE/blob/main/next.config.ts) preconfigures `allowedDevOrigins` (`**.run.app`, `**.google.com`, `**.usercontent.goog`, plus comma-separated hosts from `NG_ALLOWED_HOSTS`) so Next.js 16 dev chunks and HMR stay interactive. The project uses Next.js App Router, React, strict TypeScript, Zod, CSS Modules, ESLint and Vitest. The [project map](https://github.com/LienThuan04/Discord-PULSE/blob/main/docs/PROJECT.md) describes the layout.
 
 | Command | Purpose |
 |---|---|
@@ -435,7 +436,7 @@ Open localhost on port 3000. Public Lanyard works without secrets. When running 
 
 ### Generate and inspect examples
 
-The [examples generator](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/scripts/generate-examples.ts) uses frozen fixtures and checked-in asset bytes, with no network. Its 144 public SVGs include 64 theme previews (16 themes × dark/light × with/without profile extras), 10 additional activity showcases and 70 style/control variants (including `wave_color`). The style gallery contains every style-axis value and the banner/effect/frame controls. Output is deterministic: the same fixtures produce identical bytes. The manifest records exact dimensions and byte sizes. Generated SVGs must be well-formed XML, contain no external asset URLs, and remain below 1,000,000 bytes. Fixture bios are synthetic.
+The [examples generator](https://github.com/LienThuan04/Discord-PULSE/blob/main/scripts/generate-examples.ts) uses frozen fixtures and checked-in asset bytes, with no network. Its 144 public SVGs include 64 theme previews (16 themes × dark/light × with/without profile extras), 10 additional activity showcases and 70 style/control variants (including `wave_color`). The style gallery contains every style-axis value and the banner/effect/frame controls. Output is deterministic: the same fixtures produce identical bytes. The manifest records exact dimensions and byte sizes. Generated SVGs must be well-formed XML, contain no external asset URLs, and remain below 1,000,000 bytes. Fixture bios are synthetic.
 
 ```powershell
 pnpm.cmd examples
@@ -451,11 +452,11 @@ To inspect a deployed response's size and timing without changing it:
 curl.exe -sS -o .verification/card.svg -w "bytes=%{size_download} seconds=%{time_total}\n" "https://discord-pulse-lian.vercel.app/api/983724520789655613?theme=profile&animated=false"
 ```
 
-Create `.verification` first if needed. Repeat once after the cache is warm, then check the GitHub README separately. Cold and warm timings depend on upstream services and the deployment region. The maintained [discord-card workflow](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/skills/discord-card/SKILL.md#4-check-svg-byte-size-and-github-camo-timing) records measured per-theme owner-card sizes and timings. Public Camo verification requires a chosen public deployment.
+Create `.verification` first if needed. Repeat once after the cache is warm, then check the GitHub README separately. Cold and warm timings depend on upstream services and the deployment region. The maintained [discord-card workflow](https://github.com/LienThuan04/Discord-PULSE/blob/main/docs/skills/discord-card/SKILL.md#4-check-svg-byte-size-and-github-camo-timing) records measured per-theme owner-card sizes and timings. Public Camo verification requires a chosen public deployment.
 
 ### Add or modify a theme
 
-Follow the [theme contract](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/THEME-CONTRACT.md) and the [discord-card workflow](https://github.com/LienThuan04/Discord-Github-Profile/blob/main/docs/skills/discord-card/SKILL.md). Keep `Component` pure, share layout constants with deterministic `measure()`, route every image through `assets`, register the theme and its supported parameters, and extend the option validator. Reuse the normalized view model for both SVG and live output.
+Follow the [theme contract](https://github.com/LienThuan04/Discord-PULSE/blob/main/docs/THEME-CONTRACT.md) and the [discord-card workflow](https://github.com/LienThuan04/Discord-PULSE/blob/main/docs/skills/discord-card/SKILL.md). Keep `Component` pure, share layout constants with deterministic `measure()`, route every image through `assets`, register the theme and its supported parameters, and extend the option validator. Reuse the normalized view model for both SVG and live output.
 
 Verify relevant fixtures, both modes, width limits, hides, offline/error states and clocks. Run lint, typecheck, tests and a build; regenerate examples and inspect browser screenshots. Update the theme/parameter reference here and the README gallery/options table. Runtime dependencies need a concrete reason, and all implementation is original under MIT.
 
@@ -464,5 +465,11 @@ Verify relevant fixtures, both modes, width limits, hides, offline/error states 
 ## Feedback and ideas
 
 More themes and features are still in development. Have an idea for a theme, a missing Discord detail or a new feature? Send it to me on [my website](https://lianharman.netlify.app) or through [my GitHub profile](https://github.com/LienThuan04). Card Studio links there too: the **Coming soon** tile and **Suggest a theme or feature** in the footer.
+
+[↑ Back to contents](#contents)
+
+## Icon
+
+The app icon ([`public/brand/icon.svg`](https://github.com/LienThuan04/Discord-PULSE/blob/main/public/brand/icon.svg), also the favicon `src/app/icon.svg` and Card Studio's logo) is original vector artwork: a rounded indigo crest (`#5865F2`) with a carved negative-space pulse waveform and an emerald live beacon (`#23A55A`) nested in a clean corner cutout.
 
 [↑ Back to contents](#contents)

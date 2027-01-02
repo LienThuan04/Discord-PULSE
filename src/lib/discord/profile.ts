@@ -101,7 +101,7 @@ const EFFECT_TTL_MS = 24 * 60 * 60_000;
 const EFFECT_FAILURE_TTL_MS = 60_000;
 export const DEFAULT_PROFILE_MIRROR_URL = "https://dcdn.dstn.to";
 /** Discord asks bot clients to identify as `DiscordBot ($url, $version)`. */
-const BOT_USER_AGENT = "DiscordBot (https://github.com/LienThuan04/Discord-Github-Profile, 0.1.0)";
+const BOT_USER_AGENT = "DiscordBot (https://github.com/LienThuan04/Discord-PULSE, 0.1.0)";
 const USER_AGENT = "Discord-PULSE/0.1";
 
 const SNOWFLAKE = /^\d{17,20}$/;

@@ -1,4 +1,4 @@
-<p align="center"><img src="public/brand/icon.svg" width="112" alt="Discord-PULSE icon: a cosmic flame with a presence dot" /></p>
+<p align="center"><img src="public/brand/icon.svg" width="112" alt="Discord-PULSE icon: a rounded indigo signal crest with a white pulse wave and emerald live dot" /></p>
 
 # Discord-PULSE
 
@@ -28,7 +28,7 @@ Show activities, Spotify, custom status, devices, avatar decorations, nameplates
 
 ## Theme gallery
 
-Every theme supports dark and light. These are self-contained SVG snapshots, available before deployment. See the [dark/light gallery](https://github.com/LienThuan04/Discord-Github-Profile/wiki#dark-and-light-previews), [all example variants](public/examples/index.html) and [style gallery](public/examples/styles/index.html).
+Every theme supports dark and light. These are self-contained SVG snapshots, available before deployment. See the [dark/light gallery](https://github.com/LienThuan04/Discord-PULSE/wiki#dark-and-light-previews), [all example variants](public/examples/index.html) and [style gallery](public/examples/styles/index.html).
 
 | Theme | Preview |
 |---|---|
@@ -99,7 +99,7 @@ The same 37 snake_case options work on `/api/{id}` and `/live/{id}` where the th
 
 </details>
 
-Hex colors accept 3, 6 or 8 digits (alpha included), optionally prefixed with `#`; omit it in URLs or encode it as `%23`. Profile frame overflow grows the image beyond `width`, which describes the underlying card. [Theme sizes and style support](https://github.com/LienThuan04/Discord-Github-Profile/wiki#themes).
+Hex colors accept 3, 6 or 8 digits (alpha included), optionally prefixed with `#`; omit it in URLs or encode it as `%23`. Profile frame overflow grows the image beyond `width`, which describes the underlying card. [Theme sizes and style support](https://github.com/LienThuan04/Discord-PULSE/wiki#themes).
 
 ### Old card URLs
 
@@ -120,7 +120,7 @@ Queries from the owner's previous card keep working when only the domain changes
 
 `/api/{id}` returns a self-contained SVG snapshot for README images. Its clocks, CSS waves and embedded native profile-effect layers (APNG or resized animated WebP with timed `start`/`duration`/`loopDelay` choreography) replay from frame 0 whenever a visitor loads the page, while new status, song or activity data requires a fresh image request and is subject to GitHub Camo caching.
 
-`/live/{id}` updates through Lanyard's WebSocket and replays multi-layer Discord profile-effect intros from frame 0 on every load or Replay click. Copy Studio's **Live iframe** for a website: its `dgp:height` message reports the scaled canvas height, including frame overflow. The parent must validate both `event.origin` and `event.source === frame.contentWindow`, then accept only finite heights greater than 0 and less than 10,000px. See the [complete iframe example](https://github.com/LienThuan04/Discord-Github-Profile/wiki#iframe-and-auto-resize). GitHub READMEs do not run iframe scripts.
+`/live/{id}` updates through Lanyard's WebSocket and replays multi-layer Discord profile-effect intros from frame 0 on every load or Replay click. Copy Studio's **Live iframe** for a website: its `dgp:height` message reports the scaled canvas height, including frame overflow. The parent must validate both `event.origin` and `event.source === frame.contentWindow`, then accept only finite heights greater than 0 and less than 10,000px. See the [complete iframe example](https://github.com/LienThuan04/Discord-PULSE/wiki#iframe-and-auto-resize). GitHub READMEs do not run iframe scripts.
 
 ## Profile data and privacy
 
@@ -133,7 +133,7 @@ Lanyard supplies presence, activities, Spotify, exposed cosmetics and public KV.
 
 With the store, cold starts and mirror outages no longer drop the frame and effect.
 
-`DISCORD_PROFILE_PROVIDER=dstn` is the default; set it to `off` to disable the mirror, or use `DISCORD_PROFILE_PROVIDER_URL` for a compatible mirror. The mirror receives requested user IDs and is independent of Discord and this project. Keep bot tokens server-side; no user token is needed. [Sources and environment variables](https://github.com/LienThuan04/Discord-Github-Profile/wiki#profile-extras-and-privacy).
+`DISCORD_PROFILE_PROVIDER=dstn` is the default; set it to `off` to disable the mirror, or use `DISCORD_PROFILE_PROVIDER_URL` for a compatible mirror. The mirror receives requested user IDs and is independent of Discord and this project. Keep bot tokens server-side; no user token is needed. [Sources and environment variables](https://github.com/LienThuan04/Discord-PULSE/wiki#profile-extras-and-privacy).
 
 **Privacy:** the card shows what your public Discord profile and whitelisted Lanyard KV expose. `hide_kv=true` hides About Me/bio and pronouns from both sources, KV location/website and the KV banner. Other artwork has separate controls (`banner_source`, `hide_effect`, `hide_frame`); `hide_kv` is a display setting, not access control for the public sources.
 
@@ -142,7 +142,7 @@ With the store, cold starts and mirror outages no longer drop the frame and effe
 1. Import this repository as a new Vercel project using the Next.js preset and repository root.
 2. Use the pinned Node.js `24.x` and `pnpm@11.22.0`. Set Vercel's `ENABLE_EXPERIMENTAL_COREPACK=1` to honor `packageManager`, then install with `pnpm install --frozen-lockfile` and build with `pnpm build` (use `pnpm.cmd` on Windows). See [Vercel Corepack setup](https://vercel.com/docs/builds/configure-a-build#corepack).
 3. Keep the default public Lanyard URLs, configure optional profile variables from [.env.example](.env.example), set `NEXT_PUBLIC_SITE_URL` to your public HTTPS origin or leave it empty for the request origin, and optionally set `FEEDBACK_URL` to where Studio's feedback links should go (default: the owner's GitHub profile).
-4. Deploy, set the production origin (`https://discord-pulse-lian.vercel.app` or your own), and test Studio, an SVG image and a live iframe. The SVG must be publicly reachable without a login page. Redeploy after environment changes. Follow the [Vercel guide](https://github.com/LienThuan04/Discord-Github-Profile/wiki#deploying-to-vercel).
+4. Deploy, set the production origin (`https://discord-pulse-lian.vercel.app` or your own), and test Studio, an SVG image and a live iframe. The SVG must be publicly reachable without a login page. Redeploy after environment changes. Follow the [Vercel guide](https://github.com/LienThuan04/Discord-PULSE/wiki#deploying-to-vercel).
 
 ## Deploying to Cloudflare Workers
 
@@ -152,13 +152,13 @@ The repository also deploys to Cloudflare Workers through [OpenNext](https://ope
 
 | Page | Contents |
 |---|---|
-| [Card Studio](https://github.com/LienThuan04/Discord-Github-Profile/wiki#card-studio) | Build, preview and share a card |
-| [Themes](https://github.com/LienThuan04/Discord-Github-Profile/wiki#themes) | All 16 layouts, sizes and dark/light previews |
-| [Style axes](https://github.com/LienThuan04/Discord-Github-Profile/wiki#style-axes) | Shapes, rings, patterns, effects, status, equalizer, fonts and borders |
-| [Options](https://github.com/LienThuan04/Discord-Github-Profile/wiki#options) | All parameters and defaults |
-| [Profile extras and privacy](https://github.com/LienThuan04/Discord-Github-Profile/wiki#profile-extras-and-privacy) | Data sources, environment and visibility |
-| [Lanyard KV](https://github.com/LienThuan04/Discord-Github-Profile/wiki#lanyard-kv) | Set bio, pronouns, banner and metadata |
-| [Development](https://github.com/LienThuan04/Discord-Github-Profile/wiki#development) | Local setup, tests and deterministic fixture examples |
+| [Card Studio](https://github.com/LienThuan04/Discord-PULSE/wiki#card-studio) | Build, preview and share a card |
+| [Themes](https://github.com/LienThuan04/Discord-PULSE/wiki#themes) | All 16 layouts, sizes and dark/light previews |
+| [Style axes](https://github.com/LienThuan04/Discord-PULSE/wiki#style-axes) | Shapes, rings, patterns, effects, status, equalizer, fonts and borders |
+| [Options](https://github.com/LienThuan04/Discord-PULSE/wiki#options) | All parameters and defaults |
+| [Profile extras and privacy](https://github.com/LienThuan04/Discord-PULSE/wiki#profile-extras-and-privacy) | Data sources, environment and visibility |
+| [Lanyard KV](https://github.com/LienThuan04/Discord-PULSE/wiki#lanyard-kv) | Set bio, pronouns, banner and metadata |
+| [Development](https://github.com/LienThuan04/Discord-PULSE/wiki#development) | Local setup, tests and deterministic fixture examples |
 
 ## Feedback and ideas
 
@@ -166,11 +166,11 @@ More themes and features are still in development. Have an idea for a theme, a m
 
 ## Contributing
 
-Development setup and verification are in the [Wiki](https://github.com/LienThuan04/Discord-Github-Profile/wiki#development). Implementation is original; cnrad/lanyard-profile-readme and kyrie25/lanyard-profile-readme inspired the project. Presence data comes from Lanyard.
+Development setup and verification are in the [Wiki](https://github.com/LienThuan04/Discord-PULSE/wiki#development). Implementation is original; cnrad/lanyard-profile-readme and kyrie25/lanyard-profile-readme inspired the project. Presence data comes from Lanyard.
 
 ## Icon
 
-The app icon ([public/brand/icon.svg](public/brand/icon.svg), also the favicon `src/app/icon.svg` and Card Studio's logo) is original artwork inspired by the owner's avatar: a cosmic purple flame rising from a spiked collar, with four-point sparkles. A green presence dot marks the Discord app. It does not reproduce Discord's logo or any other product's mark.
+The app icon ([public/brand/icon.svg](public/brand/icon.svg), also the favicon `src/app/icon.svg` and Card Studio's logo) is original vector artwork: a rounded indigo crest (`#5865F2`) with a carved negative-space pulse waveform and an emerald live beacon (`#23A55A`) nested in a clean corner cutout.
 
 ## License
 
